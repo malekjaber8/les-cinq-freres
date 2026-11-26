@@ -2423,7 +2423,7 @@ function openModal(pid, catId) {
           : `<button class="btn btn-primary" style="flex:1;justify-content:center;padding:13px" onclick="addToCartFromModal('${p.id}','${catId}','${p.name.replace(/'/g,"\\'")}','${p.price}',${priceNum},'${icon}')">
           🛒 Ajouter au Panier
         </button>`}
-        <button class="btn btn-outline-navy" style="padding:13px 16px" title="Copier le lien de cet article" onclick="shareArticle('${p.id}','${p.name.replace(/'/g,"\\'")}')">🔗 Partager</button>
+        <button class="btn btn-outline-navy" style="padding:13px 16px" title="Copier le lien de cet article" onclick="shareArticle('${p.id}')">🔗 Partager</button>
         <button class="btn btn-outline-navy" style="padding:13px 20px" onclick="closeModalBtn()">Fermer</button>
       </div>
     </div>`;
@@ -2759,16 +2759,21 @@ function findCategoryForArticle(pid) {
   }
   return null;
 }
-function shareArticle(pid, pname) {
+function shareArticle(pid) {
   const url = location.origin + location.pathname + '?article=' + encodeURIComponent(pid);
-  if (navigator.share) {
-    navigator.share({ title: pname, text: pname, url }).catch(() => {});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(url)
-      .then(() => showToast('success', 'Lien copié', 'Collez-le dans WhatsApp, SMS ou e-mail pour l\'envoyer.'))
-      .catch(() => showToast('error', 'Erreur', 'Impossible de copier le lien.'));
+  const done = () => showToast('success', 'Lien copié', 'Collez-le dans WhatsApp, SMS ou e-mail pour l\'envoyer.');
+  const fail = () => showToast('info', 'Lien de l\'article', url, 8000);
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(done).catch(fail);
   } else {
-    showToast('info', 'Lien de l\'article', url, 8000);
+    try {
+      const tmp = document.createElement('textarea');
+      tmp.value = url; tmp.style.position = 'fixed'; tmp.style.opacity = '0';
+      document.body.appendChild(tmp); tmp.select();
+      document.execCommand('copy');
+      document.body.removeChild(tmp);
+      done();
+    } catch (e) { fail(); }
   }
 }
 
