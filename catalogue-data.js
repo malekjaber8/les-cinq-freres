@@ -218,9 +218,9 @@ const catalogue = {
       { id:'OAT05', name:'OAT Rouleau 180cm — 250g', desc:'Rouleau complet largeur 180 cm, densité 250g/m². Vendu en rouleau entier — poids variable selon le rouleau. Prix confirmé par notre équipe.', variants:['Rouleau complet 180cm — 250g/m²'], price:'215 – 220 DT', priceNote:'/ rouleau · prix confirmé par tél.', rouleau:true, img:'images/polyester/rouleau.jpg' },
       { id:'OAT06', name:'OAT Rouleau 180cm — 350g', desc:'Rouleau complet largeur 180 cm, densité 350g/m². Vendu en rouleau entier — poids variable selon le rouleau. Prix confirmé par notre équipe.', variants:['Rouleau complet 180cm — 350g/m²'], price:'215 – 220 DT', priceNote:'/ rouleau · prix confirmé par tél.', rouleau:true, img:'images/polyester/rouleau.jpg' },
       { id:'OAT07', name:'Ouate 250g — Par Mètre (larg. 1.8m)', desc:'Ouate souple vendue au mètre linéaire, largeur 1.8m, densité 250g/m².', variants:['Au mètre — 1.8m larg.'], price:'7,000 DT/m', img:'images/polyester/rouleau.jpg' },
-      { id:'OAT08', name:'Polyster 150g — Par Mètre (larg. 2.4m)', desc:'Polyester léger vendu au mètre, largeur 2.4m, densité 150g/m².', variants:['Au mètre — 2.4m larg.'], price:'6,000 DT/m', img:'images/polyester/rouleau.jpg' },
-      { id:'OAT09', name:'Polyster 250g — Par Mètre (larg. 2.4m)', desc:'Polyester standard vendu au mètre, largeur 2.4m, densité 250g/m².', variants:['Au mètre — 2.4m larg.'], price:'10,000 DT/m', img:'images/polyester/rouleau.jpg' },
-      { id:'OAT10', name:'Polyster 350g — Par Mètre (larg. 2.4m)', desc:'Polyester épais vendu au mètre, largeur 2.4m, densité 350g/m².', variants:['Au mètre — 2.4m larg.'], price:'14,000 DT/m', img:'images/polyester/rouleau.jpg' },
+      { id:'OAT08', name:'Polyester 150g — Par Mètre (larg. 2.4m)', desc:'Polyester léger vendu au mètre, largeur 2.4m, densité 150g/m².', variants:['Au mètre — 2.4m larg.'], price:'6,000 DT/m', img:'images/polyester/rouleau.jpg' },
+      { id:'OAT09', name:'Polyester 250g — Par Mètre (larg. 2.4m)', desc:'Polyester standard vendu au mètre, largeur 2.4m, densité 250g/m².', variants:['Au mètre — 2.4m larg.'], price:'10,000 DT/m', img:'images/polyester/rouleau.jpg' },
+      { id:'OAT10', name:'Polyester 350g — Par Mètre (larg. 2.4m)', desc:'Polyester épais vendu au mètre, largeur 2.4m, densité 350g/m².', variants:['Au mètre — 2.4m larg.'], price:'14,000 DT/m', img:'images/polyester/rouleau.jpg' },
     ]
   },
 
@@ -374,18 +374,18 @@ const catalogue = {
     label:'Socles & Tables', icon:'🔲',
     desc:'Bases, socles et tables — modèles métal, bois et ensembles prêts à l\'emploi.',
     products:[
-      { id:'ST001', name:'Socle de Table Basse', desc:'Base de table basse en inox — disponible en finition chrome, dorée et fumée.', variants:['Chrome — 315 DT','Fumée — 360 DT','Dorée — 380 DT'], price:'315 DT', img:'images/socle%20table/ST001.jpg', sub:'metal' },
-      { id:'ST002', name:'Socle de Table Bois en Étoile', desc:'Base de table en bois massif, forme étoile — design naturel et contemporain.', variants:['210 DT'], price:'210 DT', img:'images/socle%20table/ST002.jpg', sub:'bois' },
-      { id:'ST003', name:'Table de Café Noire', desc:'Table de café style industriel, pied central en métal noir mat.', variants:['180 DT'], price:'180 DT', img:'images/socle%20table/ST003.jpg', sub:'metal' },
-      { id:'ST004', name:'Table Pliable + 4 Chaises', desc:'Ensemble table pliable et 4 chaises en bois — idéal terrasse et jardin.', variants:['Table — 220 DT','Chaise — 100 DT'], price:'220 DT', img:'images/socle%20table/ST004.jpg', sub:'bois' },
-      { id:'ST005', name:'Table en Bois de Coins', desc:'Table de coin en bois massif, style contemporain élégant.', variants:['120 DT'], price:'120 DT', img:'images/socle%20table/ST005.jpg', sub:'bois' },
-      { id:'ST006', name:'Socle de Table à Manger Doré', desc:'Socle de table à manger en métal doré — finition élégante, robuste et design.', variants:['Doré — 700 DT'], price:'700 DT', img:'images/socle%20table/ST006.jpg', sub:'metal' },
-      { id:'ST007', name:'Socle de Table Inox SMI 01', desc:'Socle de table en inox — modèle SMI 01.', variants:['150 DT'], price:'150 DT', img:'images/socle%20table/scole%20table%20inoxe%20smi%2001%20.jpg', sub:'metal' },
-      { id:'ST008', name:'Socle de Table Inox SMI 04', desc:'Socle de table en inox — modèle SMI 04.', variants:['280 DT'], price:'280 DT', img:'images/socle%20table/socle%20de%20table%20inoxe%20smi%2004.jpg', sub:'metal' },
-      { id:'ST009', name:'Socle de Table Inox SMI 05', desc:'Socle de table en inox — modèle SMI 05.', variants:['280 DT'], price:'280 DT', img:'images/socle%20table/socle%20de%20table%20inoxe%20smi%2005.jpg', sub:'metal' },
-      { id:'ST010', name:'Socle de Table Bas Inox SMI 06', desc:'Socle de table bas en inox — modèle SMI 06.', variants:['180 DT'], price:'180 DT', img:'images/socle%20table/socle%20table%20bas%20inox%20smi%2006.jpg', sub:'metal' },
-      { id:'ST011', name:'Socle de Table Inox SMI 02', desc:'Socle de table en inox — modèle SMI 02.', variants:['150 DT'], price:'150 DT', img:'images/socle%20table/socle%20table%20inox%20smi%2002%20.jpg', sub:'metal' },
-      { id:'ST012', name:'Socle de Table Inox SMI 03', desc:'Socle de table en inox — modèle SMI 03.', variants:['300 DT'], price:'300 DT', img:'images/socle%20table/socle%20table%20inox%20smi%2003%20.jpg', sub:'metal' },
+      { id:'ST001', name:'Socle de Table Basse', desc:'Base de table basse en inox — disponible en finition chrome, dorée et fumée.', variants:['Chrome — 315,000 DT','Fumée — 360,000 DT','Dorée — 380,000 DT'], price:'315,000 DT', img:'images/socle%20table/ST001.jpg', sub:'metal' },
+      { id:'ST002', name:'Socle de Table Bois en Étoile', desc:'Base de table en bois massif, forme étoile — design naturel et contemporain.', variants:['210,000 DT'], price:'210,000 DT', img:'images/socle%20table/ST002.jpg', sub:'bois' },
+      { id:'ST003', name:'Table de Café Noire', desc:'Table de café style industriel, pied central en métal noir mat.', variants:['180,000 DT'], price:'180,000 DT', img:'images/socle%20table/ST003.jpg', sub:'metal' },
+      { id:'ST004', name:'Table Pliable + 4 Chaises', desc:'Ensemble table pliable et 4 chaises en bois — idéal terrasse et jardin.', variants:['Table — 220,000 DT','Chaise — 100,000 DT'], price:'220,000 DT', img:'images/socle%20table/ST004.jpg', sub:'bois' },
+      { id:'ST005', name:'Table en Bois de Coins', desc:'Table de coin en bois massif, style contemporain élégant.', variants:['120,000 DT'], price:'120,000 DT', img:'images/socle%20table/ST005.jpg', sub:'bois' },
+      { id:'ST006', name:'Socle de Table à Manger Doré', desc:'Socle de table à manger en métal doré — finition élégante, robuste et design.', variants:['Doré — 700,000 DT'], price:'700,000 DT', img:'images/socle%20table/ST006.jpg', sub:'metal' },
+      { id:'ST007', name:'Socle de Table Inox SMI 01', desc:'Socle de table en inox — modèle SMI 01.', variants:['150,000 DT'], price:'150,000 DT', img:'images/socle%20table/scole%20table%20inoxe%20smi%2001%20.jpg', sub:'metal' },
+      { id:'ST008', name:'Socle de Table Inox SMI 04', desc:'Socle de table en inox — modèle SMI 04.', variants:['280,000 DT'], price:'280,000 DT', img:'images/socle%20table/socle%20de%20table%20inoxe%20smi%2004.jpg', sub:'metal' },
+      { id:'ST009', name:'Socle de Table Inox SMI 05', desc:'Socle de table en inox — modèle SMI 05.', variants:['280,000 DT'], price:'280,000 DT', img:'images/socle%20table/socle%20de%20table%20inoxe%20smi%2005.jpg', sub:'metal' },
+      { id:'ST010', name:'Socle de Table Bas Inox SMI 06', desc:'Socle de table bas en inox — modèle SMI 06.', variants:['180,000 DT'], price:'180,000 DT', img:'images/socle%20table/socle%20table%20bas%20inox%20smi%2006.jpg', sub:'metal' },
+      { id:'ST011', name:'Socle de Table Inox SMI 02', desc:'Socle de table en inox — modèle SMI 02.', variants:['150,000 DT'], price:'150,000 DT', img:'images/socle%20table/socle%20table%20inox%20smi%2002%20.jpg', sub:'metal' },
+      { id:'ST012', name:'Socle de Table Inox SMI 03', desc:'Socle de table en inox — modèle SMI 03.', variants:['300,000 DT'], price:'300,000 DT', img:'images/socle%20table/socle%20table%20inox%20smi%2003%20.jpg', sub:'metal' },
     ]
   },
 
@@ -534,11 +534,11 @@ const catalogue = {
     label:'Agrafes', icon:'📌',
     desc:'Agrafes et clous pour tapisserie professionnelle — plusieurs types et calibres.',
     products:[
-      { id:'AGR01', name:'Agraphe 8',               desc:'Agrafes tapisserie standard — Réf. QNR 004 — boîte 10 000 unités.',  price:'7,800 DT',  img:'images/outils/agr.png' },
-      { id:'AGR02', name:'Agraphe 10',              desc:'Agrafes tapisserie standard — Réf. QNR 001 — boîte 10 000 unités.',  price:'8,800 DT',  img:'images/outils/agr.png' },
-      { id:'AGR03', name:'Agraphe 12',              desc:'Agrafes tapisserie standard — Réf. QNR 002 — boîte 10 000 unités.',  price:'10,300 DT', img:'images/outils/agr.png' },
-      { id:'AGR04', name:'Agraphe 14',              desc:'Agrafes tapisserie standard — Réf. QNR 003 — boîte 10 000 unités.',  price:'11,800 DT', img:'images/outils/agr.png' },
-      { id:'AGR05', name:'Agraphe 90/40',           desc:'Agrafes larges — Réf. QNR 005 — boîte 10 000 unités.',               price:'25,000 DT', img:'images/outils/agr.png' },
+      { id:'AGR01', name:'Agrafe 8',               desc:'Agrafes tapisserie standard — Réf. QNR 004 — boîte 10 000 unités.',  price:'7,800 DT',  img:'images/outils/agr.png' },
+      { id:'AGR02', name:'Agrafe 10',              desc:'Agrafes tapisserie standard — Réf. QNR 001 — boîte 10 000 unités.',  price:'8,800 DT',  img:'images/outils/agr.png' },
+      { id:'AGR03', name:'Agrafe 12',              desc:'Agrafes tapisserie standard — Réf. QNR 002 — boîte 10 000 unités.',  price:'10,300 DT', img:'images/outils/agr.png' },
+      { id:'AGR04', name:'Agrafe 14',              desc:'Agrafes tapisserie standard — Réf. QNR 003 — boîte 10 000 unités.',  price:'11,800 DT', img:'images/outils/agr.png' },
+      { id:'AGR05', name:'Agrafe 90/40',           desc:'Agrafes larges — Réf. QNR 005 — boîte 10 000 unités.',               price:'25,000 DT', img:'images/outils/agr.png' },
       { id:'AGR06', name:'Pointe Tête T20 (×12)',   desc:'Pointe tête H14/T20 — Réf. QNR0409 — boîte de 12 barettes.',        price:'8,500 DT',  img:'images/outils/t20.png' },
       { id:'AGR07', name:'Pointe Tête T25 (×12)',   desc:'Pointe tête H14/T25 — Réf. QNR0410 — boîte de 12 barettes.',        price:'9,900 DT',  img:'images/outils/t25.png' },
       { id:'AGR08', name:'Pointe Tête T30 (×12)',   desc:'Pointe tête H14/T30 — Réf. QNR0411 — boîte de 12 barettes.',        price:'11,900 DT', img:'images/outils/t30.png' },
@@ -633,35 +633,35 @@ const catalogue = {
     noBg:true,
     products:[
       // ── Série 856 Fumé ──
-      { id:'IM0328', name:'Poignée Fumé 856-0',    desc:'Poignée bouton tubulaire striée finition Fumé — bouton simple (entraxe 0).', price:'8,700 TND',  img:'images/poignee/IM0328.jpg' },
-      { id:'IM0329', name:'Poignée Fumé 856-128',  desc:'Poignée barre tubulaire striée finition Fumé — entraxe 128 mm.',            price:'14,850 TND', img:'images/poignee/IM0329.jpg' },
-      { id:'IM0330', name:'Poignée Fumé 856-192',  desc:'Poignée barre tubulaire striée finition Fumé — entraxe 192 mm.',            price:'19,500 TND', img:'images/poignee/IM0330.jpg' },
+      { id:'IM0328', name:'Poignée Fumé 856-0',    desc:'Poignée bouton tubulaire striée finition Fumé — bouton simple (entraxe 0).', price:'8,700 DT',  img:'images/poignee/IM0328.jpg' },
+      { id:'IM0329', name:'Poignée Fumé 856-128',  desc:'Poignée barre tubulaire striée finition Fumé — entraxe 128 mm.',            price:'14,850 DT', img:'images/poignee/IM0329.jpg' },
+      { id:'IM0330', name:'Poignée Fumé 856-192',  desc:'Poignée barre tubulaire striée finition Fumé — entraxe 192 mm.',            price:'19,500 DT', img:'images/poignee/IM0330.jpg' },
       // ── Série 853 Noir ──
-      { id:'IM0348', name:'Poignée Noir 853-0',    desc:'Poignée bouton tubulaire striée Noir mat — bouton simple (entraxe 0).',     price:'9,450 TND',  img:'images/poignee/IM0348.jpg' },
-      { id:'IM0349', name:'Poignée Noir 853-128',  desc:'Poignée barre tubulaire striée Noir mat — entraxe 128 mm.',                 price:'14,625 TND', img:'images/poignee/IM0349.jpg' },
-      { id:'IM0327', name:'Poignée Noir 853-192',  desc:'Poignée barre tubulaire striée Noir mat — entraxe 192 mm.',                 price:'19,125 TND', img:'images/poignee/IM0327.jpg' },
+      { id:'IM0348', name:'Poignée Noir 853-0',    desc:'Poignée bouton tubulaire striée Noir mat — bouton simple (entraxe 0).',     price:'9,450 DT',  img:'images/poignee/IM0348.jpg' },
+      { id:'IM0349', name:'Poignée Noir 853-128',  desc:'Poignée barre tubulaire striée Noir mat — entraxe 128 mm.',                 price:'14,625 DT', img:'images/poignee/IM0349.jpg' },
+      { id:'IM0327', name:'Poignée Noir 853-192',  desc:'Poignée barre tubulaire striée Noir mat — entraxe 192 mm.',                 price:'19,125 DT', img:'images/poignee/IM0327.jpg' },
       // ── Série 8724 Fumé ──
-      { id:'IM0337', name:'Poignée Fumé 8724-0',   desc:'Poignée barre plate finition Fumé — bouton simple (entraxe 0).',            price:'6,950 TND',  img:'images/poignee/IM0337.jpg' },
-      { id:'IM0338', name:'Poignée Fumé 8724-128', desc:'Poignée barre plate finition Fumé — entraxe 128 mm.',                      price:'13,050 TND', img:'images/poignee/IM0338.jpg' },
-      { id:'IM0339', name:'Poignée Fumé 8724-192', desc:'Poignée barre plate finition Fumé — entraxe 192 mm.',                      price:'17,775 TND', img:'images/poignee/IM0339.jpg' },
+      { id:'IM0337', name:'Poignée Fumé 8724-0',   desc:'Poignée barre plate finition Fumé — bouton simple (entraxe 0).',            price:'6,950 DT',  img:'images/poignee/IM0337.jpg' },
+      { id:'IM0338', name:'Poignée Fumé 8724-128', desc:'Poignée barre plate finition Fumé — entraxe 128 mm.',                      price:'13,050 DT', img:'images/poignee/IM0338.jpg' },
+      { id:'IM0339', name:'Poignée Fumé 8724-192', desc:'Poignée barre plate finition Fumé — entraxe 192 mm.',                      price:'17,775 DT', img:'images/poignee/IM0339.jpg' },
       // ── Série 6013 Noir ──
-      { id:'IM0331', name:'Poignée Noir 6013-0',   desc:'Poignée bouton knurled texturé Noir mat — bouton T (entraxe 0).',          price:'6,450 TND',  img:'images/poignee/IM0331.jpg' },
-      { id:'IM0332', name:'Poignée Noir 6013-128', desc:'Poignée barre knurled texturée Noir mat — entraxe 128 mm.',                price:'9,225 TND',  img:'images/poignee/IM0332.jpg' },
-      { id:'IM0333', name:'Poignée Noir 6013-192', desc:'Poignée barre knurled texturée Noir mat — entraxe 192 mm.',                price:'11,025 TND', img:'images/poignee/IM0333.jpg' },
+      { id:'IM0331', name:'Poignée Noir 6013-0',   desc:'Poignée bouton knurled texturé Noir mat — bouton T (entraxe 0).',          price:'6,450 DT',  img:'images/poignee/IM0331.jpg' },
+      { id:'IM0332', name:'Poignée Noir 6013-128', desc:'Poignée barre knurled texturée Noir mat — entraxe 128 mm.',                price:'9,225 DT',  img:'images/poignee/IM0332.jpg' },
+      { id:'IM0333', name:'Poignée Noir 6013-192', desc:'Poignée barre knurled texturée Noir mat — entraxe 192 mm.',                price:'11,025 DT', img:'images/poignee/IM0333.jpg' },
       // ── Série 6012 Noir ──
-      { id:'IM0334', name:'Poignée Noir 6012-0',   desc:'Poignée bouton T knurled Noir mat — bouton T simple (entraxe 0).',         price:'4,274 TND',  img:'images/poignee/IM0334.jpg' },
-      { id:'IM0335', name:'Poignée Noir 6012-128', desc:'Poignée barre T knurled Noir mat — entraxe 128 mm.',                       price:'7,651 TND',  img:'images/poignee/IM0335.jpg' },
-      { id:'IM0336', name:'Poignée Noir 6012-192', desc:'Poignée barre T knurled Noir mat — entraxe 192 mm.',                       price:'9,450 TND',  img:'images/poignee/IM0336.jpg' },
+      { id:'IM0334', name:'Poignée Noir 6012-0',   desc:'Poignée bouton T knurled Noir mat — bouton T simple (entraxe 0).',         price:'4,274 DT',  img:'images/poignee/IM0334.jpg' },
+      { id:'IM0335', name:'Poignée Noir 6012-128', desc:'Poignée barre T knurled Noir mat — entraxe 128 mm.',                       price:'7,651 DT',  img:'images/poignee/IM0335.jpg' },
+      { id:'IM0336', name:'Poignée Noir 6012-192', desc:'Poignée barre T knurled Noir mat — entraxe 192 mm.',                       price:'9,450 DT',  img:'images/poignee/IM0336.jpg' },
       // ── Chrome T12 ──
-      { id:'IM0340', name:'Poignée Chrome T12-128', desc:'Poignée barre tubulaire finition Chrome — entraxe 128 mm.',               price:'2,200 TND',  img:'images/poignee/IM0340.jpg' },
-      { id:'IM0341', name:'Poignée Chrome T12-192', desc:'Poignée barre tubulaire finition Chrome — entraxe 192 mm.',               price:'2,175 TND',  img:'images/poignee/IM0341.jpg' },
+      { id:'IM0340', name:'Poignée Chrome T12-128', desc:'Poignée barre tubulaire finition Chrome — entraxe 128 mm.',               price:'2,200 DT',  img:'images/poignee/IM0340.jpg' },
+      { id:'IM0341', name:'Poignée Chrome T12-192', desc:'Poignée barre tubulaire finition Chrome — entraxe 192 mm.',               price:'2,175 DT',  img:'images/poignee/IM0341.jpg' },
       // ── MIRA ──
-      { id:'QNR0053', name:'Poignée Mira 1350/32-100', desc:'Poignée longue bicolore or/chrome série Mira — longueur 100 mm, entraxe 32 mm.',  price:'6,000 TND',  img:'images/poignee/QNR0053.png' },
-      { id:'QNR0052', name:'Poignée Mira 1350/32-200', desc:'Poignée longue bicolore or/chrome série Mira — longueur 200 mm, entraxe 32 mm.',  price:'9,000 TND',  img:'images/poignee/QNR0052.png' },
+      { id:'QNR0053', name:'Poignée Mira 1350/32-100', desc:'Poignée longue bicolore or/chrome série Mira — longueur 100 mm, entraxe 32 mm.',  price:'6,000 DT',  img:'images/poignee/QNR0053.png' },
+      { id:'QNR0052', name:'Poignée Mira 1350/32-200', desc:'Poignée longue bicolore or/chrome série Mira — longueur 200 mm, entraxe 32 mm.',  price:'9,000 DT',  img:'images/poignee/QNR0052.png' },
       // ── Poignée de Meuble encastrée ──
-      { id:'QNR0351', name:'Poignée de Meuble Noire', desc:'Poignée encastrée plate Noir mat — disponible en 8 tailles pour tiroirs et portes de meuble.', variants:['15cm — 3,500 TND','20cm — 3,800 TND','30cm — 5,200 TND','40cm — 7,000 TND','50cm — 9,000 TND','60cm — 11,000 TND','80cm — 13,900 TND','100cm — 16,000 TND'], price:'3,500 TND', img:'images/poignee/QNR0351.jpg', gallery:['images/poignee/QNR0351.jpg','images/poignee/QNR0351-exemple.jpg'] },
+      { id:'QNR0351', name:'Poignée de Meuble Noire', desc:'Poignée encastrée plate Noir mat — disponible en 8 tailles pour tiroirs et portes de meuble.', variants:['15cm — 3,500 DT','20cm — 3,800 DT','30cm — 5,200 DT','40cm — 7,000 DT','50cm — 9,000 DT','60cm — 11,000 DT','80cm — 13,900 DT','100cm — 16,000 DT'], price:'3,500 DT', img:'images/poignee/QNR0351.jpg', gallery:['images/poignee/QNR0351.jpg','images/poignee/QNR0351-exemple.jpg'] },
       // ── Triangle de Meuble ──
-      { id:'QNR0326', name:'Triangle de Meuble 2-3', desc:'Poignée triangulaire — style contemporain pour meubles modernes. Disponible en 3 finitions.', variants:['Noir — 1,500 TND','Fumé — 2,500 TND','Chrome — 2,000 TND'], price:'1,500 TND', img:'images/poignee/TRIANGLE.jpg' },
+      { id:'QNR0326', name:'Triangle de Meuble 2-3', desc:'Poignée triangulaire — style contemporain pour meubles modernes. Disponible en 3 finitions.', variants:['Noir — 1,500 DT','Fumé — 2,500 DT','Chrome — 2,000 DT'], price:'1,500 DT', img:'images/poignee/TRIANGLE.jpg' },
     ]
   },
 
@@ -693,11 +693,11 @@ const catalogue = {
 
 const toolCategories = [
   { icon:'📌', name:'Agrafes Tapisserie', desc:'Agrafes standard — Réf. QNR — boîte 10 000 unités', items:[
-    {code:'OUT001', name:'Agraphe 8',     ref:'Réf. QNR 004', price:'7,800 DT',  img:'images/outils/agr.png'},
-    {code:'OUT002', name:'Agraphe 10',    ref:'Réf. QNR 001', price:'8,800 DT',  img:'images/outils/agr.png'},
-    {code:'OUT003', name:'Agraphe 12',    ref:'Réf. QNR 002', price:'10,300 DT', img:'images/outils/agr.png'},
-    {code:'OUT004', name:'Agraphe 14',    ref:'Réf. QNR 003', price:'11,800 DT', img:'images/outils/agr.png'},
-    {code:'OUT005', name:'Agraphe 90/40', ref:'Réf. QNR 005', price:'25,000 DT', img:'images/outils/agr.png'},
+    {code:'OUT001', name:'Agrafe 8',     ref:'Réf. QNR 004', price:'7,800 DT',  img:'images/outils/agr.png'},
+    {code:'OUT002', name:'Agrafe 10',    ref:'Réf. QNR 001', price:'8,800 DT',  img:'images/outils/agr.png'},
+    {code:'OUT003', name:'Agrafe 12',    ref:'Réf. QNR 002', price:'10,300 DT', img:'images/outils/agr.png'},
+    {code:'OUT004', name:'Agrafe 14',    ref:'Réf. QNR 003', price:'11,800 DT', img:'images/outils/agr.png'},
+    {code:'OUT005', name:'Agrafe 90/40', ref:'Réf. QNR 005', price:'25,000 DT', img:'images/outils/agr.png'},
     {code:'OUT034', name:'Agrafeuse à Air', ref:'', price:'Sur devis', img:'images/outil%20de%20tapissserie/agrafeuse%20a%20air.jpg'},
   ]},
   { icon:'🔩', name:'Pointes Têtes & Clous', desc:'Pointes H14 + Clou F10 — boîte de 12 barettes', items:[

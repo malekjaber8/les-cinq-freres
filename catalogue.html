@@ -831,6 +831,7 @@
 
 <div class="toast-container" id="toastContainer"></div>
 <script src="script.js"></script>
+<script src="pricing.js"></script>
 <script src="cart.js"></script>
 <!-- Firebase compat SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -840,7 +841,6 @@
 <script src="stock.js"></script>
 <!-- Données catalogue (prix, articles) — partagées avec dashboard.html pour la gestion des prix -->
 <script src="catalogue-data.js"></script>
-<script src="pricing.js"></script>
 <script src="showcase.js"></script>
 <script>
 /* Nombre de qualités Ressort d'origine (fixe — ne JAMAIS faire dépendre les codes MR de cat.types.length, qui grandit avec les ajouts admin) */
@@ -871,7 +871,7 @@ const RESSORT_BASE_TYPES = 10;
           // Plusieurs variantes : une entrée par couleur/variante
           variants.forEach((v, vi) => {
             const vPrice = parsePrice(v) || parsePrice(p.price);
-            const vPriceStr = vPrice > 0 ? vPrice.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT' : p.price||'';
+            const vPriceStr = vPrice > 0 ? formatDT(vPrice) : p.price||'';
             flat.push({ code:p.id + (vi > 0 ? '-v'+vi : ''), name:p.name, price:vPriceStr, priceNum:vPrice, icon, variant:v });
           });
         }
@@ -893,7 +893,7 @@ const RESSORT_BASE_TYPES = 10;
     if (cat.isTabkaPage && Array.isArray(cat.types)) {
       cat.types.forEach(t => {
         const firstPrix = t.thicknesses && t.thicknesses[0] ? t.thicknesses[0].prix : 0;
-        flat.push({ code:'MT-'+t.id, name:'Tabka Mousse '+t.label, price:firstPrix?firstPrix.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false})+' DT':'Sur devis', priceNum:firstPrix, icon:'🟫', variant:'' });
+        flat.push({ code:'MT-'+t.id, name:'Tabka Mousse '+t.label, price:firstPrix?formatDT(firstPrix):'Sur devis', priceNum:firstPrix, icon:'🟫', variant:'' });
       });
     }
     // Matelas ressort
@@ -1073,7 +1073,7 @@ function renderAll(content) {
             <div class="p-name">TABKA ${t.label} — ${th.ep}</div>
             <div class="p-desc">${th.dim||tabka.baseDim}</div>
           </div>
-          <div class="prod-card-footer"><div class="p-price">${th.prix!=null?th.prix.toLocaleString('fr-TN',{minimumFractionDigits:3})+' DT':'Sur devis'}</div></div>
+          <div class="prod-card-footer"><div class="p-price">${th.prix!=null?formatDT(th.prix):'Sur devis'}</div></div>
         </div>`;
       });
     });
@@ -1671,7 +1671,7 @@ function renderMoussePage(content, cat) {
           <div style="display:flex;align-items:center;gap:7px;background:${t.bgColor};border:1px solid ${t.color}44;border-radius:8px;padding:6px 6px 6px 10px">
             <span style="font-size:.62rem;font-weight:700;color:#94a3b8;background:#f1f5f9;border-radius:4px;padding:1px 5px">${d.code}</span>
             <span style="font-size:.78rem;font-weight:700;color:${t.color}">${d.d}</span>
-            <span style="font-size:.78rem;font-weight:800;color:var(--navy-dark)">${d.prix.toFixed(3)} DT</span>
+            <span style="font-size:.78rem;font-weight:800;color:var(--navy-dark)">${formatDT(d.prix)}</span>
             <button onclick="addMousseToCart('${t.id}','${d.d}',${d.prix},'${d.code}')" style="width:24px;height:24px;border:none;background:${t.color};color:#fff;border-radius:6px;cursor:pointer;font-size:.78rem;display:flex;align-items:center;justify-content:center" title="Ajouter au panier">🛒</button>
           </div>` : `
           <span onclick="fillDim('${t.id}','${d.d}')" style="background:var(--gray-50);border:1px dashed var(--gray-300);color:var(--gray-600);font-size:.75rem;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer;transition:.2s;font-family:'Poppins',sans-serif" onmouseover="this.style.borderColor='${t.color}';this.style.color='${t.color}'" onmouseout="this.style.borderColor='var(--gray-300)';this.style.color='var(--gray-600)'" title="Sur devis — cliquer pour demander">
@@ -1760,8 +1760,8 @@ function addMousseToCart(typeId, dim, prix, code) {
   _jerseyPending = { typeId, dim, prix, code, label: t ? t.label : typeId };
   _jerseySelected = null;
   document.getElementById('jerseyModalTitle').textContent = (t ? t.label : typeId) + ' — ' + dim + ' cm';
-  document.getElementById('jerseyPrice0').textContent = prix.toFixed(3) + ' DT';
-  document.getElementById('jerseyPrice1').textContent = (prix + 15).toFixed(3) + ' DT';
+  document.getElementById('jerseyPrice0').textContent = formatDT(prix);
+  document.getElementById('jerseyPrice1').textContent = formatDT(prix + 15);
   document.getElementById('jerseyOpt0').style.borderColor = 'var(--gray-200)';
   document.getElementById('jerseyOpt1').style.borderColor = 'var(--gray-200)';
   document.getElementById('jerseyOpt0').classList.remove('jersey-selected');
@@ -1783,7 +1783,7 @@ function selectJerseyOpt(withJersey) {
   sel.style.background = 'rgba(43,190,200,.05)';
   const btn = document.getElementById('jerseyConfirmBtn');
   btn.disabled = false;
-  btn.textContent = '🛒 Ajouter au Panier — ' + (_jerseyPending.prix + (withJersey ? 15 : 0)).toFixed(3) + ' DT';
+  btn.textContent = '🛒 Ajouter au Panier — ' + formatDT(_jerseyPending.prix + (withJersey ? 15 : 0));
 }
 
 function confirmJerseyCart() {
@@ -1797,7 +1797,7 @@ function confirmJerseyCart() {
     catId:     'mousse-matelas',
     name:      'Matelas Mousse ' + label,
     variant:   dim + ' cm' + (withJersey ? ' — Avec Jersey' : ' — Sans Jersey'),
-    price:     finalPrix.toFixed(3) + ' DT',
+    price:     formatDT(finalPrix),
     priceNum:  finalPrix,
     qty:       1,
     icon:      '🛏️'
@@ -1981,7 +1981,7 @@ function renderTabkaTypeGrid(cat, typeIdx) {
       </div>
       <div class="stock-wrap" data-stock-id="tabka-${typeIdx}-${th.ep.replace(/\s/g,'')}"></div>
       <div class="prod-card-footer">
-        <div class="p-price">${th.prix.toFixed(3)} DT</div>
+        <div class="p-price">${formatDT(th.prix)}</div>
         <button class="add-btn" onclick="event.stopPropagation();addTabkaToCart(${typeIdx},'${th.ep}',${th.prix},'${th.dim || t.dim || cat.baseDim}','${th.code}')">🛒 Ajouter</button>
       </div>
     </div>`).join('')}
@@ -2014,7 +2014,7 @@ function addTabkaToCart(typeIdx, ep, prix, dim, code) {
     catId:     'mousse-tabka',
     name:      'Plaque Mousse TABKA ' + typeLabel,
     variant:   (dim || cat.baseDim) + ' — Ép. ' + ep,
-    price:     prix.toFixed(3) + ' DT',
+    price:     formatDT(prix),
     priceNum:  prix,
     qty:       1,
     icon:      '🟫'
@@ -2289,8 +2289,8 @@ function toolItemCard(tc, item, catIdx, itemIdx) {
   const isTnt    = typeof item === 'object' && item.tnt;
 
   const priceBlock = isTnt
-    ? `<div class="p-price" style="font-size:.82rem;line-height:1.3">📏 ${item.tntMeterPrice.toLocaleString('fr-TN',{minimumFractionDigits:3,useGrouping:false})} DT/m
-        <br><span style="font-size:.68rem;color:var(--gray-500);font-weight:600">ou 📦 ${item.tntRollPrice.toLocaleString('fr-TN',{minimumFractionDigits:3,useGrouping:false})} DT / rouleau ${item.tntRollLength}m</span></div>`
+    ? `<div class="p-price" style="font-size:.82rem;line-height:1.3">📏 ${formatNum(item.tntMeterPrice)} DT/m
+        <br><span style="font-size:.68rem;color:var(--gray-500);font-weight:600">ou 📦 ${formatNum(item.tntRollPrice)} DT / rouleau ${item.tntRollLength}m</span></div>`
     : `<div class="${hasPrix ? 'p-price' : 'p-price na'}">${hasPrix ? prix : 'Sur devis'}</div>`;
 
   const addBtn = isTnt
@@ -2641,7 +2641,7 @@ function openTntChoice(catIdx, itemIdx) {
       <div id="tnt-opt-metre" onclick="selectTntOpt('metre')" style="border:2px solid var(--teal);background:rgba(43,190,200,.06);border-radius:12px;padding:14px 16px;margin-bottom:12px;cursor:pointer">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
           <div style="font-weight:700;font-size:.88rem;color:var(--navy-dark)">📏 Au mètre</div>
-          <div style="font-weight:800;color:var(--teal-dark)">${item.tntMeterPrice.toLocaleString('fr-TN',{minimumFractionDigits:3,useGrouping:false})} DT/m</div>
+          <div style="font-weight:800;color:var(--teal-dark)">${formatNum(item.tntMeterPrice)} DT/m</div>
         </div>
         <div style="display:flex;align-items:center;gap:8px" onclick="event.stopPropagation()">
           <span style="font-size:.78rem;color:var(--gray-600)">Quantité (m) :</span>
@@ -2653,7 +2653,7 @@ function openTntChoice(catIdx, itemIdx) {
       <div id="tnt-opt-rouleau" onclick="selectTntOpt('rouleau')" style="border:2px solid var(--gray-200);border-radius:12px;padding:14px 16px;margin-bottom:18px;cursor:pointer">
         <div style="display:flex;align-items:center;justify-content:space-between">
           <div style="font-weight:700;font-size:.88rem;color:var(--navy-dark)">📦 Rouleau complet (${item.tntRollLength}m)</div>
-          <div style="font-weight:800;color:var(--navy-dark)">${item.tntRollPrice.toLocaleString('fr-TN',{minimumFractionDigits:3,useGrouping:false})} DT</div>
+          <div style="font-weight:800;color:var(--navy-dark)">${formatDT(item.tntRollPrice)}</div>
         </div>
       </div>
 
@@ -2708,7 +2708,7 @@ function updateTntTotal() {
   if (!qtyInput || !totalEl) return;
   const qty   = Math.max(1, parseInt(qtyInput.value) || 1);
   const price = parseFloat(popup.dataset.meterPrice) || 0;
-  totalEl.textContent = '= ' + (qty * price).toLocaleString('fr-TN',{minimumFractionDigits:3,useGrouping:false}) + ' DT';
+  totalEl.textContent = '= ' + formatDT(qty * price);
 }
 
 function confirmTntCart(catIdx, itemIdx) {
@@ -2726,7 +2726,7 @@ function confirmTntCart(catIdx, itemIdx) {
       catId:     'outils',
       name:      item.name,
       variant:   `${color} — Rouleau complet ${item.tntRollLength}m`,
-      price:     item.tntRollPrice.toLocaleString('fr-TN',{minimumFractionDigits:3,useGrouping:false}) + ' DT',
+      price:     formatDT(item.tntRollPrice),
       priceNum:  item.tntRollPrice,
       qty:       1,
       icon:      tc.icon
@@ -2739,7 +2739,7 @@ function confirmTntCart(catIdx, itemIdx) {
       catId:     'outils',
       name:      item.name,
       variant:   `${color} — Au mètre`,
-      price:     item.tntMeterPrice.toLocaleString('fr-TN',{minimumFractionDigits:3,useGrouping:false}) + ' DT/m',
+      price:     formatNum(item.tntMeterPrice) + ' DT/m',
       priceNum:  item.tntMeterPrice,
       qty:       qty,
       icon:      tc.icon
@@ -3075,7 +3075,7 @@ function globalSearchFn(q) {
         <div class="p-variants"></div>
       </div>
       <div class="prod-card-footer">
-        <div class="${prix != null ? 'p-price' : 'p-price na'}">${prix != null ? prix.toFixed(3) + ' DT' : 'Sur devis'}</div>
+        <div class="${prix != null ? 'p-price' : 'p-price na'}">${prix != null ? formatDT(prix) : 'Sur devis'}</div>
         ${addOnclick ? `<button class="add-btn" title="Ajouter au panier" onclick="event.stopPropagation();${addOnclick}">🛒 Ajouter</button>` : ''}
       </div>
     </div>`;

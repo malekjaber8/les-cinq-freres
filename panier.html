@@ -723,6 +723,7 @@
 
 <div class="toast-container" id="toastContainer"></div>
 <script src="script.js"></script>
+<script src="pricing.js"></script>
 <script src="cart.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
@@ -735,7 +736,7 @@
     if (typeof emailjs === 'undefined') { console.warn('EmailJS: SDK non chargé (vérifiez la connexion internet ou un bloqueur de pub).'); return; }
     if (!order.email) { console.warn('EmailJS: aucun email client sur cette commande.'); return; }
     const itemsList = (order.items || []).map(i => `${i.icon||'📦'} ${i.name}${i.variant?' — '+i.variant:''} ×${i.qty} — ${i.price}`).join('\n');
-    const totalStr  = (typeof order.total === 'number' ? order.total.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) : order.total) + ' DT';
+    const totalStr  = (typeof order.total === 'number' ? formatNum(order.total) : order.total) + ' DT';
     emailjs.send('service_blfij4m', 'template_qjou7h9', {
       to_email:   order.email,
       email:      order.email,
@@ -856,7 +857,7 @@
               <button class="qty-btn" onclick="pageUpdateQty('${item.cartId}', ${item.qty + 1})">+</button>
             </div>
           </td>
-          <td class="price-cell">${item.priceNum > 0 ? (item.priceNum * item.qty).toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT' : 'Sur devis'}</td>
+          <td class="price-cell">${item.priceNum > 0 ? formatDT(item.priceNum * item.qty) : 'Sur devis'}</td>
           <td><button class="del-btn" onclick="pageRemove('${item.cartId}')" title="Supprimer">🗑️</button></td>
         </tr>`).join('')}
       </tbody>
@@ -871,18 +872,18 @@
     const totalQty  = items.reduce((s,i) => s + i.qty, 0);
     document.getElementById('sum-count').textContent    = items.length;
     document.getElementById('sum-qty').textContent      = totalQty;
-    document.getElementById('sum-subtotal').textContent = subTotal > 0 ? subTotal.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT' : 'Sur devis';
-    document.getElementById('sum-livraison').textContent = grosArticle ? 'Sur devis' : (LIVRAISON.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT');
+    document.getElementById('sum-subtotal').textContent = subTotal > 0 ? formatDT(subTotal) : 'Sur devis';
+    document.getElementById('sum-livraison').textContent = grosArticle ? 'Sur devis' : formatDT(LIVRAISON);
 
     const articleTotal = Math.max(0, subTotal - discount);
     const sumTotalEl = document.getElementById('sum-total');
     if (subTotal <= 0) {
       sumTotalEl.textContent = 'Sur devis';
     } else if (grosArticle) {
-      sumTotalEl.innerHTML = articleTotal.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT'
+      sumTotalEl.innerHTML = formatDT(articleTotal)
         + '<div style="font-size:.68rem;font-weight:700;color:var(--gray-500);margin-top:2px">+ Livraison sur devis</div>';
     } else {
-      sumTotalEl.textContent = totalNum.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT';
+      sumTotalEl.textContent = formatDT(totalNum);
     }
     document.getElementById('livraison-note').style.display = grosArticle ? '' : 'none';
 
@@ -890,7 +891,7 @@
     if (_appliedPromo && discount > 0) {
       discRow.style.display = '';
       document.getElementById('sum-discount-code').textContent = '(' + _appliedPromo.code + ')';
-      document.getElementById('sum-discount').textContent = '-' + discount.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT';
+      document.getElementById('sum-discount').textContent = '-' + formatDT(discount);
     } else {
       discRow.style.display = 'none';
     }
@@ -1029,8 +1030,8 @@
       // Notification Telegram admin
       (function sendTelegramNotif(o) {
         const lignes = (o.items||[]).map(i => `• ${i.icon||'📦'} ${i.name}${i.variant?' — '+i.variant:''}${i.qty>1?' ×'+i.qty:''} — ${i.price}`).join('\n');
-        const total  = o.livraisonSurDevis ? 'Sur devis' : (((o.subTotal||0) + (o.livraison||0)).toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3}) + ' DT');
-        const livraisonStr = o.livraisonSurDevis ? 'Sur devis' : ((o.livraison||0).toLocaleString('fr-TN',{minimumFractionDigits:3}) + ' DT');
+        const total  = o.livraisonSurDevis ? 'Sur devis' : formatDT((o.subTotal||0) + (o.livraison||0));
+        const livraisonStr = o.livraisonSurDevis ? 'Sur devis' : formatDT(o.livraison||0);
         const msg = `🛒 <b>Nouvelle commande !</b>\n\n` +
           `👤 <b>${o.name||'—'}</b>\n` +
           `📞 ${o.phone||'—'}\n` +
@@ -1204,7 +1205,7 @@
 
   function fmtDT(n) {
     if (!n && n !== 0) return '—';
-    return n.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT';
+    return formatDT(n);
   }
 
   function showReceipt(o, docType, societe, matricule) {
@@ -1287,10 +1288,10 @@
     const items = Array.isArray(o.items) ? o.items : [];
     const livraisonSurDevis = !!o.livraisonSurDevis;
     const livraisonDT = o.livraison || getLivraisonFee();
-    const livraisonStr = livraisonSurDevis ? 'Sur devis' : (livraisonDT.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT');
+    const livraisonStr = livraisonSurDevis ? 'Sur devis' : formatDT(livraisonDT);
     document.getElementById('bl-items').innerHTML = items.map((it) => {
-      const pu    = it.priceNum > 0 ? it.priceNum.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT' : it.price || '—';
-      const total = it.priceNum > 0 ? (it.priceNum * (it.qty||1)).toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT' : '—';
+      const pu    = it.priceNum > 0 ? formatDT(it.priceNum) : it.price || '—';
+      const total = it.priceNum > 0 ? formatDT(it.priceNum * (it.qty||1)) : '—';
       return `<tr>
         <td style="font-size:.72rem;font-weight:700;color:#94a3b8">${it.code||it.productId||'—'}</td>
         <td style="font-weight:600">${it.icon||'📦'} ${it.name||'—'}</td>
@@ -1313,7 +1314,7 @@
     const subTotal = typeof o.subTotal === 'number' ? o.subTotal : (typeof o.total === 'number' ? Math.max(0, o.total - livraisonDT) : 0);
     const totalNum = subTotal > 0 ? subTotal + livraisonDT : 0;
     document.getElementById('bl-total').textContent =
-      livraisonSurDevis ? 'Sur devis' : (totalNum > 0 ? totalNum.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT' : 'Sur devis');
+      livraisonSurDevis ? 'Sur devis' : (totalNum > 0 ? formatDT(totalNum) : 'Sur devis');
 
     document.getElementById('bonOverlay').classList.add('show');
   }
@@ -1354,10 +1355,10 @@
     const items = Array.isArray(o.items) ? o.items : [];
     const livraisonSurDevis = !!o.livraisonSurDevis;
     const livraisonDT = o.livraison || getLivraisonFee();
-    const livraisonStr = livraisonSurDevis ? 'Sur devis' : (livraisonDT.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT');
+    const livraisonStr = livraisonSurDevis ? 'Sur devis' : formatDT(livraisonDT);
     document.getElementById('fac-items').innerHTML = items.map((it) => {
-      const pu    = it.priceNum > 0 ? it.priceNum.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT' : it.price || '—';
-      const total = it.priceNum > 0 ? (it.priceNum * (it.qty||1)).toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT' : '—';
+      const pu    = it.priceNum > 0 ? formatDT(it.priceNum) : it.price || '—';
+      const total = it.priceNum > 0 ? formatDT(it.priceNum * (it.qty||1)) : '—';
       return `<tr>
         <td style="font-size:.72rem;font-weight:700;color:#94a3b8">${it.code||it.productId||'—'}</td>
         <td style="font-weight:600">${it.icon||'📦'} ${it.name||'—'}</td>
@@ -1379,7 +1380,7 @@
     const subTotal = typeof o.subTotal === 'number' ? o.subTotal : (typeof o.total === 'number' ? Math.max(0, o.total - livraisonDT) : 0);
     const totalNum = subTotal > 0 ? subTotal + livraisonDT : 0;
     document.getElementById('fac-total').textContent =
-      livraisonSurDevis ? 'Sur devis' : (totalNum > 0 ? totalNum.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT' : 'Sur devis');
+      livraisonSurDevis ? 'Sur devis' : (totalNum > 0 ? formatDT(totalNum) : 'Sur devis');
 
     document.getElementById('facOverlay').classList.add('show');
   }

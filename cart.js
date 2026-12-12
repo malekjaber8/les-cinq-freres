@@ -170,7 +170,7 @@ const Cart = {
 
     container.innerHTML = items.map(item => {
       const lineTotal = item.priceNum > 0
-        ? (item.priceNum * item.qty).toLocaleString('fr-TN', {minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT'
+        ? formatDT(item.priceNum * item.qty)
         : item.price || 'Sur devis';
       const unitLabel = item.priceNum > 0 && item.qty > 1
         ? `<span style="font-size:.72rem;color:var(--gray-400);font-weight:400">${item.price} × ${item.qty}</span>`
@@ -205,12 +205,12 @@ const Cart = {
     const LIVRAISON = grosArticle ? 0 : parseFloat(localStorage.getItem('5f_livraison_fee') || '9');
     const subTotal  = items.reduce((s, i) => s + (i.priceNum * i.qty), 0);
     const total     = (!grosArticle && subTotal > 0) ? subTotal + LIVRAISON : 0;
-    const livraisonStr = grosArticle ? 'Sur devis' : (LIVRAISON.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT');
+    const livraisonStr = grosArticle ? 'Sur devis' : formatDT(LIVRAISON);
     footer.innerHTML = `
       <div style="background:var(--gray-50);border-radius:var(--radius);padding:10px 14px;margin-bottom:10px">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:.83rem;margin-bottom:6px">
           <span style="color:var(--gray-600)">Sous-total</span>
-          <span style="font-weight:600;color:var(--gray-800)">${subTotal > 0 ? subTotal.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT' : 'Sur devis'}</span>
+          <span style="font-weight:600;color:var(--gray-800)">${subTotal > 0 ? formatDT(subTotal) : 'Sur devis'}</span>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:.83rem;margin-bottom:8px">
           <span style="color:var(--gray-600)">🚚 Livraison</span>
@@ -218,7 +218,7 @@ const Cart = {
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--gray-200);padding-top:8px">
           <span style="font-size:.88rem;font-weight:700;color:var(--navy-dark)">Total TTC</span>
-          <span style="font-family:'Raleway',sans-serif;font-size:1.15rem;font-weight:800;color:var(--navy-dark)">${(!grosArticle && total > 0) ? total.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT' : 'Sur devis'}</span>
+          <span style="font-family:'Raleway',sans-serif;font-size:1.15rem;font-weight:800;color:var(--navy-dark)">${(!grosArticle && total > 0) ? formatDT(total) : 'Sur devis'}</span>
         </div>
       </div>
       <a href="panier.html" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:linear-gradient(135deg,var(--teal),var(--navy-light));color:var(--white);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;text-decoration:none;margin-bottom:8px;box-shadow:0 4px 16px rgba(43,190,200,.3)">

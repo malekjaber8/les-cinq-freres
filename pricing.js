@@ -5,9 +5,15 @@
    défini dans catalogue-data.js.
    ================================================================ */
 
+/* Formate un nombre décimal dans le style du site : "5,500" (virgule, 3 décimales) */
+function formatNum(n, decimals) {
+  decimals = decimals == null ? 3 : decimals;
+  return Number(n).toLocaleString('fr-TN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: false }).replace('.', ',');
+}
+
 /* Formate un prix numérique (en DT) dans le style du site : "5,500 DT" */
 function formatDT(n) {
-  return Number(n).toLocaleString('fr-TN', { minimumFractionDigits: 3, maximumFractionDigits: 3, useGrouping: false }).replace('.', ',') + ' DT';
+  return formatNum(n) + ' DT';
 }
 
 /* Lit un nombre depuis une étiquette "... 5,500 DT ..." */
@@ -172,7 +178,7 @@ function deletePriceOverride(db, key) {
 
 if (typeof window !== 'undefined') {
   window.PricingShared = {
-    formatDT, parsePriceStr, replaceVariantPrice,
+    formatDT, formatNum, parsePriceStr, replaceVariantPrice,
     flattenPriceableItems, applyPriceOverrides,
     loadPriceOverrides, savePriceOverride, deletePriceOverride,
   };

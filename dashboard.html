@@ -809,6 +809,7 @@
 </div>
 
 <script src="script.js"></script>
+<script src="pricing.js"></script>
 <script src="cart.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
@@ -816,7 +817,6 @@
 <script src="firebase-init.js"></script>
 <!-- Données catalogue + logique de prix partagées — alimente la section "Gestion des Prix" -->
 <script src="catalogue-data.js"></script>
-<script src="pricing.js"></script>
 <script src="showcase.js"></script>
 <script>
   /* ══════════════════════════════════════════
@@ -932,7 +932,7 @@
 
     // Stats
     document.getElementById('stat-orders').textContent = u.orders || 0;
-    document.getElementById('stat-spent').textContent  = (u.totalSpent || 0) + ' DT';
+    document.getElementById('stat-spent').textContent  = formatDT(u.totalSpent || 0);
     document.getElementById('stat-points').textContent = u.points || 0;
     document.getElementById('stat-since').textContent  = (u.createdAt || '—').split(' ').slice(2).join(' ') || '2024';
     document.getElementById('orderBadge').textContent  = u.orders || 0;
@@ -1492,7 +1492,7 @@
         ? (a.targetCat === 'ressort' ? 'Ressort — ' + a.typeLabel : (a.isNewType ? a.typeLabel : a.typeId) + ' — ' + (a.dim||'') + (a.ep?(' / '+a.ep):''))
         : a.name;
       const catLabel = isSpecial ? catNice[a.targetCat] : (isTool ? ('Outils — '+a.toolSubcat) : (ART_STANDARD_LABELS[a.catId]||a.catId));
-      const price = isSpecial ? (a.targetCat==='ressort' ? 'Grille de prix' : (a.prix+' DT')) : a.price;
+      const price = isSpecial ? (a.targetCat==='ressort' ? 'Grille de prix' : formatDT(a.prix)) : a.price;
       const img = isSpecial ? a.typeImg : a.img;
       return `<div style="background:#fff;border:1px solid var(--gray-100);border-radius:14px;padding:14px 18px;margin-bottom:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
         <div style="width:46px;height:46px;border-radius:10px;background:var(--gray-50);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
@@ -1957,7 +1957,7 @@
       const expired = p.expiresAt && p.expiresAt < today;
       const statusLabel = expired ? '⏰ Expiré' : (p.active ? '✅ Actif' : '⏸️ Désactivé');
       const statusColor = expired ? '#94a3b8' : (p.active ? '#166534' : '#b45309');
-      const valLabel = p.type === 'percent' ? p.value + '%' : p.value + ' DT';
+      const valLabel = p.type === 'percent' ? p.value + '%' : formatDT(p.value);
       return `<div style="background:#fff;border:1px solid var(--gray-100);border-radius:14px;padding:14px 18px;margin-bottom:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
         <div style="flex:1;min-width:140px">
           <div style="font-size:.9rem;font-weight:800;color:var(--navy-dark);letter-spacing:.04em">${p.code}</div>
@@ -2160,8 +2160,7 @@
       subTotal    += (parseFloat(inp.value) || 0) * qty;
     });
     const total = subTotal + livraison;
-    document.getElementById('editTotalDisplay').textContent =
-      total.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT';
+    document.getElementById('editTotalDisplay').textContent = formatDT(total);
   }
 
   /* ── Catalogue produits (construit depuis toutes les commandes) ── */
@@ -2281,7 +2280,7 @@
       name: finalName, code: finalCode, icon: finalIcon,
       variant: finalVariant, qty, priceNum: finalPrice,
       price: finalPrice > 0
-        ? finalPrice.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT'
+        ? formatDT(finalPrice)
         : 'Sur devis'
     }, rowId);
     document.getElementById('editItemsList').appendChild(wrapper.firstChild);
@@ -2330,7 +2329,7 @@
         variant:  row.dataset.variant || '',
         qty,
         priceNum: price,
-        price:    price > 0 ? price.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT' : 'Sur devis',
+        price:    price > 0 ? formatDT(price) : 'Sur devis',
       });
     });
 
@@ -2477,7 +2476,7 @@
         <div style="font-size:.76rem;color:#1b5e20;margin-top:3px">Livrées</div>
       </div>
       <div style="background:linear-gradient(135deg,var(--navy-dark),var(--teal-dark));border-radius:14px;padding:18px;text-align:center">
-        <div style="font-size:1.5rem;font-weight:800;color:#fff">${totalDT.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false})} DT</div>
+        <div style="font-size:1.5rem;font-weight:800;color:#fff">${formatDT(totalDT)}</div>
         <div style="font-size:.76rem;color:rgba(255,255,255,.75);margin-top:3px">Total dépensé</div>
       </div>`;
 
@@ -2512,7 +2511,7 @@
       const status = o.status || 'En attente';
       const sc     = statusStyle[status] || statusStyle['En attente'];
       const items  = Array.isArray(o.items) ? o.items : [];
-      const total  = o.livraisonSurDevis ? 'Sur devis' : (o.total ? (typeof o.total === 'number' ? o.total.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) : o.total) : '—');
+      const total  = o.livraisonSurDevis ? 'Sur devis' : (o.total ? (typeof o.total === 'number' ? formatNum(o.total) : o.total) : '—');
 
       return `
       <div style="background:#fff;border:1px solid var(--gray-100);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.05)">
@@ -2677,7 +2676,7 @@
           <div style="font-weight:800;font-size:.92rem;color:#1B4E7A;margin-bottom:2px">Nouvelle commande !</div>
           <div style="font-size:.82rem;font-weight:700;color:#0d9488">${clientName}${city?' — '+city:''}</div>
           ${itemsText ? `<div style="font-size:.75rem;color:#64748b;margin-top:5px;white-space:pre-line">${itemsText}${items.length>3?`\n• +${items.length-3} autre(s)`:''}</div>` : ''}
-          <div style="font-size:.85rem;font-weight:800;color:#1B4E7A;margin-top:6px">${total === 'Sur devis' ? total : (typeof total === 'number' ? total.toLocaleString('fr-TN',{minimumFractionDigits:3}) : total) + ' DT'}</div>
+          <div style="font-size:.85rem;font-weight:800;color:#1B4E7A;margin-top:6px">${total === 'Sur devis' ? total : (typeof total === 'number' ? formatNum(total) : total) + ' DT'}</div>
         </div>
         <button onclick="this.closest('div[style]').remove()" style="background:none;border:none;cursor:pointer;font-size:1rem;color:#94a3b8;padding:0;line-height:1;flex-shrink:0">✕</button>
       </div>
@@ -2697,7 +2696,7 @@
     // 3. Notification navigateur (fonctionne même si l'onglet est en arrière-plan)
     if ('Notification' in window && Notification.permission === 'granted') {
       const notif = new Notification('🛒 Nouvelle commande — Les Cinq Frères', {
-        body: `Client : ${clientName}${city?' ('+city+')':''}\nMontant : ${total === 'Sur devis' ? total : total + ' DT'}${itemsText?'\n'+itemsText:''}`,
+        body: `Client : ${clientName}${city?' ('+city+')':''}\nMontant : ${total === 'Sur devis' ? total : (typeof total === 'number' ? formatNum(total) : total) + ' DT'}${itemsText?'\n'+itemsText:''}`,
         icon: 'logo.png',
         badge: 'logo.png',
         tag: 'new-order-' + (order._id || order.id || Date.now()),
@@ -2738,7 +2737,7 @@
         <div style="font-size:.75rem;color:#0d47a1">Livrées</div>
       </div>
       <div style="background:linear-gradient(135deg,var(--navy-dark),var(--teal-dark));border-radius:12px;padding:16px;text-align:center">
-        <div style="font-size:1.4rem;font-weight:800;color:#fff">${totalDT.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false})} DT</div>
+        <div style="font-size:1.4rem;font-weight:800;color:#fff">${formatDT(totalDT)}</div>
         <div style="font-size:.75rem;color:rgba(255,255,255,.7)">Chiffre d'affaires</div>
       </div>`;
   }
@@ -2847,7 +2846,7 @@
           <button onclick="requestDeleteOrder('${safeId}')" style="padding:7px 14px;background:#e53e3e;color:#fff;border:none;border-radius:8px;font-family:'Poppins',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer">
             🗑️ Supprimer
           </button>
-          <div style="font-family:'Raleway',sans-serif;font-size:1.1rem;font-weight:800;color:var(--navy-dark)">${total === 'Sur devis' ? total : total + ' DT'}</div>
+          <div style="font-family:'Raleway',sans-serif;font-size:1.1rem;font-weight:800;color:var(--navy-dark)">${total === 'Sur devis' ? total : (typeof total === 'number' ? formatNum(total) : total) + ' DT'}</div>
         </div>
       </div>
     </div>`;

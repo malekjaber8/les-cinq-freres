@@ -172,6 +172,7 @@
 
 <div class="toast-container" id="toastContainer"></div>
 <script src="script.js"></script>
+<script src="pricing.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="firebase-init.js"></script>
@@ -246,7 +247,7 @@
         <div class="lbl" style="color:#1b5e20">Livrées</div>
       </div>
       <div class="stat-box" style="background:linear-gradient(135deg,var(--navy-dark),var(--teal-dark));border:none">
-        <div class="val" style="color:#fff;font-size:1.2rem">${totalDT.toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false})} DT</div>
+        <div class="val" style="color:#fff;font-size:1.2rem">${formatDT(totalDT)}</div>
         <div class="lbl" style="color:rgba(255,255,255,.75)">Total dépensé</div>
       </div>`;
   }
@@ -274,7 +275,7 @@
       const sc     = STATUS_STYLE[status] || STATUS_STYLE['En attente'];
       const items  = Array.isArray(o.items) ? o.items : [];
       const total  = typeof o.total === 'number'
-        ? o.total.toLocaleString('fr-TN', {minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false}) + ' DT'
+        ? formatDT(o.total)
         : (o.total || '—');
 
       const itemsHTML = items.length
