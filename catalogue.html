@@ -19,6 +19,7 @@
     /* ===== TOP NAV (cnav — identique à maquette/catalogue.html v7) ===== */
     .cnav { position:sticky; top:0; z-index:200; background:linear-gradient(100deg, var(--navy-dark) 0%, var(--teal-dark) 55%, #16707A 100%); box-shadow:0 6px 20px rgba(18,47,75,.25); }
     .cnav__in { display:flex; align-items:center; gap:16px; padding:12px 24px; }
+    .cat-nav-left-group { display:flex; align-items:center; gap:12px; margin-right:auto; }
     .cnav__cats { display:none; }
     .cnav__brand { display:flex; align-items:center; gap:12px; color:#fff !important; margin-right:auto; text-decoration:none; }
     .cnav__brand img { height:44px; width:44px; object-fit:contain; background:#fff; border-radius:8px; padding:3px; }
@@ -54,15 +55,17 @@
     .cs__chev { color:var(--gray-400); display:grid; transform:rotate(-90deg); transition:transform .2s; }
     .cs__chev svg { width:16px; height:16px; }
     .cs__chev.is-open { transform:none; }
-    .cs__item.is-open { background:rgba(43,190,200,.12); font-weight:600; }
-    .cs__item.is-open .cs__ic { background:linear-gradient(135deg, var(--teal), var(--navy-light)); color:#fff; }
-    .cs__item.is-open .cs__count { background:#fff; color:var(--teal-dark); }
+    .cs__item.is-open, .cat-item.active { background:rgba(43,190,200,.12); font-weight:600; }
+    .cs__item.is-open .cs__ic, .cat-item.active .cs__ic { background:linear-gradient(135deg, var(--teal), var(--navy-light)); color:#fff; }
+    .cs__item.is-open .cs__count, .cat-item.active .cs__count { background:#fff; color:var(--teal-dark); }
     .cs__subs { display:grid; gap:6px; padding:8px 0 8px 46px; }
+    .cat-sub { display:none; }
+    .cat-sub.open { display:grid; }
     .cs__sub { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border:1px solid var(--gray-200); border-radius:8px; font:500 13px/18px 'Poppins',sans-serif; color:var(--gray-600); background:#fff; cursor:pointer; text-decoration:none; }
     .cs__sub span { font-size:11px; color:var(--gray-400); }
     .cs__sub:hover { border-color:var(--teal); color:var(--navy-dark); }
-    .cs__sub.is-active { border-color:var(--teal); background:var(--teal); color:#fff; font-weight:600; }
-    .cs__sub.is-active span { color:rgba(255,255,255,.85); }
+    .cs__sub.is-active, .cat-sub-item.active { border-color:var(--teal); background:var(--teal); color:#fff; font-weight:600; }
+    .cs__sub.is-active span, .cat-sub-item.active span { color:rgba(255,255,255,.85); }
     .cs__help { margin:20px 8px 0; padding:16px; border-radius:12px; background:linear-gradient(135deg, var(--navy-dark), var(--teal-dark)); color:#fff; display:grid; gap:6px; }
     .cs__help b { font:600 14px/20px 'Poppins',sans-serif; }
     .cs__help span { font:400 12px/18px 'Poppins',sans-serif; color:rgba(255,255,255,.75); margin-bottom:6px; }
@@ -521,6 +524,7 @@
     @media(max-width:720px){
       .cnav__in { padding:10px 12px; gap:8px; }
       .cnav__brand small { display:none; }
+      .cnav__brand .brand { display:none; }
       .cnav__brand img { height:38px; width:38px; }
       .cnav__btn span { display:none; }
       .cnav__btn { width:40px; padding:0; justify-content:center; }
@@ -1094,9 +1098,14 @@ function closeMobileSidebar() {
 }
 
 function showCat(id, el) {
-  if (el && el.tagName) {
-    if (el instanceof Event) { el.stopPropagation(); el = null; }
-    else { document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active')); if(el.classList) el.classList.add('active'); }
+  if (el instanceof Event) {
+    el.stopPropagation();
+    document.querySelectorAll('.cat-sub-item').forEach(c => c.classList.remove('active'));
+    if (el.currentTarget && el.currentTarget.classList) el.currentTarget.classList.add('active');
+  } else if (el && el.tagName) {
+    document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.cat-sub-item').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
   }
   currentCat = id;
   render(id);
@@ -1105,9 +1114,11 @@ function showCat(id, el) {
 
 function toggleSub(subId, el, catId) {
   document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.cat-sub-item').forEach(c => c.classList.remove('active'));
   if(el && el.classList) el.classList.add('active');
   const sub = document.getElementById(subId);
-  if (sub) sub.classList.toggle('open');
+  const isOpen = sub ? sub.classList.toggle('open') : false;
+  if (el && el.querySelector) { const chev = el.querySelector('.cs__chev'); if (chev) chev.classList.toggle('is-open', isOpen); }
   currentCat = catId;
   render(catId);
   // Ne pas fermer la sidebar mobile — l'utilisateur doit voir les sous-catégories
@@ -1125,7 +1136,7 @@ function render(id) {
   if (cat.filter && cat.parent) {
     const parent = catalogue[cat.parent];
     const filtered = parent.products.filter(p => p.sub === cat.filter);
-    pietSubFilter = 'all';
+    pietSubFilter = (cat.parent === 'pietement') ? cat.filter : 'all';
     pietSizeFilter = 'all';
     renderProductList(content, { ...parent, products: filtered, label: cat.label || parent.label, icon: cat.icon || parent.icon, parent: cat.parent });
     refreshAllStock();
@@ -1332,11 +1343,12 @@ function renderProductList(content, cat) {
 
   // Sous-onglets + filtre hauteur pour piètement
   if (cat.parent === 'pietement') {
+    const sf = pietSubFilter;
     html += `<div class="sub-tabs subtabs">
-      <button class="sub-tab active is-on" onclick="filterSub(this,'all')">Tous</button>
-      <button class="sub-tab" onclick="filterSub(this,'bois')">Bois</button>
-      <button class="sub-tab" onclick="filterSub(this,'metal')">Métal</button>
-      <button class="sub-tab" onclick="filterSub(this,'plastique')">Plastique</button>
+      <button class="sub-tab ${sf==='all'?'active is-on':''}" onclick="filterSub(this,'all')">Tous</button>
+      <button class="sub-tab ${sf==='bois'?'active is-on':''}" onclick="filterSub(this,'bois')">Bois</button>
+      <button class="sub-tab ${sf==='metal'?'active is-on':''}" onclick="filterSub(this,'metal')">Métal</button>
+      <button class="sub-tab ${sf==='plastique'?'active is-on':''}" onclick="filterSub(this,'plastique')">Plastique</button>
     </div>`;
 
     // Collecter toutes les tailles disponibles
@@ -1413,6 +1425,13 @@ function productCard(p, catId) {
     : (isNouveaute ? `<div class="cc__new">${SVG.sparkle.replace('width="18" height="18"','width="11" height="11"')} Nouveauté</div>` : '');
   const videoBadge = p.video ? `<div class="cc__video">${SVG.film.replace('width="18" height="18"','width="11" height="11"')} Vidéo</div>` : '';
 
+  const hasMultipleVariants = p.variants && p.variants.length > 1;
+  let fromPrefix = '';
+  if (hasMultipleVariants) {
+    const vPrices = new Set(p.variants.map(v => v.split(/\s+—\s+/).pop().trim()));
+    if (vPrices.size > 1) fromPrefix = '<span>à partir de</span>';
+  }
+
   const priceDisplay = isRouleau
     ? `<div class="cc__price" style="font-size:16px;line-height:1.2">${formatDT ? formatDT(priceNum) : p.price + ' DT'}
         <span style="display:block;font-size:.62rem;color:var(--gray-400);font-weight:500">${p.priceNote||'/ rouleau · prix confirmé par tél.'}</span>
@@ -1423,9 +1442,8 @@ function productCard(p, catId) {
     ? `<div class="cc__price cc__price--promo">${p.price}</div>`
     : p.price === 'En arrivage'
     ? `<div style="display:inline-flex;align-items:center;gap:4px;background:#fff3e0;color:#e65100;border:1px solid #ffcc80;border-radius:50px;font-size:.68rem;font-weight:700;padding:3px 10px">${SVG.truck.replace('width="18" height="18"','width="13" height="13"')} En arrivage</div>`
-    : `<div class="${p.price==='À confirmer'||p.price==='Sur devis'?'cc__price na':'cc__price'}">${p.price}</div>`;
+    : `<div class="${p.price==='À confirmer'||p.price==='Sur devis'?'cc__price na':'cc__price'}">${fromPrefix}${p.price}</div>`;
 
-  const hasMultipleVariants = p.variants && p.variants.length > 1;
   const stockQty  = (typeof Stock !== 'undefined') ? Stock.get(p.id) : undefined;
   const isOut     = !isRouleau && !hasMultipleVariants && stockQty === 0;
   const addBtn = p.price === 'En arrivage'
@@ -1453,7 +1471,7 @@ function productCard(p, catId) {
       ${rouleauBadge}
       <h3 class="cc__name">${p.name}</h3>
       <p class="cc__desc">${p.desc}</p>
-      <div class="cc__vars">${(p.variants||[]).slice(0,3).map((v,i)=>`<span class="cc__var${i===0?' is-on':''}">${v}</span>`).join('')}${(p.variants||[]).length>3?`<span class="cc__var cc__var--more">+${p.variants.length-3}</span>`:''}</div>
+      <div class="cc__vars">${(p.variants||[]).slice(0,3).map((v,i)=>`<span class="cc__var${i===0?' is-on':''}">${v.replace(/(\d+(?:[.,]\d+)?)cm\b/g,'$1 cm')}</span>`).join('')}${(p.variants||[]).length>3?`<span class="cc__var cc__var--more">+${p.variants.length-3}</span>`:''}</div>
       <span class="cc__stock" data-cstock-id="${p.id}" style="display:none"></span>
     </div>
     <div class="cc__foot">
@@ -3035,8 +3053,8 @@ function initPietFilterPanel() {
     <div class="pfp-section">
       <div class="pfp-title">${SVG.ruler.replace('width="16" height="16"','width="14" height="14"')} Hauteur (cm)</div>
       <div class="pfp-range-vals">
-        <span id="pfMinLbl">${PIET_H_MIN}cm</span>
-        <span id="pfMaxLbl">${PIET_H_MAX}cm</span>
+        <span id="pfMinLbl">${PIET_H_MIN} cm</span>
+        <span id="pfMaxLbl">${PIET_H_MAX} cm</span>
       </div>
       <div class="pfp-dual-range">
         <div class="pfp-track"><div class="pfp-fill" id="pfFill"></div></div>
@@ -3074,8 +3092,8 @@ function updatePietRange(which) {
   let maxV = parseFloat(document.getElementById('pfMax').value);
   if (which === 'min' && minV > maxV) { minV = maxV; document.getElementById('pfMin').value = minV; }
   if (which === 'max' && maxV < minV) { maxV = minV; document.getElementById('pfMax').value = maxV; }
-  document.getElementById('pfMinLbl').textContent = String(minV).replace('.',',') + 'cm';
-  document.getElementById('pfMaxLbl').textContent = String(maxV).replace('.',',') + 'cm';
+  document.getElementById('pfMinLbl').textContent = String(minV).replace('.',',') + ' cm';
+  document.getElementById('pfMaxLbl').textContent = String(maxV).replace('.',',') + ' cm';
   updatePietRangeFill();
 }
 
@@ -3129,7 +3147,7 @@ function applyPietFilter() {
 
   const content = document.getElementById('catContent');
   const subtitle = [
-    !isDefaultH ? `${String(minV).replace('.',',')}–${String(maxV).replace('.',',')}cm` : '',
+    !isDefaultH ? `${String(minV).replace('.',',')}–${String(maxV).replace('.',',')} cm` : '',
     selMats.length < 3 ? selMats.join(', ') : '',
     selCols.length ? selCols.join(', ') : ''
   ].filter(Boolean).join(' · ') || 'Tous les piètements';
@@ -3148,8 +3166,8 @@ function applyPietFilter() {
 function resetPietFilter() {
   document.getElementById('pfMin').value = PIET_H_MIN;
   document.getElementById('pfMax').value = PIET_H_MAX;
-  document.getElementById('pfMinLbl').textContent = PIET_H_MIN + 'cm';
-  document.getElementById('pfMaxLbl').textContent = PIET_H_MAX + 'cm';
+  document.getElementById('pfMinLbl').textContent = PIET_H_MIN + ' cm';
+  document.getElementById('pfMaxLbl').textContent = PIET_H_MAX + ' cm';
   updatePietRangeFill();
   document.querySelectorAll('.pf-mat').forEach(i => i.checked = true);
   document.querySelectorAll('.pf-col').forEach(i => i.checked = false);
@@ -3182,9 +3200,9 @@ function filterByPietSize(btn, size) {
 function applyPietFilters() {
   const cat = catalogue[currentCat];
   if (!cat) return;
-  const source = cat.parent === 'pietement'
-    ? catalogue.pietement.products.filter(p => p.sub === cat.filter)
-    : (catalogue.pietement ? catalogue.pietement.products : (cat.products || []));
+  const source = (cat.parent === 'pietement' || currentCat === 'pietement')
+    ? catalogue.pietement.products
+    : (cat.products || []);
 
   let filtered = source;
   if (pietSubFilter !== 'all') filtered = filtered.filter(p => p.sub === pietSubFilter);
@@ -3442,22 +3460,35 @@ function initCatalogue() {
   if (catParam && catalogue[catParam]) {
     currentCat = catParam;
 
-    // Activer le bon item dans la sidebar
+    // Réinitialiser tout l'état actif de la sidebar
     document.querySelectorAll('.cat-item').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.cat-sub-item').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.cs__chev').forEach(el => el.classList.remove('is-open'));
+    document.querySelectorAll('.cat-sub').forEach(el => el.classList.remove('open'));
 
-    // Ouvrir les sous-menus parents si nécessaire
     const cat = catalogue[catParam];
-    if (cat.parent === 'mousse') {
-      document.getElementById('mousse-sub') && document.getElementById('mousse-sub').classList.add('open');
-    }
-    if (cat.parent === 'pietement') {
-      document.getElementById('pietement-sub') && document.getElementById('pietement-sub').classList.add('open');
-    }
-    if (cat.parent === 'socle') {
-      document.getElementById('socle-sub') && document.getElementById('socle-sub').classList.add('open');
-    }
-    if (cat.parent === 'chaise') {
-      document.getElementById('chaise-sub') && document.getElementById('chaise-sub').classList.add('open');
+    if (cat.parent) {
+      // Catégorie avec sous-menu (mousse, pietement, socle, chaise…) : ouvrir le sous-menu,
+      // activer l'item parent, et surligner la sous-catégorie précise
+      const subId = cat.parent + '-sub';
+      const subEl = document.getElementById(subId);
+      if (subEl) {
+        subEl.classList.add('open');
+        const parentItem = subEl.previousElementSibling;
+        if (parentItem && parentItem.classList.contains('cat-item')) {
+          parentItem.classList.add('active');
+          const chev = parentItem.querySelector('.cs__chev');
+          if (chev) chev.classList.add('is-open');
+        }
+        subEl.querySelectorAll('.cat-sub-item').forEach(el => {
+          if ((el.getAttribute('onclick') || '').includes("'" + catParam + "'")) el.classList.add('active');
+        });
+      }
+    } else {
+      // Catégorie simple sans sous-menu : activer l'item correspondant
+      document.querySelectorAll('.cat-item').forEach(el => {
+        if ((el.getAttribute('onclick') || '').includes("'" + catParam + "'")) el.classList.add('active');
+      });
     }
 
     render(catParam);

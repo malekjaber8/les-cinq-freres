@@ -3,6 +3,13 @@
    Fonctionne sur toutes les pages du site
    ================================================================ */
 
+function _cartSvg(inner, size) {
+  return `<svg class="lcf-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+}
+const CART_ICON_SVG  = (size=18) => _cartSvg('<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>', size);
+const TRUCK_ICON_SVG = (size=18) => _cartSvg('<path d="M14 18V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/><path d="M14 9h4l4 4v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>', size);
+const TRASH_ICON_SVG = (size=18) => _cartSvg('<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>', size);
+
 const Cart = {
 
   /* ---------- Lecture / Écriture ---------- */
@@ -120,7 +127,7 @@ const Cart = {
         <!-- Header -->
         <div style="background:linear-gradient(135deg,var(--navy-dark),var(--teal-dark));padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
           <div style="display:flex;align-items:center;gap:12px">
-            <span style="font-size:1.4rem">🛒</span>
+            <span style="display:inline-flex;color:#fff">${CART_ICON_SVG(22)}</span>
             <div>
               <div style="font-family:'Raleway',sans-serif;font-weight:800;font-size:1rem;color:var(--white)">Mon Panier</div>
               <div class="cart-count-text" style="font-size:.75rem;color:rgba(255,255,255,.7)">0 article</div>
@@ -159,7 +166,7 @@ const Cart = {
     if (!items.length) {
       container.innerHTML = `
         <div style="text-align:center;padding:60px 20px;color:var(--gray-400)">
-          <div style="font-size:3.5rem;margin-bottom:16px;opacity:.4">🛒</div>
+          <div style="display:flex;justify-content:center;margin-bottom:16px;opacity:.4">${CART_ICON_SVG(56)}</div>
           <div style="font-size:.95rem;font-weight:600;color:var(--gray-600);margin-bottom:6px">Votre panier est vide</div>
           <div style="font-size:.82rem">Explorez notre catalogue pour ajouter des articles.</div>
           <a href="catalogue.html" style="display:inline-block;margin-top:16px;padding:10px 22px;background:linear-gradient(135deg,var(--teal),var(--navy-light));color:var(--white);border-radius:50px;font-size:.85rem;font-weight:600;text-decoration:none">Voir le catalogue</a>
@@ -193,7 +200,7 @@ const Cart = {
               <button onclick="Cart.updateQty('${item.cartId}', ${item.qty - 1})" style="width:24px;height:24px;border:1px solid var(--gray-200);border-radius:6px;background:var(--gray-50);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--gray-800)">−</button>
               <span style="font-size:.85rem;font-weight:700;color:var(--navy-dark);min-width:20px;text-align:center">${item.qty}</span>
               <button onclick="Cart.updateQty('${item.cartId}', ${item.qty + 1})" style="width:24px;height:24px;border:1px solid var(--gray-200);border-radius:6px;background:var(--gray-50);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--gray-800)">+</button>
-              <button onclick="Cart.remove('${item.cartId}')" style="width:24px;height:24px;border:none;background:rgba(229,62,62,.08);border-radius:6px;cursor:pointer;font-size:.8rem;color:var(--error)" title="Supprimer">🗑️</button>
+              <button onclick="Cart.remove('${item.cartId}')" style="width:24px;height:24px;border:none;background:rgba(229,62,62,.08);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--error)" title="Supprimer">${TRASH_ICON_SVG(14)}</button>
             </div>
           </div>
         </div>
@@ -213,7 +220,7 @@ const Cart = {
           <span style="font-weight:600;color:var(--gray-800)">${subTotal > 0 ? formatDT(subTotal) : 'Sur devis'}</span>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:.83rem;margin-bottom:8px">
-          <span style="color:var(--gray-600)">🚚 Livraison</span>
+          <span style="color:var(--gray-600);display:inline-flex;align-items:center;gap:5px">${TRUCK_ICON_SVG(14)} Livraison</span>
           <span style="font-weight:600;color:var(--teal-dark)">${livraisonStr}</span>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--gray-200);padding-top:8px">
@@ -222,19 +229,33 @@ const Cart = {
         </div>
       </div>
       <a href="panier.html" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:linear-gradient(135deg,var(--teal),var(--navy-light));color:var(--white);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;text-decoration:none;margin-bottom:8px;box-shadow:0 4px 16px rgba(43,190,200,.3)">
-        🛒 Voir mon panier & Commander
+        ${CART_ICON_SVG(16)} Voir mon panier & Commander
       </a>
-      <button onclick="Cart.clear()" style="width:100%;padding:10px;background:transparent;border:1px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.82rem;color:var(--gray-600);cursor:pointer">🗑️ Vider le panier</button>`;
+      <button onclick="Cart.clear()" style="width:100%;padding:10px;background:transparent;border:1px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.82rem;color:var(--gray-600);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">${TRASH_ICON_SVG(13)} Vider le panier</button>`;
   },
 
   /* ================================================================
      BOUTON FLOTTANT (injecté dans la navbar)
      ================================================================ */
   injectCartBtn() {
-    // Cherche les emplacements dans les navbars
+    // Cat-nav (catalogue.html) : design "cnav" dédié, inséré après la recherche, avant "Mes commandes"
+    const cnavTarget = document.querySelector('.cat-nav-right');
+    if (cnavTarget && !cnavTarget.querySelector('.cart-trigger-btn')) {
+      const a = document.createElement('a');
+      a.href = '#';
+      a.className = 'cart-trigger-btn cnav__btn cnav__btn--icon';
+      a.setAttribute('title', 'Mon panier');
+      a.setAttribute('aria-label', 'Mon panier');
+      a.onclick = (e) => { e.preventDefault(); Cart.openDrawer(); };
+      a.innerHTML = `${CART_ICON_SVG(20)}<b class="cart-badge cnav__badge" style="display:none">0</b>`;
+      const search = cnavTarget.querySelector('.cnav__search, .desktop-search-wrap');
+      if (search && search.nextSibling) search.parentNode.insertBefore(a, search.nextSibling);
+      else cnavTarget.prepend(a);
+    }
+
+    // Autres pages (accueil, panier, dashboard…) : bouton flottant générique
     const targets = [
       document.querySelector('.nav-cta'),
-      document.querySelector('.cat-nav-right'),
       document.querySelector('.topbar-right'),
     ];
     targets.forEach(target => {
@@ -243,8 +264,8 @@ const Cart = {
       btn.className = 'cart-trigger-btn';
       btn.onclick = () => Cart.openDrawer();
       btn.setAttribute('title', 'Mon panier');
-      btn.style.cssText = 'position:relative;width:40px;height:40px;background:linear-gradient(135deg,var(--teal),var(--navy-light));border:none;border-radius:10px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.3s';
-      btn.innerHTML = `🛒<span class="cart-badge" style="display:none;position:absolute;top:-6px;right:-6px;background:#E53E3E;color:#fff;font-size:.62rem;font-weight:800;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;border:2px solid #fff;font-family:'Poppins',sans-serif">0</span>`;
+      btn.style.cssText = 'position:relative;width:40px;height:40px;background:linear-gradient(135deg,var(--teal),var(--navy-light));border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.3s;color:#fff';
+      btn.innerHTML = `${CART_ICON_SVG(18)}<span class="cart-badge" style="display:none;position:absolute;top:-6px;right:-6px;background:#E53E3E;color:#fff;font-size:.62rem;font-weight:800;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;border:2px solid #fff;font-family:'Poppins',sans-serif">0</span>`;
       target.prepend(btn);
     });
     Cart.updateBadges();
