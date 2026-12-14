@@ -10,7 +10,10 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Bouton flottant unique (WhatsApp) + bouton retour en haut — toutes les pages
+// qui n'ont pas encore leur propre .wa-fab (nouveau design, phase 4/5). Une fois
+// toutes les pages migrées vers le nouveau design, ce bloc pourra être retiré.
 document.addEventListener('DOMContentLoaded', function() {
+  if (document.querySelector('.wa-fab')) return;
   const css = `
     #fabWa{position:fixed;bottom:24px;right:24px;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:800;transition:transform .22s,box-shadow .22s;}
     #fabWa:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 8px 22px rgba(0,0,0,.3);}
