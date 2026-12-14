@@ -487,7 +487,7 @@ const catalogue = {
     label:'Carcasses de Chaise', icon:'🪑',
     desc:'Carcasses et squelettes de chaises pour tapisserie — modèles tapissés et carcasses bois brut.',
     products:[
-      { id:'CC001', name:'Asya-Tskelet', desc:'Carcasse de chaise design moderne pour tapisserie.', variants:['98,000 DT / pièce'], price:'98,000 DT', img:'images/carcasses/asya.jpg', sub:'bois' },
+      { id:'CC001', name:'Asya', desc:'Carcasse de chaise design moderne pour tapisserie.', variants:['98,000 DT / pièce'], price:'98,000 DT', img:'images/carcasses/asya.jpg', sub:'bois' },
       { id:'CC002', name:'Goda', desc:'Carcasse de chaise style contemporain pour tapisserie.', variants:['90,000 DT / pièce'], price:'90,000 DT', img:'images/carcasses/goda.jpg', sub:'bois' },
       { id:'CC003', name:'Mozart', desc:'Carcasse de chaise élégante pour tapisserie haut de gamme.', variants:['135,000 DT / pièce'], price:'135,000 DT', img:'images/carcasses/mozart.jpg', sub:'bois' },
       { id:'CC004', name:'Masal', desc:'Carcasse de chaise confortable pour tapisserie.', variants:['110,000 DT / pièce'], price:'110,000 DT', img:'images/carcasses/masal.jpg', sub:'bois' },
