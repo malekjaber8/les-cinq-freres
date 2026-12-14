@@ -515,7 +515,10 @@
       }).join('') : '';
 
       const activeThumb = thumbs.querySelector('button.on');
-      if (activeThumb) activeThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      if (activeThumb && thumbs.scrollWidth > thumbs.clientWidth) {
+        const target = activeThumb.offsetLeft - (thumbs.clientWidth - activeThumb.offsetWidth) / 2;
+        thumbs.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+      }
 
       tickTimers();
     }
