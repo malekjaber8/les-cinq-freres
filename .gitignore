@@ -2,3 +2,12 @@ Thumbs.db
 desktop.ini
 .DS_Store
 *.tmp
+node_modules/
+.env
+
+# Documents de travail internes : a garder en local uniquement,
+# jamais sur GitHub ni en ligne.
+/scripts/
+/PROMPT-CLAUDE-VSCODE.md
+/maquette/
+/ds/
