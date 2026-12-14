@@ -16,128 +16,111 @@
   <style>
     body { background:var(--gray-50); }
 
-    /* ===== TOP NAV ===== */
-    .cat-navbar {
-      background:linear-gradient(135deg, var(--navy-dark), var(--teal-dark));
-      border-bottom:none;
-      padding:0 28px;
-      height:64px;
-      display:flex; align-items:center; justify-content:space-between;
-      position:sticky; top:0; z-index:200;
-      box-shadow:0 2px 12px rgba(18,47,75,.3);
-    }
-    .cat-nav-logo { display:flex; align-items:center; gap:12px; }
-    .cat-nav-logo img { height:40px; border-radius:6px; background:rgba(255,255,255,.95); padding:3px; }
-    .cat-nav-logo .brand { font-family:'Raleway',sans-serif; font-weight:800; font-size:.95rem; color:#fff; }
-    .cat-nav-logo .sub   { font-size:.7rem; color:rgba(255,255,255,.75); }
-    .cat-nav-right { display:flex; align-items:center; gap:10px; }
-    .cat-nav-right .btn-outline-navy { color:#fff !important; border-color:rgba(255,255,255,.4) !important; background:rgba(255,255,255,.1) !important; }
-    .cat-nav-right .btn-outline-navy:hover { background:rgba(255,255,255,.2) !important; }
-    .cat-nav-right a[style*="gray-600"] { color:rgba(255,255,255,.7) !important; }
-    .cat-nav-left-group { display:flex; align-items:center; gap:10px; }
+    /* ===== TOP NAV (cnav — identique à maquette/catalogue.html v7) ===== */
+    .cnav { position:sticky; top:0; z-index:200; background:linear-gradient(100deg, var(--navy-dark) 0%, var(--teal-dark) 55%, #16707A 100%); box-shadow:0 6px 20px rgba(18,47,75,.25); }
+    .cnav__in { display:flex; align-items:center; gap:16px; padding:12px 24px; }
+    .cnav__cats { display:none; }
+    .cnav__brand { display:flex; align-items:center; gap:12px; color:#fff !important; margin-right:auto; text-decoration:none; }
+    .cnav__brand img { height:44px; width:44px; object-fit:contain; background:#fff; border-radius:8px; padding:3px; }
+    .cnav__brand b { display:block; font-family:'Poppins',sans-serif; font-weight:700; font-size:17px; line-height:20px; }
+    .cnav__brand small { display:block; font-size:12px; line-height:16px; color:rgba(255,255,255,.75); }
+    .cnav__search { position:relative; display:flex; align-items:center; width:340px; }
+    .cnav__search svg { position:absolute; left:14px; color:var(--gray-400); }
+    .cnav__search input { width:100%; height:44px; border:0; border-radius:999px; padding:0 16px 0 42px; font-family:'Poppins',sans-serif; font-size:15px; background:#fff; color:var(--navy-dark); }
+    .cnav__search input:focus { outline:3px solid rgba(43,190,200,.5); }
+    .cnav__actions { display:flex; align-items:center; gap:8px; }
+    .cnav__btn { position:relative; display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 16px; border-radius:999px; border:1.5px solid rgba(255,255,255,.35); color:#fff !important; font-family:'Poppins',sans-serif; font-weight:600; font-size:14px; text-decoration:none; transition:background .2s; background:transparent; }
+    .cnav__btn:hover { background:rgba(255,255,255,.12); }
+    .cnav__btn--icon { width:44px; padding:0; justify-content:center; background:var(--teal); border-color:var(--teal); }
+    .cnav__badge { position:absolute; top:-4px; right:-4px; min-width:20px; height:20px; border-radius:10px; background:#E53E3E; color:#fff; font:700 11px/20px 'Poppins',sans-serif; text-align:center; border:2px solid var(--navy-dark); }
+    .cnav__home { display:inline-flex; align-items:center; gap:6px; color:rgba(255,255,255,.75) !important; font:500 14px/1 'Poppins',sans-serif; padding:0 8px; text-decoration:none; }
+    .cnav__home:hover { color:#fff !important; }
+    .cnav__mobsearch { display:none; }
 
     /* ===== LAYOUT ===== */
-    .cat-layout { display:flex; min-height:calc(100vh - 64px); }
+    .clay { display:grid; grid-template-columns:290px 1fr; align-items:start; }
+    .clay > * { min-width:0; }
 
-    /* ===== SIDEBAR ===== */
-    .cat-sidebar {
-      width:260px; flex-shrink:0;
-      background:var(--white);
-      border-right:1px solid var(--gray-100);
-      padding:20px 0;
-      position:sticky; top:64px;
-      height:calc(100vh - 64px);
-      overflow-y:auto;
-    }
-    .sidebar-title { font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gray-600); padding:0 20px; margin-bottom:10px; }
-    .cat-item {
-      display:flex; align-items:center; gap:10px;
-      padding:11px 20px;
-      cursor:pointer; transition:var(--transition);
-      border-left:3px solid transparent;
-      font-size:.87rem; font-weight:500; color:var(--gray-800);
-    }
-    .cat-item:hover  { background:var(--gray-50); color:var(--navy); }
-    .cat-item.active { background:rgba(43,190,200,.07); border-left-color:var(--teal); color:var(--teal-dark); font-weight:600; }
-    .cat-item .c-icon { font-size:1.1rem; width:24px; text-align:center; flex-shrink:0; }
-    .cat-item .c-count { margin-left:auto; background:var(--gray-100); color:var(--gray-600); font-size:.68rem; font-weight:700; padding:2px 7px; border-radius:50px; }
-    .cat-item.active .c-count { background:rgba(43,190,200,.15); color:var(--teal-dark); }
-    .sidebar-sep { height:1px; background:var(--gray-100); margin:12px 20px; }
+    /* ===== SIDEBAR (cside) ===== */
+    .cside { position:sticky; top:64px; height:calc(100vh - 64px); overflow-y:auto; background:#fff; border-right:1px solid var(--gray-100); padding:20px 12px 28px; }
+    .cs__title { font:700 13px/16px 'Poppins',sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--navy-dark); padding:0 12px 12px; }
+    .cs__grp { font:600 11px/14px 'Poppins',sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--gray-400); padding:16px 12px 8px; margin-top:8px; border-top:1px solid var(--gray-100); }
+    .cs__item { display:flex; align-items:center; gap:12px; padding:9px 12px; border-radius:12px; font:500 14px/20px 'Poppins',sans-serif; color:var(--navy-dark); transition:background .15s; cursor:pointer; text-decoration:none; }
+    .cs__item:hover { background:var(--gray-50); }
+    .cs__ic { width:32px; height:32px; flex:none; border-radius:8px; display:grid; place-items:center; background:var(--gray-50); color:var(--teal-dark); }
+    .cs__ic svg { width:18px; height:18px; }
+    .cs__name { flex:1; min-width:0; }
+    .cs__count { flex:none; font:600 11px/1 'Poppins',sans-serif; color:var(--gray-600); background:var(--gray-50); border-radius:999px; padding:5px 8px; }
+    .cs__chev { color:var(--gray-400); display:grid; transform:rotate(-90deg); transition:transform .2s; }
+    .cs__chev svg { width:16px; height:16px; }
+    .cs__chev.is-open { transform:none; }
+    .cs__item.is-open { background:rgba(43,190,200,.12); font-weight:600; }
+    .cs__item.is-open .cs__ic { background:linear-gradient(135deg, var(--teal), var(--navy-light)); color:#fff; }
+    .cs__item.is-open .cs__count { background:#fff; color:var(--teal-dark); }
+    .cs__subs { display:grid; gap:6px; padding:8px 0 8px 46px; }
+    .cs__sub { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border:1px solid var(--gray-200); border-radius:8px; font:500 13px/18px 'Poppins',sans-serif; color:var(--gray-600); background:#fff; cursor:pointer; text-decoration:none; }
+    .cs__sub span { font-size:11px; color:var(--gray-400); }
+    .cs__sub:hover { border-color:var(--teal); color:var(--navy-dark); }
+    .cs__sub.is-active { border-color:var(--teal); background:var(--teal); color:#fff; font-weight:600; }
+    .cs__sub.is-active span { color:rgba(255,255,255,.85); }
+    .cs__help { margin:20px 8px 0; padding:16px; border-radius:12px; background:linear-gradient(135deg, var(--navy-dark), var(--teal-dark)); color:#fff; display:grid; gap:6px; }
+    .cs__help b { font:600 14px/20px 'Poppins',sans-serif; }
+    .cs__help span { font:400 12px/18px 'Poppins',sans-serif; color:rgba(255,255,255,.75); margin-bottom:6px; }
 
-    /* Sub-items — chaque sous-catégorie dans son propre rectangle */
-    .cat-sub {
-      display:none; flex-direction:column; gap:5px;
-      padding:6px 12px 10px 12px;
-    }
-    .cat-sub.open { display:flex; }
-    .cat-sub-item {
-      padding:9px 14px;
-      font-size:.81rem; font-weight:600;
-      color:var(--navy-dark);
-      cursor:pointer; transition:var(--transition);
-      border-radius:8px;
-      border:1.5px solid var(--gray-200);
-      background:var(--white);
-      box-shadow:0 1px 4px rgba(27,78,122,.07);
-    }
-    .cat-sub-item:hover {
-      background:rgba(43,190,200,.08);
-      border-color:var(--teal);
-      color:var(--teal-dark);
-    }
-    .cat-sub-item.active {
-      background:rgba(43,190,200,.12);
-      border-color:var(--teal);
-      color:var(--teal-dark); font-weight:700;
-    }
+    /* ===== MAIN CONTENT (cmain) ===== */
+    .cmain { padding:20px 24px 72px; min-width:0; }
 
-    /* ===== MAIN CONTENT ===== */
-    .cat-main { flex:1; padding:24px 28px; min-width:0; }
+    /* Barre recherche / tri / vue / impression (fbar) */
+    .fbar { display:flex; gap:12px; align-items:center; background:#fff; border-radius:12px; padding:10px; box-shadow:0 2px 8px rgba(18,47,75,.08); margin-bottom:20px; flex-wrap:wrap; }
+    .fbar__search, .search-wrap { position:relative; flex:1; min-width:220px; display:flex; align-items:center; }
+    .fbar__search svg, .search-wrap .s-icon { position:absolute; left:14px; color:var(--gray-400); }
+    .fbar__search input, .search-wrap input { width:100%; height:44px; border:1px solid var(--gray-200); border-radius:8px; padding:0 14px 0 42px; font-family:'Poppins',sans-serif; font-size:15px; background:var(--gray-50); color:var(--navy-dark); }
+    .fbar__search input:focus, .search-wrap input:focus { outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(43,190,200,.15); background:#fff; }
+    .fbar__sort, .sort-select { width:200px; height:44px; border:1px solid var(--gray-200); border-radius:8px; font-family:'Poppins',sans-serif; font-size:14px; color:var(--navy-dark); background:#fff; outline:none; cursor:pointer; padding:0 12px; }
+    .fbar__view, .view-toggle { display:flex; background:var(--gray-50); border-radius:8px; padding:3px; gap:0; }
+    .fbar__view button, .view-btn { width:38px; height:38px; border:0; background:none; border-radius:6px; color:var(--gray-600); display:grid; place-items:center; cursor:pointer; }
+    .fbar__view button.is-on, .view-btn.active { background:#fff; color:var(--teal-dark); box-shadow:0 2px 8px rgba(18,47,75,.08); }
+    .fbar__print, #printBtn { height:44px; display:inline-flex; align-items:center; gap:8px; padding:0 14px; border:1px solid var(--gray-200); border-radius:8px; background:#fff; color:var(--navy-dark); font:600 14px/1 'Poppins',sans-serif; cursor:pointer; }
 
-    /* Search + filter bar */
-    .filter-bar {
-      display:flex; gap:12px; align-items:center;
-      margin-bottom:24px; flex-wrap:wrap;
-    }
-    .search-wrap {
-      position:relative; flex:1; min-width:220px;
-    }
-    .search-wrap input {
-      width:100%; padding:10px 14px 10px 40px;
-      border:1.5px solid var(--gray-200); border-radius:var(--radius);
-      font-family:'Poppins',sans-serif; font-size:.88rem;
-      outline:none; transition:var(--transition);
-      background:var(--white);
-    }
-    .search-wrap input:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(43,190,200,.12); }
-    .search-wrap .s-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--gray-400); }
-    .view-toggle { display:flex; gap:4px; }
-    .view-btn { width:36px; height:36px; border:1.5px solid var(--gray-200); border-radius:8px; background:var(--white); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:.9rem; transition:var(--transition); }
-    .view-btn.active { border-color:var(--teal); background:rgba(43,190,200,.08); }
-    .sort-select { padding:9px 14px; border:1.5px solid var(--gray-200); border-radius:var(--radius); font-family:'Poppins',sans-serif; font-size:.85rem; color:var(--gray-800); background:var(--white); outline:none; cursor:pointer; }
+    /* Fil d'Ariane + en-tête catégorie (crumbs2 / chead) */
+    .crumbs2 { display:flex; align-items:center; gap:6px; margin:20px 0 12px; font:400 13px/18px 'Poppins',sans-serif; color:var(--gray-600); flex-wrap:wrap; }
+    .crumbs2 a { color:inherit; text-decoration:none; }
+    .crumbs2 a:hover { color:var(--teal-dark); }
+    .crumbs2 b { color:var(--navy-dark); font-weight:600; }
+    .crumbs2 svg { width:14px; height:14px; flex:none; }
+    .chead { display:flex; align-items:center; gap:16px; }
+    .chead__ic { width:56px; height:56px; flex:none; border-radius:12px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg, var(--teal), var(--navy-light)); box-shadow:0 8px 20px rgba(27,78,122,.25); }
+    .chead__ic svg { width:26px; height:26px; }
+    .chead h1 { font:700 30px/36px 'Poppins',sans-serif; margin:0; letter-spacing:-.01em; color:var(--navy-dark); }
+    .chead p { margin:2px 0 0; color:var(--gray-600); font:400 15px/22px 'Poppins',sans-serif; }
+    .chead__count { margin-left:auto; flex:none; font:600 13px/1 'Poppins',sans-serif; color:var(--teal-dark); background:#fff; border:1px solid var(--gray-200); border-radius:999px; padding:9px 14px; }
 
-    /* Section header */
+    /* Sous-onglets (subtabs) */
+    .subtabs { display:flex; gap:8px; margin:20px 0 12px; flex-wrap:wrap; }
+    .subtabs button, .sub-tab { height:40px; padding:0 20px; border-radius:999px; border:1.5px solid var(--gray-200); background:#fff; font:600 14px/1 'Poppins',sans-serif; color:var(--navy-dark); cursor:pointer; }
+    .subtabs button:hover, .sub-tab:hover { border-color:var(--teal); }
+    .subtabs button.is-on, .sub-tab.active { background:var(--navy-dark); border-color:var(--navy-dark); color:#fff; }
+
+    /* Filtre hauteur (hrow / hchip) */
+    .hrow { display:flex; align-items:center; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+    .hrow__lbl, .size-filter-label { display:inline-flex; align-items:center; gap:6px; font:600 13px/1 'Poppins',sans-serif; color:var(--gray-600); flex:none; }
+    .hrow__lbl svg { width:16px; height:16px; }
+    .hrow__chips, .size-filter-bar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .hchip, .size-btn { height:32px; padding:0 12px; border:1px solid var(--gray-200); border-radius:999px; background:#fff; font:500 13px/1 'Poppins',sans-serif; color:var(--navy-dark); cursor:pointer; }
+    .hchip:hover, .size-btn:hover { border-color:var(--teal); }
+    .hchip.is-on, .size-btn.active { background:var(--teal); border-color:var(--teal); color:#fff; font-weight:600; }
+
+    /* Section header générique (Tous les Articles) */
     .sec-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:10px; }
-    .sec-header h2 { font-family:'Raleway',sans-serif; font-size:1.25rem; font-weight:800; color:var(--navy-dark); display:flex; align-items:center; gap:10px; }
+    .sec-header h2 { font-family:'Poppins',sans-serif; font-size:1.25rem; font-weight:800; color:var(--navy-dark); display:flex; align-items:center; gap:10px; }
+    .sec-header h2 svg { width:22px; height:22px; color:var(--teal-dark); }
     .sec-header p  { font-size:.82rem; color:var(--gray-600); margin-top:2px; }
     .sec-header .item-count { font-size:.8rem; color:var(--gray-600); background:var(--gray-100); padding:4px 12px; border-radius:50px; }
-
-    /* Sub-category tabs */
-    .sub-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
-    .sub-tab {
-      padding:7px 16px; border-radius:50px;
-      border:1.5px solid var(--gray-200);
-      background:var(--white); color:var(--gray-600);
-      font-size:.82rem; font-weight:500;
-      cursor:pointer; transition:var(--transition);
-    }
-    .sub-tab:hover  { border-color:var(--teal); color:var(--teal-dark); }
-    .sub-tab.active { border-color:var(--teal); background:var(--teal); color:var(--white); }
 
     /* ── Panneau filtre piètement (style e-commerce) ── */
     .pfp { padding:12px 14px 14px; border-top:1px solid var(--gray-100); }
     .pfp-section { margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid var(--gray-100); }
-    .pfp-title { font-size:.67rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--gray-500); margin-bottom:10px; }
+    .pfp-title { font-size:.67rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--gray-500); margin-bottom:10px; display:flex; align-items:center; gap:6px; }
     /* Range slider */
     .pfp-range-vals { display:flex; justify-content:space-between; font-size:.8rem; font-weight:700; color:var(--navy-dark); margin-bottom:8px; }
     .pfp-dual-range { position:relative; height:24px; margin:0 6px; }
@@ -158,25 +141,72 @@
     .pfp-btn-reset  { padding:9px 11px; background:var(--gray-100); color:var(--gray-600); border:none; border-radius:var(--radius); font-family:'Poppins',sans-serif; font-size:.78rem; font-weight:600; cursor:pointer; }
     .pfp-btn-reset:hover { background:var(--gray-200); }
 
-    /* Product grid */
-    .prod-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-    .prod-grid.list-view { grid-template-columns:1fr; }
+    /* Grille (cgrid) — remplace prod-grid comme conteneur de cartes */
+    .cgrid, .prod-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .cgrid.list-view, .prod-grid.list-view { grid-template-columns:1fr; }
 
-    /* Product card */
+    /* Fiche produit du catalogue (cc / cc__…) — identique à maquette v7 */
+    .cc { display:flex; flex-direction:column; background:#fff; border:1px solid var(--gray-200); border-radius:20px; overflow:hidden; transition:transform .2s, box-shadow .2s, border-color .2s; cursor:pointer; }
+    .cc:hover { transform:translateY(-3px); box-shadow:0 16px 36px rgba(18,47,75,.14); border-color:var(--teal-light, #7ad9df); }
+    .cc__media { position:relative; height:148px; overflow:hidden; background:radial-gradient(circle at 50% 45%, #fff 0 60%, #F7FAFC 100%); padding:10px; }
+    .cc__media img { position:absolute; inset:10px; width:calc(100% - 20px); height:calc(100% - 20px); object-fit:contain; display:block; mix-blend-mode:multiply; transition:transform .3s; }
+    .cc:hover .cc__media img { transform:scale(1.05); }
+    .cc__media .placeholder { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--gray-300); }
+    .cc__media .placeholder svg { width:42px; height:42px; }
+    .cc__promo { position:absolute; top:12px; left:12px; z-index:1; background:#C62828; color:#fff; font:700 12px/1 'Poppins',sans-serif; padding:6px 9px; border-radius:999px; box-shadow:0 4px 10px rgba(198,40,40,.3); }
+    .cc__new { position:absolute; top:12px; left:12px; z-index:1; background:var(--navy-dark); color:#fff; font:700 12px/1 'Poppins',sans-serif; padding:6px 9px; border-radius:999px; box-shadow:0 4px 10px rgba(18,47,75,.3); }
+    .cc__video { position:absolute; top:12px; right:12px; z-index:1; display:flex; align-items:center; gap:4px; background:rgba(18,47,75,.85); color:#fff; font:700 11px/1 'Poppins',sans-serif; padding:6px 9px; border-radius:999px; }
+    .cc__video svg { width:12px; height:12px; }
+    .cc__zoom { position:absolute; top:12px; right:12px; width:32px; height:32px; border-radius:50%; background:#fff; display:grid; place-items:center; color:var(--navy-light); box-shadow:0 2px 8px rgba(18,47,75,.12); opacity:0; transition:opacity .2s; }
+    .cc__zoom svg { width:16px; height:16px; }
+    .cc:hover .cc__zoom { opacity:1; }
+    .cc__promo + .cc__zoom, .cc__new + .cc__zoom { top:54px; }
+    .cc__body { flex:1; padding:12px 14px 9px; border-top:1px solid var(--gray-100); display:flex; flex-direction:column; gap:5px; }
+    .cc__top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .cc__cat { font:600 11px/14px 'Poppins',sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-dark); }
+    .cc__code { font:600 11px/1 'Poppins',sans-serif; color:var(--gray-600); background:var(--gray-50); border-radius:6px; padding:4px 7px; }
+    .cc__name { font:700 15px/20px 'Poppins',sans-serif; margin:0; color:var(--navy-dark); overflow:hidden; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; }
+    .cc__desc { font:400 12.5px/17px 'Poppins',sans-serif; color:var(--gray-600); margin:0; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; min-height:2em; }
+    .cc__vars { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
+    .cc__var { font:500 11.5px/1 'Poppins',sans-serif; color:var(--navy-dark); background:var(--gray-50); border:1px solid var(--gray-200); border-radius:999px; padding:6px 9px; white-space:nowrap; }
+    .cc__var.is-on { background:rgba(43,190,200,.12); border-color:var(--teal); color:var(--teal-dark); font-weight:600; }
+    .cc__var--more { background:#fff; color:var(--gray-600); }
+    .cc__stock { display:inline-flex; align-items:center; gap:6px; margin-top:auto; padding-top:6px; font:600 12px/1 'Poppins',sans-serif; }
+    .cc__stock i { width:8px; height:8px; border-radius:50%; display:inline-block; }
+    .cc__stock--ok { color:#2e7d32; } .cc__stock--ok i { background:#2e7d32; box-shadow:0 0 0 3px #e8f5e9; }
+    .cc__stock--low { color:#e65100; } .cc__stock--low i { background:#e65100; box-shadow:0 0 0 3px #fff3e0; }
+    .cc__stock--out { color:#c62828; } .cc__stock--out i { background:#c62828; box-shadow:0 0 0 3px #ffebee; }
+    .cc__stock--order { color:#1565c0; } .cc__stock--order i { background:#1565c0; box-shadow:0 0 0 3px #e3f2fd; }
+    .cc__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border-top:1px solid var(--gray-200); background:linear-gradient(180deg,#FBFCFE,var(--gray-50)); }
+    .cc__price { margin-right:auto; font:800 19px/22px 'Poppins',sans-serif; color:var(--navy-dark); white-space:nowrap; }
+    .cc__price small { font-size:12px; font-weight:700; }
+    .cc__price span { display:block; font:400 11px/14px 'Poppins',sans-serif; color:var(--gray-600); }
+    .cc__price s { display:block; font:500 12px/14px 'Poppins',sans-serif; color:var(--gray-400); }
+    .cc__price--promo { color:#C62828; }
+    .cc__price.na { font-size:13px; }
+    .cc__wa { flex:none; width:36px; height:36px; border-radius:8px; display:grid; place-items:center; background:#25D366; color:#fff !important; text-decoration:none; }
+    .cc__wa svg { width:17px; height:17px; }
+    .cc__add { flex:none; height:36px; display:inline-flex; align-items:center; gap:6px; padding:0 12px; border:0; border-radius:8px; background:linear-gradient(135deg,var(--teal),var(--navy-light)); color:#fff; font:600 13.5px/1 'Poppins',sans-serif; box-shadow:0 6px 14px rgba(27,78,122,.25); cursor:pointer; transition:filter .2s; }
+    .cc__add svg { width:16px; height:16px; }
+    .cc__add:hover { filter:brightness(1.08); }
+    .cc__add[disabled] { background:var(--gray-200); color:var(--gray-600); box-shadow:none; cursor:not-allowed; }
+    .cc--out .cc__media img { opacity:.55; }
+
+    /* Fiche « tuile » générique (prod-card) — essentiels / aperçus tissu/ressort/tabka/outils : même facelift que cc */
     .prod-card {
       background:var(--white);
-      border:1.5px solid rgba(43,190,200,.35);
-      border-radius:16px;
+      border:0;
+      border-radius:20px;
       overflow:hidden;
-      transition:var(--transition);
+      transition:transform .2s, box-shadow .2s;
       cursor:pointer;
       position:relative;
-      box-shadow:0 1px 4px rgba(18,47,75,.06);
+      box-shadow:0 6px 20px rgba(18,47,75,.08);
     }
-    .prod-card:hover { transform:translateY(-4px); box-shadow:0 10px 24px rgba(43,190,200,.2); border-color:var(--teal); }
+    .prod-card:hover { transform:translateY(-4px); box-shadow:0 18px 40px rgba(18,47,75,.16); }
     .prod-card-img {
       height:140px;
-      background:var(--white);
+      background:radial-gradient(circle at 50% 45%, #fff 0 45%, #F1F6FA 80%);
       border-bottom:1px solid var(--gray-100);
       display:flex; align-items:center; justify-content:center;
       position:relative; overflow:hidden;
@@ -188,24 +218,25 @@
       transition:transform .3s ease;
     }
     .prod-card:hover .prod-card-img img { transform:scale(1.06); }
-    .prod-card-img .placeholder { font-size:3.5rem; }
-    .promo-ribbon {
-      position:absolute; top:10px; left:10px; z-index:3;
-      background:#E53E3E;
+    .prod-card-img .placeholder { display:flex; align-items:center; justify-content:center; width:100%; height:100%; color:var(--gray-300); font-size:0; }
+    .prod-card-img .placeholder svg { width:36px; height:36px; }
+    .promo-ribbon, .cc__promo { position:absolute; top:10px; left:10px; z-index:3;
+      background:#C62828;
       color:#fff; text-align:center;
       font-family:'Poppins',sans-serif; font-size:.64rem; font-weight:700;
       letter-spacing:.03em; text-transform:none;
       padding:3px 10px; border-radius:50px;
-      box-shadow:0 2px 6px rgba(229,62,62,.4);
+      box-shadow:0 2px 6px rgba(198,40,40,.4);
     }
     .new-ribbon {
       position:absolute; top:10px; left:10px; z-index:3;
-      background:var(--teal-dark, #1A99A3);
+      background:var(--navy-dark);
       color:#fff; text-align:center;
       font-family:'Poppins',sans-serif; font-size:.64rem; font-weight:700;
       letter-spacing:.03em; text-transform:none;
       padding:3px 10px; border-radius:50px;
-      box-shadow:0 2px 6px rgba(43,190,200,.4);
+      box-shadow:0 2px 6px rgba(18,47,75,.4);
+      display:flex; align-items:center; gap:4px;
     }
     .video-ribbon {
       position:absolute; top:10px; right:10px; z-index:3;
@@ -217,14 +248,7 @@
       box-shadow:0 2px 6px rgba(0,0,0,.25);
       display:flex; align-items:center; gap:4px;
     }
-    .prod-badge {
-      position:absolute; top:10px; left:10px;
-      background:var(--teal); color:var(--white);
-      font-size:.65rem; font-weight:700;
-      padding:2px 8px; border-radius:50px;
-    }
-    .prod-badge.new  { background:var(--navy); }
-    .prod-badge.promo { background:#E53E3E; }
+    .promo-ribbon svg, .new-ribbon svg, .video-ribbon svg { width:12px; height:12px; }
     .prod-card-body { padding:10px 13px 8px; }
     .prod-card-body .p-cat  { font-size:.62rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--gray-500); margin-bottom:3px; }
     .prod-card-body .p-name { font-size:.85rem; font-weight:700; color:var(--navy-dark); margin-bottom:3px; line-height:1.28; overflow:hidden; display:-webkit-box; -webkit-line-clamp:1; line-clamp:1; -webkit-box-orient:vertical; }
@@ -232,7 +256,7 @@
     .prod-card-body .p-variants { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px; }
     .p-var { background:var(--gray-100); color:var(--gray-600); font-size:.64rem; font-weight:500; padding:2px 7px; border-radius:50px; }
     .prod-card-footer { padding:10px 13px; border-top:1px solid var(--gray-200); display:flex; align-items:center; justify-content:space-between; }
-    /* ── Stock badges ── */
+    /* ── Stock badges (hors cartes cc, ex. tableau des variantes) ── */
     .stock-wrap { display:flex; align-items:center; gap:4px; flex-wrap:nowrap; padding:0 13px 8px; }
     .stock-badge { font-size:.65rem; font-weight:700; padding:3px 8px; border-radius:50px; white-space:nowrap; display:inline-flex; align-items:center; gap:3px; }
     .stock-ok    { background:#e8f5e9; color:#2e7d32; border:1px solid #a5d6a7; }
@@ -240,11 +264,12 @@
     .stock-out   { background:#ffebee; color:#c62828; border:1px solid #ef9a9a; }
     .stock-order { background:#e3f2fd; color:#1565c0; border:1px solid #90caf9; }
     .stock-none  { background:#f5f5f5; color:#bbb; border:1px solid #e0e0e0; font-style:italic; }
-    .stock-edit-btn { background:none; border:1px solid #ddd; border-radius:6px; cursor:pointer; font-size:.7rem; padding:2px 6px; opacity:.7; transition:.2s; flex-shrink:0; }
+    .stock-edit-btn { background:none; border:1px solid #ddd; border-radius:6px; cursor:pointer; font-size:.7rem; padding:2px 6px; opacity:.7; transition:.2s; flex-shrink:0; display:inline-flex; align-items:center; }
+    .stock-edit-btn svg { width:12px; height:12px; }
     .stock-edit-btn:hover { opacity:1; background:#f0f4ff; border-color:var(--teal); }
     /* Dans le tableau des variantes : pas de padding */
     .var-table .stock-wrap { padding:0; }
-    .p-price { font-family:'Raleway',sans-serif; font-size:.92rem; font-weight:800; color:var(--navy-dark); }
+    .p-price { font-family:'Poppins',sans-serif; font-size:.92rem; font-weight:800; color:var(--navy-dark); }
     .p-price .p-unit { font-size:.66rem; font-weight:500; color:var(--gray-600); }
     .p-price.na { font-size:.76rem; font-weight:500; color:var(--gray-600); }
     .add-btn {
@@ -256,13 +281,17 @@
       display:flex; align-items:center; justify-content:center;
       gap:5px; white-space:nowrap; font-family:'Poppins',sans-serif;
     }
+    .add-btn svg { width:14px; height:14px; }
     .add-btn:hover { transform:scale(1.04); box-shadow:0 4px 12px rgba(43,190,200,.4); }
 
     /* List view card */
-    .prod-grid.list-view .prod-card { display:flex; }
-    .prod-grid.list-view .prod-card-img { width:120px; height:auto; flex-shrink:0; border-radius:0; }
-    .prod-grid.list-view .prod-card-body { flex:1; }
-    .prod-grid.list-view .prod-card-footer { border-top:0; border-left:1px solid var(--gray-100); flex-direction:column; align-items:flex-end; justify-content:center; padding:14px; gap:8px; min-width:120px; }
+    .cgrid.list-view .cc, .prod-grid.list-view .prod-card { display:grid; grid-template-columns:140px 1fr; grid-template-areas:"m b" "m f"; }
+    .cgrid.list-view .cc__media { grid-area:m; height:auto; }
+    .cgrid.list-view .cc__body { grid-area:b; border-top:0; border-left:1px solid var(--gray-100); }
+    .cgrid.list-view .cc__foot { grid-area:f; border-top:0; border-left:1px solid var(--gray-100); background:#fff; }
+    .prod-grid.list-view .prod-card-img { width:120px; height:auto; flex-shrink:0; border-radius:0; grid-column:1; grid-row:1/3; }
+    .prod-grid.list-view .prod-card-body { flex:1; grid-column:2; }
+    .prod-grid.list-view .prod-card-footer { border-top:0; border-left:1px solid var(--gray-100); flex-direction:column; align-items:flex-end; justify-content:center; padding:14px; gap:8px; min-width:120px; grid-column:2; }
 
     /* Empty state */
     .empty-state { text-align:center; padding:60px 20px; color:var(--gray-600); }
@@ -358,7 +387,7 @@
       flex-shrink:0;
       border-radius:var(--radius-lg) var(--radius-lg) 0 0;
     }
-    .modal-header h2 { font-family:'Raleway',sans-serif; font-size:1.25rem; font-weight:800; }
+    .modal-header h2 { font-family:'Poppins',sans-serif; font-size:1.25rem; font-weight:800; }
     .modal-header p  { font-size:.82rem; color:rgba(255,255,255,.75); margin-top:3px; }
     .modal-close { background:rgba(255,255,255,.15); border:none; color:var(--white); width:34px; height:34px; border-radius:8px; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:var(--transition); }
     .modal-close:hover { background:rgba(255,255,255,.3); }
@@ -403,13 +432,14 @@
     /* ===== OUTILS TAPISSERIE special page ===== */
     .tools-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px; }
     .tool-card {
-      background:var(--white); border:1px solid var(--gray-100);
-      border-radius:var(--radius-lg); padding:20px 14px;
+      background:var(--white); border:0;
+      border-radius:20px; padding:20px 14px;
       text-align:center; cursor:pointer;
-      transition:var(--transition); box-shadow:var(--shadow-sm);
+      transition:var(--transition); box-shadow:0 6px 20px rgba(18,47,75,.08);
     }
-    .tool-card:hover { border-color:var(--teal); box-shadow:var(--shadow-md); transform:translateY(-3px); }
-    .tool-card .t-icon { font-size:2rem; margin-bottom:10px; }
+    .tool-card:hover { box-shadow:0 18px 40px rgba(18,47,75,.16); transform:translateY(-3px); }
+    .tool-card .t-icon { display:flex; align-items:center; justify-content:center; margin-bottom:10px; }
+    .tool-card .t-icon svg { width:30px; height:30px; color:var(--teal-dark); }
     .tool-card .t-name { font-size:.83rem; font-weight:700; color:var(--navy-dark); margin-bottom:4px; }
     .tool-card .t-desc { font-size:.72rem; color:var(--gray-600); line-height:1.4; }
 
@@ -420,7 +450,8 @@
       display:flex; align-items:center; gap:14px;
       margin-bottom:20px;
     }
-    .file-pending .fp-icon { font-size:1.5rem; }
+    .file-pending .fp-icon { display:flex; }
+    .file-pending .fp-icon svg { width:26px; height:26px; color:#C05621; }
     .file-pending h4 { font-size:.88rem; font-weight:700; color:#C05621; margin-bottom:2px; }
     .file-pending p  { font-size:.78rem; color:#9C4221; }
 
@@ -431,29 +462,33 @@
       color:var(--white); margin-bottom:20px;
       display:flex; align-items:center; justify-content:space-between; gap:16px;
     }
-    .mousse-banner h3 { font-family:'Raleway',sans-serif; font-size:1.1rem; font-weight:800; margin-bottom:4px; }
+    .mousse-banner h3 { font-family:'Poppins',sans-serif; font-size:1.1rem; font-weight:800; margin-bottom:4px; display:flex; align-items:center; gap:8px; }
     .mousse-banner p  { font-size:.82rem; color:rgba(255,255,255,.75); }
     .mousse-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-    .mousse-tag { background:rgba(255,255,255,.15); color:rgba(255,255,255,.9); font-size:.72rem; padding:3px 10px; border-radius:50px; }
+    .mousse-tag { background:rgba(255,255,255,.15); color:rgba(255,255,255,.9); font-size:.72rem; padding:3px 10px; border-radius:50px; display:inline-flex; align-items:center; gap:5px; }
 
     .mob-cat-btn { display:none; }
     .mob-search-bar { display:none; }
     #sidebarOverlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:300; }
     .sidebar-close-btn { display:none; }
 
-    @media(max-width:1300px){
-      .prod-grid { grid-template-columns:repeat(3,1fr); }
+    @media(max-width:1280px){
+      .cgrid, .prod-grid { grid-template-columns:repeat(3,1fr); }
+      .cnav__search { width:260px; }
     }
-    @media(max-width:1000px){
-      .cat-sidebar { display:none; }
-      .prod-grid { grid-template-columns:repeat(2,1fr); }
+    @media(max-width:1024px){
+      .clay { grid-template-columns:1fr; }
+      .cat-sidebar, .cside { display:none; }
+      .cgrid, .prod-grid { grid-template-columns:repeat(2,1fr); }
       .tools-grid { grid-template-columns:repeat(3,1fr); }
-      .mob-cat-btn {
-        display:flex; align-items:center; gap:6px;
-        background:var(--teal); color:#fff; border:none;
-        border-radius:10px; padding:8px 13px;
-        font-family:'Poppins',sans-serif; font-size:.82rem; font-weight:700; cursor:pointer;
+      .mob-cat-btn, .cnav__cats {
+        display:inline-flex; align-items:center; gap:6px;
+        height:40px; padding:0 12px;
+        border-radius:8px; border:1.5px solid rgba(255,255,255,.35);
+        background:rgba(255,255,255,.08); color:#fff;
+        font-family:'Poppins',sans-serif; font-size:.82rem; font-weight:600; cursor:pointer;
       }
+      .mob-cat-btn svg, .cnav__cats svg { width:18px; height:18px; }
       .mob-search-bar {
         display:block; padding:8px 12px;
         background:#fff; border-bottom:1px solid var(--gray-100);
@@ -465,17 +500,11 @@
         font-family:'Poppins',sans-serif; font-size:16px; outline:none;
         background:var(--gray-50); box-sizing:border-box;
       }
-      .desktop-search-wrap { display:none !important; }
-      .cat-navbar { flex-wrap:nowrap; height:auto; padding:10px 14px; justify-content:space-between; background:linear-gradient(135deg, var(--navy-dark), var(--teal-dark)) !important; border-bottom:none; box-shadow:0 2px 12px rgba(18,47,75,.3); }
-      .cat-nav-left-group { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-      .cat-nav-logo { flex-shrink:0; }
-      .cat-nav-logo .brand, .cat-nav-logo .sub { display:none; }
-      .cat-nav-logo img { height:42px; border-radius:8px; padding:3px; background:rgba(255,255,255,.95); }
-      .cat-nav-right { flex-wrap:nowrap; gap:5px; justify-content:flex-end; }
-      .cat-nav-right .btn { padding:7px 10px !important; font-size:.74rem !important; white-space:nowrap; color:#fff !important; border-color:rgba(255,255,255,.4) !important; background:rgba(255,255,255,.1) !important; }
-      .cat-nav-right .btn:hover { background:rgba(255,255,255,.25) !important; }
-      .mob-cat-btn { background:rgba(255,255,255,.15) !important; border:1.5px solid rgba(255,255,255,.4) !important; color:#fff !important; }
-      .cat-sidebar.open {
+      .desktop-search-wrap, .cnav__in > .cnav__search { display:none !important; }
+      .cnav__mobsearch { display:block; padding:0 16px 12px; }
+      .cnav__mobsearch .cnav__search { width:100%; }
+      .cnav__home { display:none; }
+      .cat-sidebar.open, .cside.open {
         display:block; position:fixed; top:0; left:0; bottom:0;
         z-index:350; width:82vw; max-width:300px; height:100vh;
         padding:0; box-shadow:6px 0 40px rgba(0,0,0,.25);
@@ -487,11 +516,38 @@
         font-size:.9rem; font-weight:700; cursor:pointer;
         align-items:center; gap:10px; justify-content:space-between;
       }
+      .sidebar-close-btn svg { width:18px; height:18px; }
     }
-    @media(max-width:600px){
-      /* Force vue liste sur mobile — image gauche, description+prix droite */
-      .view-toggle { display:none !important; }
-      .prod-grid { grid-template-columns:1fr !important; }
+    @media(max-width:720px){
+      .cnav__in { padding:10px 12px; gap:8px; }
+      .cnav__brand small { display:none; }
+      .cnav__brand img { height:38px; width:38px; }
+      .cnav__btn span { display:none; }
+      .cnav__btn { width:40px; padding:0; justify-content:center; }
+      .cnav__btn--icon { width:40px; }
+      .cmain { padding:16px 12px 72px; }
+      .fbar { flex-wrap:wrap; }
+      .fbar__search, .search-wrap { flex-basis:100%; }
+      .fbar__print span { display:none; }
+      .chead h1 { font-size:24px; line-height:30px; }
+      .chead__ic { width:46px; height:46px; }
+      .chead { display:grid; grid-template-columns:46px 1fr; column-gap:12px; row-gap:8px; }
+      .chead__count { grid-column:2; justify-self:start; margin-left:0; }
+      .subtabs, .sub-tabs { flex-wrap:nowrap; overflow-x:auto; }
+      .subtabs button, .sub-tab { flex:none; }
+      .hrow, .size-filter-bar { align-items:flex-start; flex-direction:column; gap:8px; }
+      .hrow__chips, .size-filter-bar { flex-wrap:nowrap; overflow-x:auto; max-width:100%; padding-bottom:4px; }
+      .hchip, .size-btn { flex:none; }
+      /* Force vue carte compacte sur mobile — image gauche, infos à droite (comme aujourd'hui) */
+      .view-toggle, .fbar__view { display:none !important; }
+      .cgrid, .prod-grid { grid-template-columns:1fr !important; gap:12px; }
+      .cc { display:grid !important; grid-template-columns:118px 1fr !important; grid-template-areas:"m b" "f f"; }
+      .cc__media { grid-area:m; height:auto; min-height:130px; }
+      .cc__media img { inset:10px; width:calc(100% - 20px); height:calc(100% - 20px); }
+      .cc__body { grid-area:b; border-top:0; border-left:1px solid var(--gray-100); padding:12px; }
+      .cc__foot { grid-area:f; }
+      .cc__zoom { display:none; }
+      .cc__promo, .cc__new { top:8px; left:8px; }
       .prod-grid .prod-card {
         display:grid !important;
         grid-template-columns:100px 1fr !important;
@@ -545,37 +601,53 @@
 </head>
 <body>
 
-<!-- NAV -->
-<nav class="cat-navbar">
+<!-- NAV (cnav — identique à maquette/catalogue.html v7) -->
+<nav class="cat-navbar cnav">
+  <div class="cnav__in">
   <!-- Groupe gauche mobile : Catégories + Logo -->
   <div class="cat-nav-left-group">
-    <button class="mob-cat-btn" onclick="toggleMobileSidebar()">☰ Catégories</button>
-    <div class="cat-nav-logo">
-      <a href="index.html"><img src="logo.png" alt="Logo"></a>
-      <div>
-        <div class="brand">Les Cinq Frères</div>
-        <div class="sub">Catalogue Produits</div>
-      </div>
-    </div>
+    <button class="mob-cat-btn cnav__cats" onclick="toggleMobileSidebar()"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Catégories</button>
+    <a href="index.html" class="cat-nav-logo cnav__brand">
+      <img src="logo.png" alt="Logo">
+      <span>
+        <b class="brand">Les Cinq Frères</b>
+        <small class="sub">Catalogue Produits</small>
+      </span>
+    </a>
   </div>
-  <div class="cat-nav-right">
+  <div class="cat-nav-right cnav__actions">
     <!-- Bouton catégories mobile (supprimé ici, déplacé à gauche) -->
-    <div class="desktop-search-wrap" style="position:relative">
-      <input type="text" placeholder="Rechercher un article…" id="globalSearch"
-             style="padding:9px 14px 9px 36px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.85rem;width:260px;outline:none;background:var(--gray-50)"
-             oninput="globalSearchFn(this.value)">
-      <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--gray-400)">🔍</span>
-    </div>
+    <label class="desktop-search-wrap cnav__search">
+      <svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" placeholder="Rechercher un article…" id="globalSearch" oninput="globalSearchFn(this.value)">
+    </label>
     <!-- Bouton commandes client (affiché si connecté) -->
-    <a href="commandes.html" id="navCmdBtn" style="position:relative;padding:8px 12px;font-size:.8rem" class="btn btn-outline-navy">
-      📋 Cmde
-      <span id="navCmdCount" style="display:none;position:absolute;top:-5px;right:-5px;background:#e53e3e;color:#fff;font-size:.6rem;font-weight:800;padding:2px 5px;border-radius:50px;min-width:16px;text-align:center"></span>
+    <a href="commandes.html" id="navCmdBtn" class="btn btn-outline-navy cnav__btn">
+      <svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+      <span class="hide-xs">Mes commandes</span>
+      <b id="navCmdCount" class="cnav__badge" style="display:none"></b>
     </a>
     <!-- Bouton admin dashboard -->
-    <a href="dashboard.html" id="navAdminBtn" style="display:none;padding:8px 12px;font-size:.8rem" class="btn btn-outline-navy">🛡️ <span class="hide-xs">Admin</span></a>
+    <a href="dashboard.html" id="navAdminBtn" style="display:none" class="btn btn-outline-navy cnav__btn">
+      <svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+      <span class="hide-xs">Admin</span>
+    </a>
     <!-- Bouton connexion (affiché si non connecté) -->
-    <a href="login.html" id="navLoginBtn" style="padding:8px 12px;font-size:.8rem" class="btn btn-outline-navy">👤 <span class="hide-xs">Connexion</span></a>
-    <a href="index.html" style="font-size:.8rem;color:var(--gray-600)" class="hide-xs">← Accueil</a>
+    <a href="login.html" id="navLoginBtn" class="btn btn-outline-navy cnav__btn">
+      <svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="hide-xs">Connexion</span>
+    </a>
+    <a href="index.html" class="hide-xs cnav__home">
+      <svg class="lcf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Accueil</span>
+    </a>
+  </div>
+  </div>
+  <div class="cnav__mobsearch">
+    <label class="cnav__search">
+      <svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" placeholder="Rechercher un article…" id="globalSearchMob" oninput="globalSearchFn(this.value);document.getElementById('globalSearch').value=this.value">
+    </label>
   </div>
 </nav>
 <script>
@@ -601,156 +673,156 @@
   })();
 </script>
 
-<!-- Barre recherche mobile (sous la navbar) -->
-<div class="mob-search-bar">
-  <div style="position:relative">
-    <input type="text" placeholder="Rechercher un article…" id="globalSearchMob"
-           oninput="globalSearchFn(this.value);document.getElementById('globalSearch').value=this.value">
-    <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--gray-400);font-size:.9rem">🔍</span>
-  </div>
-</div>
-
 <!-- Overlay sidebar mobile -->
 <div id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
 
-<div class="cat-layout">
+<div class="cat-layout clay">
 
-  <!-- SIDEBAR -->
-  <aside class="cat-sidebar" id="catSidebar">
+  <!-- SIDEBAR (cside) -->
+  <aside class="cat-sidebar cside" id="catSidebar">
     <button class="sidebar-close-btn" onclick="closeMobileSidebar()">
-      <span>📂 Catégories</span>
-      <span style="font-size:1.2rem;font-weight:400">✕</span>
+      <span><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> Catégories</span>
+      <svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
     </button>
-    <div class="sidebar-title">Catégories</div>
+    <div class="sidebar-title cs__title">Catégories</div>
 
-    <div class="cat-item active" onclick="showCat('all',this)">
-      <span class="c-icon">🏠</span> Tous les Articles <span class="c-count">80+</span>
+    <div class="cat-item cs__item active" onclick="showCat('all',this)">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><span class="cs__name">Tous les Articles</span><span class="c-count cs__count">80+</span>
     </div>
 
     <div class="sidebar-sep"></div>
-    <div style="padding:0 20px 6px;font-size:.68rem;color:var(--gray-400);font-weight:600;text-transform:uppercase;letter-spacing:.1em">Matériaux</div>
+    <div class="cs__grp">Matériaux</div>
 
-    <div class="cat-item" onclick="showCat('tissu',this)">
-      <span class="c-icon">🧵</span> Tissus d'Ameublement <span class="c-count">8</span>
+    <div class="cat-item cs__item" onclick="showCat('tissu',this)">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span><span class="cs__name">Tissus d'Ameublement</span><span class="c-count cs__count">8</span>
     </div>
 
-    <div class="cat-item" onclick="toggleSub('mousse-sub',this,'mousse')">
-      <span class="c-icon">🛏️</span> Mousse & Rembourrage <span class="c-count">20</span>
+    <div class="cat-item cs__item" onclick="toggleSub('mousse-sub',this,'mousse')">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span><span class="cs__name">Mousse &amp; Rembourrage</span><span class="c-count cs__count">20</span><span class="cs__chev"><svg class="lcf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
     </div>
-    <div class="cat-sub" id="mousse-sub">
-      <div class="cat-sub-item" onclick="showCat('mousse-matelas',event)">Matelas Mousse</div>
-      <div class="cat-sub-item" onclick="showCat('mousse-tabka',event)">Plaque Mousse (TABKA)</div>
-      <div class="cat-sub-item" onclick="showCat('polyester',event)">Fibre Polyester</div>
-      <div class="cat-sub-item" onclick="showCat('polystyrene',event)">Polystyrène (OAT)</div>
+    <div class="cat-sub cs__subs" id="mousse-sub">
+      <div class="cat-sub-item cs__sub" onclick="showCat('mousse-matelas',event)"><span>Matelas Mousse</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showCat('mousse-tabka',event)"><span>Plaque Mousse (TABKA)</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showCat('polyester',event)"><span>Fibre Polyester</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showCat('polystyrene',event)"><span>Polystyrène (OAT)</span></div>
     </div>
 
-    <div class="cat-item" onclick="showCat('ressort',this)">
-      <span class="c-icon">🛏️</span> Matelas Ressort <span class="c-count">14</span>
+    <div class="cat-item cs__item" onclick="showCat('ressort',this)">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14"/><path d="M5 21h14"/><path d="M7 3l10 3.6L7 10.2l10 3.6L7 17.4 17 21"/></svg></span><span class="cs__name">Matelas Ressort</span><span class="c-count cs__count">14</span>
     </div>
 
     <div class="sidebar-sep"></div>
-    <div style="padding:0 20px 6px;font-size:.68rem;color:var(--gray-400);font-weight:600;text-transform:uppercase;letter-spacing:.1em">Structures & Bases</div>
+    <div class="cs__grp">Structures &amp; Bases</div>
 
-    <div class="cat-item" onclick="toggleSub('pietement-sub',this,'pietement')">
-      <span class="c-icon">🪑</span> Piètements de Meuble <span class="c-count">85</span>
+    <div class="cat-item cs__item" onclick="toggleSub('pietement-sub',this,'pietement')">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l-2 4H8z"/><path d="M12 8v11M9.5 20h5"/></svg></span><span class="cs__name">Piètements de Meuble</span><span class="c-count cs__count">85</span><span class="cs__chev"><svg class="lcf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
     </div>
-    <div class="cat-sub" id="pietement-sub">
-      <div class="cat-sub-item" onclick="showCat('piet-bois',event)">🌲 Piètement Bois (14 modèles)</div>
-      <div class="cat-sub-item" onclick="showCat('piet-metal',event)">🔩 Piètement Métal (55 modèles)</div>
-      <div class="cat-sub-item" onclick="showCat('piet-plastique',event)">🟡 Piètement Plastique (11 modèles)</div>
+    <div class="cat-sub cs__subs" id="pietement-sub">
+      <div class="cat-sub-item cs__sub" onclick="showCat('piet-bois',event)"><span>Piètement Bois</span><span>14 modèles</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showCat('piet-metal',event)"><span>Piètement Métal</span><span>55 modèles</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showCat('piet-plastique',event)"><span>Piètement Plastique</span><span>11 modèles</span></div>
       <div id="piet-filter-panel"><!-- généré par JS --></div>
     </div>
 
-    <div class="cat-item" onclick="toggleSub('socle-sub',this,'socle')">
-      <span class="c-icon">🔲</span> Socles &amp; Tables <span class="c-count">6</span>
+    <div class="cat-item cs__item" onclick="toggleSub('socle-sub',this,'socle')">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M6 8v12M18 8v12M6 14h12"/></svg></span><span class="cs__name">Socles &amp; Tables</span><span class="c-count cs__count">6</span><span class="cs__chev"><svg class="lcf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
     </div>
-    <div class="cat-sub" id="socle-sub">
-      <div class="cat-sub-item" onclick="showCat('socle-metal',event)">🔧 Socle Métal</div>
-      <div class="cat-sub-item" onclick="showCat('socle-bois',event)">🌲 Socle &amp; Table Bois</div>
+    <div class="cat-sub cs__subs" id="socle-sub">
+      <div class="cat-sub-item cs__sub" onclick="showCat('socle-metal',event)"><span>Socle Métal</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showCat('socle-bois',event)"><span>Socle &amp; Table Bois</span></div>
     </div>
 
-    <div class="cat-item" onclick="toggleSub('chaise-sub',this,'chaise')">
-      <span class="c-icon">🪑</span> Carcasses de Chaise <span class="c-count">2 sous-cat.</span>
+    <div class="cat-item cs__item" onclick="toggleSub('chaise-sub',this,'chaise')">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v9H7zM5 12h14M7 12v9M17 12v9"/></svg></span><span class="cs__name">Carcasses de Chaise</span><span class="c-count cs__count">2 sous-cat.</span><span class="cs__chev"><svg class="lcf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
     </div>
-    <div class="cat-sub" id="chaise-sub">
-      <div class="cat-sub-item" onclick="showCat('chaise-bois',event)">🌲 Carcasse de Chaise en Bois (27 modèles)</div>
-      <div class="cat-sub-item" onclick="showCat('chaise-inox',event)">✨ Carcasse Inox</div>
+    <div class="cat-sub cs__subs" id="chaise-sub">
+      <div class="cat-sub-item cs__sub" onclick="showCat('chaise-bois',event)"><span>Carcasse de Chaise en Bois</span><span>27 modèles</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showCat('chaise-inox',event)"><span>Carcasse Inox</span></div>
     </div>
 
     <div class="sidebar-sep"></div>
-    <div style="padding:0 20px 6px;font-size:.68rem;color:var(--gray-400);font-weight:600;text-transform:uppercase;letter-spacing:.1em">Accessoires</div>
+    <div class="cs__grp">Accessoires</div>
 
-    <div class="cat-item" onclick="showCat('accessoires',this)">
-      <span class="c-icon">🔩</span> Accessoires <span class="c-count">21</span>
+    <div class="cat-item cs__item" onclick="showCat('accessoires',this)">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg></span><span class="cs__name">Accessoires</span><span class="c-count cs__count">21</span>
     </div>
 
-    <div class="cat-item" onclick="showCat('quincaillerie',this)">
-      <span class="c-icon">🔩</span> Quincaillerie <span class="c-count">8</span>
+    <div class="cat-item cs__item" onclick="showCat('quincaillerie',this)">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="cs__name">Quincaillerie</span><span class="c-count cs__count">8</span>
     </div>
 
-    <div class="cat-item" onclick="showCat('bordures',this)">
-      <span class="c-icon">〰️</span> Bordures Décoratives <span class="c-count">14</span>
+    <div class="cat-item cs__item" onclick="showCat('bordures',this)">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg></span><span class="cs__name">Bordures Décoratives</span><span class="c-count cs__count">14</span>
     </div>
 
-    <div class="cat-item" onclick="showCat('coussins',this)">
-      <span class="c-icon">🛋️</span> Coussins <span class="c-count">3 dim.</span>
+    <div class="cat-item cs__item" onclick="showCat('coussins',this)">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5c3 1 11 1 14 0-1 3-1 11 0 14-3-1-11-1-14 0 1-3 1-11 0-14z"/></svg></span><span class="cs__name">Coussins</span><span class="c-count cs__count">3 dim.</span>
     </div>
 
-    <div class="cat-item" onclick="showCat('poignees',this)">
-      <span class="c-icon">🪝</span> Poignées de Meuble <span class="c-count">24</span>
+    <div class="cat-item cs__item" onclick="showCat('poignees',this)">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M5 8v8M19 8v8"/></svg></span><span class="cs__name">Poignées de Meuble</span><span class="c-count cs__count">24</span>
     </div>
 
-    <div class="cat-item" onclick="showCat('miroirs',this)">
-      <span class="c-icon">🪞</span> Miroirs <span class="c-count">26</span>
+    <div class="cat-item cs__item" onclick="showCat('miroirs',this)">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="10" rx="6" ry="8"/><path d="M12 18v4M8 22h8"/></svg></span><span class="cs__name">Miroirs</span><span class="c-count cs__count">26</span>
     </div>
 
-    <div class="cat-item" onclick="showCat('mecanisme',this)">
-      <span class="c-icon">⚙️</span> Mécanismes <span class="c-count" id="meca-count">0</span>
+    <div class="cat-item cs__item" onclick="showCat('mecanisme',this)">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2M12 22v-2m5 .66-1-1.73M11 10.27 7 3.34m13.66 13.66-1.73-1M3.34 7l1.73 1M14 12h8M2 12h2m18.66-5-1.73 1M3.34 17l1.73-1M17 3.34l-1 1.73m-5 8.66-4 6.93"/></svg></span><span class="cs__name">Mécanismes</span><span class="c-count cs__count" id="meca-count">0</span>
     </div>
 
-    <div class="cat-item" onclick="showCat('colle',this)">
-      <span class="c-icon">🔧</span> Colles &amp; Adhésifs <span class="c-count">14</span>
+    <div class="cat-item cs__item" onclick="showCat('colle',this)">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="cs__name">Colles &amp; Adhésifs</span><span class="c-count cs__count">14</span>
     </div>
 
-    <div class="cat-item" onclick="toggleSub('outils-sub',this,'outils')">
-      <span class="c-icon">🛠️</span> Outils de Tapisserie <span class="c-count">8 cat.</span>
+    <div class="cat-item cs__item" onclick="toggleSub('outils-sub',this,'outils')">
+      <span class="c-icon cs__ic"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span><span class="cs__name">Outils de Tapisserie</span><span class="c-count cs__count">8 cat.</span><span class="cs__chev"><svg class="lcf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
     </div>
-    <div class="cat-sub" id="outils-sub">
-      <div class="cat-sub-item" onclick="showToolCat(0,event)">📌 Agrafes Tapisserie</div>
-      <div class="cat-sub-item" onclick="showToolCat(1,event)">🔩 Pointes Têtes &amp; Clous</div>
-      <div class="cat-sub-item" onclick="showToolCat(2,event)">🔫 Pistolets</div>
-      <div class="cat-sub-item" onclick="showToolCat(3,event)">✂️ Ciseaux &amp; Coupe-Fil</div>
-      <div class="cat-sub-item" onclick="showToolCat(4,event)">🔩 Vis de Tapisserie</div>
-      <div class="cat-sub-item" onclick="showToolCat(5,event)">🛝 Curseur &amp; Patin-Glisseur</div>
-      <div class="cat-sub-item" onclick="showToolCat(6,event)">📦 Fermeture, Film &amp; Sangle</div>
-      <div class="cat-sub-item" onclick="showToolCat(7,event)">🪢 Cordons &amp; Attaches</div>
-      <div class="cat-sub-item" onclick="showToolCat(8,event)">🧻 TNT (Toile Non Tissée)</div>
-      <div class="cat-sub-item" onclick="showToolCat(9,event)">💨 Soufflette d'Air</div>
+    <div class="cat-sub cs__subs" id="outils-sub">
+      <div class="cat-sub-item cs__sub" onclick="showToolCat(0,event)"><span>Agrafes Tapisserie</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showToolCat(1,event)"><span>Pointes Têtes &amp; Clous</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showToolCat(2,event)"><span>Pistolets</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showToolCat(3,event)"><span>Ciseaux &amp; Coupe-Fil</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showToolCat(4,event)"><span>Vis de Tapisserie</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showToolCat(5,event)"><span>Curseur &amp; Patin-Glisseur</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showToolCat(6,event)"><span>Fermeture, Film &amp; Sangle</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showToolCat(7,event)"><span>Cordons &amp; Attaches</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showToolCat(8,event)"><span>TNT (Toile Non Tissée)</span></div>
+      <div class="cat-sub-item cs__sub" onclick="showToolCat(9,event)"><span>Soufflette d'Air</span></div>
+    </div>
+    <div class="cs__help">
+      <b>Vous ne trouvez pas un article ?</b>
+      <span>Envoyez-nous une photo ou une référence, on vous répond sur WhatsApp.</span>
+      <a class="lcf-btn lcf-btn--whatsapp lcf-btn--sm" href="https://wa.me/21626068664?text=Bonjour%2C%20je%20cherche%20un%20article%20du%20catalogue." target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#1A7F45;color:#fff;border-radius:10px;padding:9px 14px;font:600 13px/1 'Poppins',sans-serif;text-decoration:none;width:fit-content">
+        <svg class="lcf-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Nous écrire
+      </a>
     </div>
   </aside>
 
-  <!-- MAIN -->
-  <main class="cat-main">
+  <!-- MAIN (cmain) -->
+  <main class="cat-main cmain">
 
-    <!-- Filter bar -->
-    <div class="filter-bar">
-      <div class="search-wrap">
-        <span class="s-icon">🔍</span>
+    <!-- Filter bar (fbar) -->
+    <div class="filter-bar fbar">
+      <label class="search-wrap fbar__search">
+        <svg class="s-icon lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="text" id="catSearch" placeholder="Rechercher dans tout le catalogue…" oninput="handleSearch(this.value)">
-        <button id="searchClearBtn" onclick="clearSearch()" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gray-400);cursor:pointer;font-size:1rem;display:none;padding:4px" title="Effacer">✕</button>
-      </div>
-      <select class="sort-select" onchange="sortProducts(this.value)">
+        <button id="searchClearBtn" onclick="clearSearch()" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gray-400);cursor:pointer;display:none;padding:4px" title="Effacer"><svg class="lcf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </label>
+      <select class="sort-select fbar__sort" onchange="sortProducts(this.value)">
         <option value="default">Trier par défaut</option>
         <option value="price-asc">Prix croissant</option>
         <option value="price-desc">Prix décroissant</option>
         <option value="name">Nom A → Z</option>
       </select>
-      <div class="view-toggle">
-        <button class="view-btn active" onclick="setView('grid',this)" title="Grille">⊞</button>
-        <button class="view-btn" onclick="setView('list',this)" title="Liste">☰</button>
+      <div class="view-toggle fbar__view">
+        <button class="view-btn is-on active" onclick="setView('grid',this)" title="Grille"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></button>
+        <button class="view-btn" onclick="setView('list',this)" title="Liste"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
       </div>
-      <button id="printBtn" onclick="window.print()" style="display:flex;align-items:center;gap:6px;padding:9px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius);background:var(--white);color:var(--gray-700);font-family:'Poppins',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;transition:var(--transition)" title="Imprimer le catalogue">
-        🖨️ <span style="display:none" class="print-label">Imprimer</span>
+      <button id="printBtn" class="fbar__print" onclick="window.print()" title="Imprimer le catalogue">
+        <svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+        <span class="print-label">Imprimer</span>
       </button>
     </div>
 
@@ -782,9 +854,9 @@
     <div style="background:linear-gradient(135deg,var(--navy-dark),var(--teal-dark));padding:20px 24px;display:flex;align-items:center;justify-content:space-between">
       <div>
         <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(43,190,200,.9);margin-bottom:3px">Matelas Mousse</div>
-        <div id="jerseyModalTitle" style="font-family:'Raleway',sans-serif;font-size:1.1rem;font-weight:900;color:#fff"></div>
+        <div id="jerseyModalTitle" style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:900;color:#fff"></div>
       </div>
-      <button onclick="closeJerseyModal()" style="background:rgba(255,255,255,.15);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center">✕</button>
+      <button onclick="closeJerseyModal()" style="background:rgba(255,255,255,.15);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg class="lcf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
     <!-- Body -->
     <div style="padding:24px">
@@ -792,25 +864,25 @@
 
       <!-- Option Sans Jersey -->
       <div id="jerseyOpt0" onclick="selectJerseyOpt(false)" style="border:2.5px solid var(--gray-200);border-radius:14px;padding:16px 18px;cursor:pointer;margin-bottom:12px;transition:.2s;display:flex;align-items:center;gap:14px" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="if(!this.classList.contains('jersey-selected'))this.style.borderColor='var(--gray-200)'">
-        <span style="font-size:1.8rem">🛏️</span>
+        <span style="color:var(--navy-dark)"><svg class="lcf-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14"/><path d="M5 21h14"/><path d="M7 3l10 3.6L7 10.2l10 3.6L7 17.4 17 21"/></svg></span>
         <div>
           <div style="font-weight:700;color:var(--navy-dark);font-size:.92rem">Sans Jersey</div>
           <div style="font-size:.78rem;color:var(--gray-600);margin-top:2px">Matelas brut, sans habillage</div>
         </div>
-        <div id="jerseyPrice0" style="margin-left:auto;font-family:'Raleway',sans-serif;font-weight:900;color:var(--navy-dark);font-size:.95rem"></div>
+        <div id="jerseyPrice0" style="margin-left:auto;font-family:'Poppins',sans-serif;font-weight:900;color:var(--navy-dark);font-size:.95rem"></div>
       </div>
 
       <!-- Option Avec Jersey -->
       <div id="jerseyOpt1" onclick="selectJerseyOpt(true)" style="border:2.5px solid var(--gray-200);border-radius:14px;padding:16px 18px;cursor:pointer;margin-bottom:20px;transition:.2s;display:flex;align-items:center;gap:14px" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="if(!this.classList.contains('jersey-selected'))this.style.borderColor='var(--gray-200)'">
-        <span style="font-size:1.8rem">🧵</span>
+        <span style="color:var(--teal-dark)"><svg class="lcf-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
         <div style="flex:1">
           <div style="font-weight:700;color:var(--navy-dark);font-size:.92rem">Avec Jersey <span style="background:var(--teal);color:#fff;font-size:.62rem;font-weight:800;padding:2px 8px;border-radius:50px;margin-left:6px">+15,000 DT</span></div>
           <div style="font-size:.78rem;color:var(--gray-600);margin-top:2px;line-height:1.4">Tissu maille extensible qui recouvre le matelas — confort et protection</div>
         </div>
-        <div id="jerseyPrice1" style="margin-left:auto;font-family:'Raleway',sans-serif;font-weight:900;color:var(--teal-dark);font-size:.95rem"></div>
+        <div id="jerseyPrice1" style="margin-left:auto;font-family:'Poppins',sans-serif;font-weight:900;color:var(--teal-dark);font-size:.95rem"></div>
       </div>
 
-      <button id="jerseyConfirmBtn" onclick="confirmJerseyCart()" style="width:100%;padding:15px;background:linear-gradient(135deg,var(--teal),var(--navy-light));border:none;border-radius:12px;color:#fff;font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(43,190,200,.3)" disabled>Choisir une option ↑</button>
+      <button id="jerseyConfirmBtn" onclick="confirmJerseyCart()" style="width:100%;padding:15px;background:linear-gradient(135deg,var(--teal),var(--navy-light));border:none;border-radius:12px;color:#fff;font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(43,190,200,.3);display:inline-flex;align-items:center;justify-content:center;gap:8px" disabled>Choisir une option ↑</button>
     </div>
   </div>
 </div>
@@ -845,6 +917,100 @@
 <script>
 /* Nombre de qualités Ressort d'origine (fixe — ne JAMAIS faire dépendre les codes MR de cat.types.length, qui grandit avec les ajouts admin) */
 const RESSORT_BASE_TYPES = 10;
+
+/* ===========================================================
+   ICÔNES (style maquette v7 — remplacent les emojis à l'affichage
+   uniquement ; ne touchent jamais aux données catalogue-data.js)
+   =========================================================== */
+function _svg(inner, size) {
+  size = size || 18;
+  return `<svg class="lcf-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+}
+const SVG = {
+  all:          _svg('<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>'),
+  scissors:     _svg('<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>'),
+  box:          _svg('<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>'),
+  bed:          _svg('<path d="M5 3h14"/><path d="M5 21h14"/><path d="M7 3l10 3.6L7 10.2l10 3.6L7 17.4 17 21"/>'),
+  leg:          _svg('<path d="M6 4h12l-2 4H8z"/><path d="M12 8v11M9.5 20h5"/>'),
+  table:        _svg('<path d="M3 8h18M6 8v12M18 8v12M6 14h12"/>'),
+  chair:        _svg('<path d="M7 3h10v9H7zM5 12h14M7 12v9M17 12v9"/>'),
+  package:      _svg('<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/>'),
+  cart:         _svg('<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>'),
+  wrench:       _svg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'),
+  wave:         _svg('<path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>'),
+  pillow:       _svg('<path d="M5 5c3 1 11 1 14 0-1 3-1 11 0 14-3-1-11-1-14 0 1-3 1-11 0-14z"/>'),
+  handle:       _svg('<path d="M5 12h14M5 8v8M19 8v8"/>'),
+  mirror:       _svg('<ellipse cx="12" cy="10" rx="6" ry="8"/><path d="M12 18v4M8 22h8"/>'),
+  gear:         _svg('<path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2M12 22v-2m5 .66-1-1.73M11 10.27 7 3.34m13.66 13.66-1.73-1M3.34 7l1.73 1M14 12h8M2 12h2m18.66-5-1.73 1M3.34 17l1.73-1M17 3.34l-1 1.73m-5 8.66-4 6.93"/>'),
+  droplet:      _svg('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>'),
+  home:         _svg('<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+  star:         _svg('<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>'),
+  decor:        _svg('<ellipse cx="12" cy="10" rx="6" ry="8"/><path d="M12 18v4M8 22h8"/>'),
+  tools:        _svg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'),
+  search:       _svg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
+  image:        _svg('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/>', 24),
+  chevRight:    _svg('<path d="m9 18 6-6-6-6"/>', 14),
+  ruler:        _svg('<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>', 16),
+  film:         _svg('<path d="m14.5 2 2.5 2.5"/><path d="M12 22v-6"/><path d="M12 10V2"/><path d="M12 22c4.4 0 8-3.6 8-8H4c0 4.4 3.6 8 8 8Z"/><path d="M4 14C4 9.6 7.6 6 12 6s8 3.6 8 8"/>'),
+  check:        _svg('<path d="M20 6 9 17l-5-5"/>'),
+  x:            _svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'),
+  truck:        _svg('<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>'),
+  stapler:      _svg('<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V9a1 1 0 0 1 1-1V7a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v1a1 1 0 0 1 1 1z"/>'),
+  zap:          _svg('<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'),
+  wind:         _svg('<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>'),
+  sparkle:      _svg('<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>'),
+  link:         _svg('<path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/>'),
+  send:         _svg('<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>'),
+};
+/* Étoile pleine/vide pour les notes clients (remplace les emojis ⭐/☆) */
+function _starSvg(filled, size) {
+  size = size || 16;
+  return `<svg class="lcf-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>`;
+}
+function starsRow(n, size) {
+  n = Math.round(n);
+  let out = '';
+  for (let i = 1; i <= 5; i++) out += _starSvg(i <= n, size);
+  return `<span style="display:inline-flex;gap:1px;color:#f5a623;vertical-align:-3px">${out}</span>`;
+}
+/* Icône par catégorie — utilisée dans la sidebar (déjà en dur dans le HTML), le fil d'Ariane et l'en-tête de catégorie */
+const CAT_ICONS = {
+  all:'all', tissu:'scissors', mousse:'box', 'mousse-matelas':'box', 'mousse-tabka':'box',
+  polyester:'box', polystyrene:'box', ressort:'bed',
+  pietement:'leg', 'piet-bois':'leg', 'piet-metal':'leg', 'piet-plastique':'leg',
+  socle:'table', 'socle-metal':'table', 'socle-bois':'table',
+  chaise:'chair', 'chaise-bois':'chair', 'chaise-inox':'chair',
+  accessoires:'package', quincaillerie:'wrench', bordures:'wave', coussins:'pillow',
+  poignees:'handle', miroirs:'mirror', mecanisme:'gear', colle:'droplet', outils:'scissors'
+};
+function catIconSvg(id) {
+  const cat = (typeof catalogue !== 'undefined') ? catalogue[id] : null;
+  const key = CAT_ICONS[id] || (cat && CAT_ICONS[cat.parent]) || CAT_ICONS[cat && cat.filter] || 'package';
+  return SVG[key] || SVG.package;
+}
+/* Icônes des 10 sous-catégories "Outils de tapisserie" (ordre fixe, voir toolCategories) */
+const TOOL_SUB_ICONS = ['stapler','wrench','zap','scissors','wrench','package','package','wave','box','wind'];
+
+/* ── Stock des fiches produit (cc__stock) — calculé depuis Stock.get(), jamais inventé ── */
+function refreshCcStock() {
+  document.querySelectorAll('.cc__stock[data-cstock-id]').forEach(el => {
+    const id  = el.getAttribute('data-cstock-id');
+    const qty = (typeof Stock !== 'undefined') ? Stock.get(id) : undefined;
+    if (qty === undefined || qty === null) { el.style.display = 'none'; return; }
+    el.style.display = '';
+    let cls = 'cc__stock--ok', txt = 'En stock';
+    if (qty === -1)      { cls = 'cc__stock--order'; txt = 'Sur commande'; }
+    else if (qty === 0)  { cls = 'cc__stock--out';   txt = 'Rupture'; }
+    else if (qty <= 5)   { cls = 'cc__stock--low';   txt = 'Stock limité'; }
+    el.className = 'cc__stock ' + cls;
+    const editBtn = (typeof Stock !== 'undefined' && Stock.isAdmin()) ? Stock.editBtn(id) : '';
+    el.innerHTML = '<i></i>' + txt + editBtn;
+  });
+}
+function refreshAllStock() {
+  if (typeof Stock !== 'undefined') Stock.refreshAll();
+  refreshCcStock();
+}
 
 /* ===========================================================
    DATA CATALOGUE — voir catalogue-data.js
@@ -950,10 +1116,10 @@ function toggleSub(subId, el, catId) {
 function render(id) {
   const content = document.getElementById('catContent');
 
-  if (id === 'all') { renderAll(content); if(window.Stock) Stock.refreshAll(); return; }
+  if (id === 'all') { renderAll(content); refreshAllStock(); return; }
 
   const cat = catalogue[id];
-  if (!cat) { content.innerHTML = '<div class="empty-state"><div class="e-icon">🔍</div><h3>Catégorie introuvable</h3></div>'; return; }
+  if (!cat) { content.innerHTML = '<div class="empty-state"><div class="e-icon">' + SVG.search.replace('width="18" height="18"','width="34" height="34"') + '</div><h3>Catégorie introuvable</h3></div>'; return; }
 
   // Redirect to parent if only a filter
   if (cat.filter && cat.parent) {
@@ -962,32 +1128,32 @@ function render(id) {
     pietSubFilter = 'all';
     pietSizeFilter = 'all';
     renderProductList(content, { ...parent, products: filtered, label: cat.label || parent.label, icon: cat.icon || parent.icon, parent: cat.parent });
-    if (window.Stock) Stock.refreshAll();
+    refreshAllStock();
     return;
   }
 
-  if (cat.isTools)      { renderTools(content);            if(window.Stock) Stock.refreshAll(); return; }
-  if (cat.isTissuPage)  { renderTissuPage(content, cat);  if(window.Stock) Stock.refreshAll(); return; }
-  if (cat.isMoussePage) { renderMoussePage(content, cat); if(window.Stock) Stock.refreshAll(); return; }
-  if (cat.isRessortPage){ renderRessortPage(content, cat);if(window.Stock) Stock.refreshAll(); return; }
-  if (cat.isTabkaPage)  { renderTabkaPage(content, cat);  if(window.Stock) Stock.refreshAll(); return; }
+  if (cat.isTools)      { renderTools(content);            refreshAllStock(); return; }
+  if (cat.isTissuPage)  { renderTissuPage(content, cat);  refreshAllStock(); return; }
+  if (cat.isMoussePage) { renderMoussePage(content, cat); refreshAllStock(); return; }
+  if (cat.isRessortPage){ renderRessortPage(content, cat);refreshAllStock(); return; }
+  if (cat.isTabkaPage)  { renderTabkaPage(content, cat);  refreshAllStock(); return; }
   renderProductList(content, cat);
-  if (window.Stock) Stock.refreshAll();
+  refreshAllStock();
 }
 
 /* ── Séparateur de groupe dans la vue Tous les Articles ── */
 function _sep(icon, title, color) {
   return `<div style="display:flex;align-items:center;gap:14px;margin:36px 0 22px;padding:13px 20px;background:linear-gradient(135deg,${color}14,${color}06);border-left:4px solid ${color};border-radius:0 12px 12px 0">
-    <span style="font-size:1.5rem">${icon}</span>
+    <span style="display:inline-flex;color:${color}">${icon.replace('width="18" height="18"','width="22" height="22"')}</span>
     <span style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:${color}">${title}</span>
   </div>`;
 }
 
 function renderAll(content) {
-  let html = `<div class="sec-header"><div><h2>🏠 Tous les Articles</h2><p>Explorez notre catalogue complet</p></div></div>`;
+  let html = `<div class="sec-header"><div><h2>${SVG.home.replace('width="18" height="18"','width="20" height="20"')} Tous les Articles</h2><p>Explorez notre catalogue complet</p></div></div>`;
 
   /* ═══ ARTICLES ESSENTIELS — mis en avant ═══ */
-  html += _sep('⭐', 'Articles Essentiels', '#E65100');
+  html += _sep(SVG.star, 'Articles Essentiels', '#E65100');
 
   // Catégories outils à mettre en avant (index dans toolCategories)
   // 0=Agrafes, 5=Curseur, 6=Fermeture+Film+Sangle, 7=Cordons
@@ -1000,7 +1166,7 @@ function renderAll(content) {
       const firstItem = tc.items && tc.items[0];
       const imgHtml = firstItem && firstItem.img
         ? `<img src="${firstItem.img}" alt="${tc.name}" style="width:100%;height:100%;object-fit:contain;padding:10px">`
-        : `<span class="placeholder">${tc.icon}</span>`;
+        : `<span class="placeholder">${SVG[TOOL_SUB_ICONS[i]] || SVG.tools}</span>`;
       essentialCards += `<div class="prod-card" onclick="showToolCat(${i})" style="cursor:pointer">
         <div class="prod-card-img">${imgHtml}</div>
         <div class="prod-card-body">
@@ -1018,29 +1184,29 @@ function renderAll(content) {
   html += `<div style="margin-bottom:36px"><div class="prod-grid">${essentialCards}</div></div>`;
 
   /* ═══ STRUCTURES & BASES ═══ */
-  html += _sep('🪑', 'Structures & Bases', '#1B4E7A');
+  html += _sep(SVG.chair, 'Structures & Bases', '#1B4E7A');
 
   ['pietement','chaise','socle'].forEach(cid => {
     const cat = catalogue[cid];
     if (!cat || !cat.products) return;
     html += `<div style="margin-bottom:32px">
-      <div class="sec-header"><div><h2>${cat.icon} ${cat.label}</h2><p>${cat.desc||''}</p></div><span class="item-count">${cat.products.length} articles</span></div>
-      <div class="prod-grid">${cat.products.map(p => productCard(p, cid)).join('')}</div>
+      <div class="sec-header"><div><h2><span style="display:inline-flex;vertical-align:-3px;margin-right:4px">${catIconSvg(cid)}</span>${cat.label}</h2><p>${cat.desc||''}</p></div><span class="item-count">${cat.products.length} articles</span></div>
+      <div class="prod-grid cgrid">${cat.products.map(p => productCard(p, cid)).join('')}</div>
     </div>`;
   });
 
   /* ═══ MATÉRIAUX & REMBOURRAGE ═══ */
-  html += _sep('🛏️', 'Matériaux & Rembourrage', '#2BBEC8');
+  html += _sep(SVG.bed, 'Matériaux & Rembourrage', '#2BBEC8');
 
   // Matelas Ressort
   const ressort = catalogue['ressort'];
   if (ressort && ressort.types) {
     html += `<div style="margin-bottom:28px">
-      <div class="sec-header"><div><h2>${ressort.icon} ${ressort.label}</h2><p>${ressort.desc||''}</p></div>
+      <div class="sec-header"><div><h2><span style="display:inline-flex;vertical-align:-3px;margin-right:4px">${catIconSvg('ressort')}</span>${ressort.label}</h2><p>${ressort.desc||''}</p></div>
         <a href="#" onclick="showCat('ressort',null);return false" class="btn btn-outline-navy" style="padding:7px 16px;font-size:.8rem">Voir tout →</a></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">
         ${ressort.types.map(t=>`<div onclick="showCat('ressort',null)" style="cursor:pointer;border:1.5px solid ${t.color}44;border-radius:12px;overflow:hidden;background:${t.bgColor};transition:var(--transition)" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow=''">
-          ${t.img?`<img src="${t.img}" alt="${t.label}" style="width:100%;height:80px;object-fit:cover">`:`<div style="height:80px;display:flex;align-items:center;justify-content:center;font-size:2rem">🛏️</div>`}
+          ${t.img?`<img src="${t.img}" alt="${t.label}" style="width:100%;height:80px;object-fit:cover">`:`<div style="height:80px;display:flex;align-items:center;justify-content:center;color:${t.color}">${SVG.bed.replace('width="18" height="18"','width="32" height="32"')}</div>`}
           <div style="padding:7px 10px"><div style="font-size:.74rem;font-weight:800;color:${t.color}">${t.label}</div><div style="font-size:.62rem;color:var(--gray-600)">${t.badge}</div></div>
         </div>`).join('')}
       </div>
@@ -1051,7 +1217,7 @@ function renderAll(content) {
   const mousse = catalogue['mousse-matelas'];
   if (mousse) {
     html += `<div style="margin-bottom:28px">
-      <div class="sec-header"><div><h2>${mousse.icon||'🛏️'} ${mousse.label}</h2><p>${mousse.desc||''}</p></div>
+      <div class="sec-header"><div><h2><span style="display:inline-flex;vertical-align:-3px;margin-right:4px">${catIconSvg('mousse-matelas')}</span>${mousse.label}</h2><p>${mousse.desc||''}</p></div>
         <a href="#" onclick="showCat('mousse-matelas',null);return false" class="btn btn-outline-navy" style="padding:7px 16px;font-size:.8rem">Voir tout →</a></div>
       <div style="background:var(--gray-50);border:1.5px dashed var(--gray-200);border-radius:var(--radius-lg);padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         ${(mousse.types||[]).map(t=>`<span style="background:var(--white);border:1px solid var(--gray-200);border-radius:50px;padding:5px 14px;font-size:.78rem;font-weight:600;cursor:pointer;color:var(--navy-dark)" onclick="showCat('mousse-matelas',null)">${t.label}</span>`).join('')}
@@ -1064,22 +1230,22 @@ function renderAll(content) {
   const tabka = catalogue['mousse-tabka'];
   if (tabka && tabka.types) {
     let cards = '';
-    tabka.types.forEach(t => {
+    tabka.types.forEach((t, typeIdx) => {
       (t.thicknesses||[]).forEach(th => {
-        cards += `<div class="prod-card" onclick="showCat('mousse-tabka',null)" style="cursor:pointer">
-          <div class="prod-card-img">${t.img?`<img src="${t.img}" alt="${t.label}" style="width:100%;height:100%;object-fit:cover">`:`<span class="placeholder">🟫</span>`}</div>
-          <div class="prod-card-body">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px"><div class="p-cat">TABKA ${t.label}</div><div style="font-size:.65rem;font-weight:700;color:#94a3b8;background:#f1f5f9;border-radius:4px;padding:1px 6px">${th.code}</div></div>
-            <div class="p-name">TABKA ${t.label} — ${th.ep}</div>
-            <div class="p-desc">${th.dim||tabka.baseDim}</div>
+        cards += `<article class="cc" onclick="showCat('mousse-tabka',null)">
+          <div class="cc__media">${t.img?`<img src="${t.img}" alt="${t.label}" loading="lazy">`:`<span class="placeholder">${SVG.image}</span>`}<span class="cc__new" style="background:${t.color}">${th.ep}</span></div>
+          <div class="cc__body">
+            <div class="cc__top"><span class="cc__cat">TABKA ${t.label}</span><span class="cc__code">${th.code}</span></div>
+            <h3 class="cc__name">TABKA ${t.label} — ${th.ep}</h3>
+            <p class="cc__desc">${th.dim||tabka.baseDim}</p>
           </div>
-          <div class="prod-card-footer"><div class="p-price">${th.prix!=null?formatDT(th.prix):'Sur devis'}</div></div>
-        </div>`;
+          <div class="cc__foot"><div class="cc__price">${th.prix!=null?formatDT(th.prix):'Sur devis'}</div></div>
+        </article>`;
       });
     });
     html += `<div style="margin-bottom:36px">
-      <div class="sec-header"><div><h2>${tabka.icon} ${tabka.label}</h2><p>${tabka.desc||''}</p></div><span class="item-count">${tabka.types.reduce((s,t)=>s+(t.thicknesses||[]).length,0)} articles</span></div>
-      <div class="prod-grid">${cards}</div>
+      <div class="sec-header"><div><h2><span style="display:inline-flex;vertical-align:-3px;margin-right:4px">${catIconSvg('mousse-tabka')}</span>${tabka.label}</h2><p>${tabka.desc||''}</p></div><span class="item-count">${tabka.types.reduce((s,t)=>s+(t.thicknesses||[]).length,0)} articles</span></div>
+      <div class="cgrid">${cards}</div>
     </div>`;
   }
 
@@ -1088,36 +1254,36 @@ function renderAll(content) {
     const cat = catalogue[cid];
     if (!cat || !cat.products) return;
     html += `<div style="margin-bottom:32px">
-      <div class="sec-header"><div><h2>${cat.icon} ${cat.label}</h2><p>${cat.desc||''}</p></div><span class="item-count">${cat.products.length} articles</span></div>
-      <div class="prod-grid">${cat.products.map(p => productCard(p, cid)).join('')}</div>
+      <div class="sec-header"><div><h2><span style="display:inline-flex;vertical-align:-3px;margin-right:4px">${catIconSvg(cid)}</span>${cat.label}</h2><p>${cat.desc||''}</p></div><span class="item-count">${cat.products.length} articles</span></div>
+      <div class="prod-grid cgrid">${cat.products.map(p => productCard(p, cid)).join('')}</div>
     </div>`;
   });
 
   const tissu = catalogue['tissu'];
   if (tissu && tissu.collections) {
     html += `<div style="margin-bottom:36px">
-      <div class="sec-header"><div><h2>${tissu.icon} ${tissu.label}</h2><p>${tissu.desc||''}</p></div><span class="item-count">${tissu.collections.length} collections</span></div>
-      <div class="prod-grid">${tissu.collections.map(c=>`<div class="prod-card" onclick="showCat('tissu',null)">
-        <div class="prod-card-img">${c.img?`<img src="${c.img}" alt="${c.label}" style="width:100%;height:100%;object-fit:cover">`:`<span class="placeholder">🧵</span>`}</div>
+      <div class="sec-header"><div><h2><span style="display:inline-flex;vertical-align:-3px;margin-right:4px">${catIconSvg('tissu')}</span>${tissu.label}</h2><p>${tissu.desc||''}</p></div><span class="item-count">${tissu.collections.length} collections</span></div>
+      <div class="prod-grid cgrid">${tissu.collections.map(c=>`<div class="prod-card" onclick="showCat('tissu',null)">
+        <div class="prod-card-img">${c.img?`<img src="${c.img}" alt="${c.label}" style="width:100%;height:100%;object-fit:cover">`:`<span class="placeholder">${SVG.scissors}</span>`}</div>
         <div class="prod-card-body"><div class="p-cat">${tissu.label}</div><div class="p-name">${c.label}</div><div class="p-desc">${c.coloris?c.coloris.length+' coloris':''}</div></div>
       </div>`).join('')}</div>
     </div>`;
   }
 
   /* ═══ DÉCORATION ═══ */
-  html += _sep('🪞', 'Décoration & Finition', '#C2185B');
+  html += _sep(SVG.mirror, 'Décoration & Finition', '#C2185B');
   const mir = catalogue['miroirs'];
   if (mir && mir.products) {
     html += `<div style="margin-bottom:32px">
-      <div class="sec-header"><div><h2>${mir.icon} ${mir.label}</h2><p>${mir.desc||''}</p></div><span class="item-count">${mir.products.length} articles</span></div>
-      <div class="prod-grid">${mir.products.map(p => productCard(p, 'miroirs')).join('')}</div>
+      <div class="sec-header"><div><h2><span style="display:inline-flex;vertical-align:-3px;margin-right:4px">${catIconSvg('miroirs')}</span>${mir.label}</h2><p>${mir.desc||''}</p></div><span class="item-count">${mir.products.length} articles</span></div>
+      <div class="prod-grid cgrid">${mir.products.map(p => productCard(p, 'miroirs')).join('')}</div>
     </div>`;
   }
 
   /* ═══ OUTILLAGE ═══ */
-  html += _sep('🛠️', 'Outillage Professionnel', '#E65100');
+  html += _sep(SVG.tools, 'Outillage Professionnel', '#E65100');
   html += `<div style="margin-bottom:32px">
-    <div class="sec-header"><div><h2>🛠️ Outils de Tapisserie</h2><p>Matériel professionnel complet</p></div></div>
+    <div class="sec-header"><div><h2>${SVG.tools.replace('width="18" height="18"','width="20" height="20"')} Outils de Tapisserie</h2><p>Matériel professionnel complet</p></div></div>
     ${toolsPreview()}
   </div>`;
 
@@ -1131,38 +1297,46 @@ function renderProductList(content, cat) {
   if (cat.parent === 'mousse' || cat.label && cat.label.toLowerCase().includes('mousse') || cat.label && cat.label.toLowerCase().includes('polyester') || cat.label && cat.label.toLowerCase().includes('polystyrène')) {
     html += `<div class="mousse-banner">
       <div>
-        <h3>🛏️ Catégorie Mousse & Rembourrage</h3>
+        <h3>${SVG.bed.replace('width="18" height="18"','width="20" height="20"')} Catégorie Mousse &amp; Rembourrage</h3>
         <p>Tous les articles de rembourrage et garnissage — matelas mousse, plaques, polyester, polystyrène</p>
         <div class="mousse-tags">
-          <span class="mousse-tag" onclick="showCat('mousse-matelas',null);render('mousse-matelas')" style="cursor:pointer">🛏️ Matelas Mousse</span>
-          <span class="mousse-tag" onclick="showCat('mousse-tabka',null);render('mousse-tabka')" style="cursor:pointer">🟫 Plaque TABKA</span>
-          <span class="mousse-tag" onclick="showCat('polyester',null);render('polyester')" style="cursor:pointer">🌿 Fibre Polyester</span>
-          <span class="mousse-tag" onclick="showCat('polystyrene',null);render('polystyrene')" style="cursor:pointer">📦 Polystyrène OAT</span>
+          <span class="mousse-tag" onclick="showCat('mousse-matelas',null);render('mousse-matelas')" style="cursor:pointer">${SVG.bed.replace('width="18" height="18"','width="13" height="13"')} Matelas Mousse</span>
+          <span class="mousse-tag" onclick="showCat('mousse-tabka',null);render('mousse-tabka')" style="cursor:pointer">${SVG.box.replace('width="18" height="18"','width="13" height="13"')} Plaque TABKA</span>
+          <span class="mousse-tag" onclick="showCat('polyester',null);render('polyester')" style="cursor:pointer">${SVG.box.replace('width="18" height="18"','width="13" height="13"')} Fibre Polyester</span>
+          <span class="mousse-tag" onclick="showCat('polystyrene',null);render('polystyrene')" style="cursor:pointer">${SVG.box.replace('width="18" height="18"','width="13" height="13"')} Polystyrène OAT</span>
         </div>
       </div>
-      <div style="font-size:3rem;opacity:.6">🛏️</div>
     </div>`;
   }
 
   if (cat.pendingFile) {
     html += `<div class="file-pending">
-      <span class="fp-icon">⏳</span>
+      <span class="fp-icon">${SVG.truck}</span>
       <div><h4>Fichier de prix en attente</h4><p>${cat.pendingMsg}</p></div>
     </div>`;
   }
 
-  html += `<div class="sec-header">
-    <div><h2>${cat.icon||'📦'} ${cat.label}</h2><p>${cat.desc||''}</p></div>
-    <span class="item-count">${cat.products.length} articles</span>
+  // Fil d'Ariane (Catalogue › Parent › Label)
+  const parentCat = cat.parent && catalogue[cat.parent];
+  html += `<nav class="crumbs2">
+    <a href="#" onclick="showCat('all',null);return false">Catalogue</a>
+    ${parentCat ? `${SVG.chevRight}<a href="#" onclick="showCat('${cat.parent}',null);return false">${parentCat.label}</a>` : ''}
+    ${SVG.chevRight}<b>${cat.label}</b>
+  </nav>`;
+
+  html += `<div class="chead">
+    <span class="chead__ic">${catIconSvg(currentCat).replace('width="18" height="18"','width="26" height="26"')}</span>
+    <div><h1>${cat.label}</h1><p>${cat.desc||''}</p></div>
+    <span class="chead__count">${cat.products.length} articles</span>
   </div>`;
 
-  // Sub-tabs + filtre taille pour piètement
+  // Sous-onglets + filtre hauteur pour piètement
   if (cat.parent === 'pietement') {
-    html += `<div class="sub-tabs">
-      <div class="sub-tab active" onclick="filterSub(this,'all')">Tous</div>
-      <div class="sub-tab" onclick="filterSub(this,'bois')">🌲 Bois</div>
-      <div class="sub-tab" onclick="filterSub(this,'metal')">🔧 Métal</div>
-      <div class="sub-tab" onclick="filterSub(this,'plastique')">🟡 Plastique</div>
+    html += `<div class="sub-tabs subtabs">
+      <button class="sub-tab active is-on" onclick="filterSub(this,'all')">Tous</button>
+      <button class="sub-tab" onclick="filterSub(this,'bois')">Bois</button>
+      <button class="sub-tab" onclick="filterSub(this,'metal')">Métal</button>
+      <button class="sub-tab" onclick="filterSub(this,'plastique')">Plastique</button>
     </div>`;
 
     // Collecter toutes les tailles disponibles
@@ -1170,33 +1344,36 @@ function renderProductList(content, cat) {
     cat.products.forEach(p => extractPietSizes(p).forEach(s => allSizes.add(s)));
     const sortedSizes = [...allSizes].sort((a,b) => parseFloat(a.replace(',','.')) - parseFloat(b.replace(',','.')));
     if (sortedSizes.length > 0) {
-      html += `<div class="size-filter-bar">
-        <span class="size-filter-label">📏 Hauteur :</span>
-        <button class="size-btn active" onclick="filterByPietSize(this,'all')">Toutes</button>
-        ${sortedSizes.map(s => `<button class="size-btn" onclick="filterByPietSize(this,'${s}')">${s}</button>`).join('')}
+      html += `<div class="size-filter-bar hrow">
+        <span class="size-filter-label hrow__lbl">${SVG.ruler} Hauteur</span>
+        <div class="hrow__chips">
+          <button class="size-btn active is-on" onclick="filterByPietSize(this,'all')">Toutes</button>
+          ${sortedSizes.map(s => `<button class="size-btn" onclick="filterByPietSize(this,'${s}')">${s.replace(/cm$/, ' cm')}</button>`).join('')}
+        </div>
       </div>`;
     }
   }
   if (cat.parent === 'socle' || cat.label && (cat.label.includes('Table')||cat.label.includes('Socle'))) {
-    html += `<div class="sub-tabs">
-      <div class="sub-tab active" onclick="filterSub(this,'all')">Tous</div>
-      <div class="sub-tab" onclick="filterSub(this,'metal')">🔧 Métal</div>
-      <div class="sub-tab" onclick="filterSub(this,'bois')">🌲 Bois</div>
+    html += `<div class="sub-tabs subtabs">
+      <button class="sub-tab active is-on" onclick="filterSub(this,'all')">Tous</button>
+      <button class="sub-tab" onclick="filterSub(this,'metal')">Métal</button>
+      <button class="sub-tab" onclick="filterSub(this,'bois')">Bois</button>
     </div>`;
   }
   if (cat.label && cat.label.includes('Chaise')) {
-    html += `<div class="sub-tabs">
-      <div class="sub-tab active" onclick="filterSub(this,'all')">Tous</div>
-      <div class="sub-tab" onclick="filterSub(this,'bois')">🌲 Bois</div>
-      <div class="sub-tab" onclick="filterSub(this,'inox')">✨ Inox</div>
+    html += `<div class="sub-tabs subtabs">
+      <button class="sub-tab active is-on" onclick="filterSub(this,'all')">Tous</button>
+      <button class="sub-tab" onclick="filterSub(this,'bois')">Bois</button>
+      <button class="sub-tab" onclick="filterSub(this,'inox')">Inox</button>
     </div>`;
   }
 
-  html += `<div class="prod-grid ${viewMode==='list'?'list-view':''}" id="prodGrid">
+  html += `<div class="prod-grid cgrid ${viewMode==='list'?'list-view':''}" id="prodGrid">
     ${cat.products.map(p => productCard(p, currentCat)).join('')}
   </div>`;
 
   content.innerHTML = html;
+  refreshAllStock();
 }
 
 /* ── Bloque l'ajout au panier si l'article est marqué "Rupture" (qty 0) ── */
@@ -1216,74 +1393,77 @@ function productCard(p, catId) {
   const icon = cat.icon || '📦';
   const priceNum = parseFloat((p.price||'').replace(/[^\d,]/g,'').replace(',','.')) || 0;
   const firstVariant = p.variants && p.variants[0] ? p.variants[0] : '';
-  const imgBg  = cat.noBg ? ' style="background:#f2f2f2"' : '';
-  const imgMix = cat.noBg ? ' style="mix-blend-mode:multiply;padding:10px"' : '';
+  const imgMix = cat.noBg ? ' style="mix-blend-mode:normal;background:#f2f2f2"' : '';
 
   const isRouleau = !!p.rouleau;
   const rouleauBadge = isRouleau
-    ? `<div style="display:inline-flex;align-items:center;gap:4px;background:#fff3e0;color:#e65100;border:1px solid #ffcc80;border-radius:50px;font-size:.65rem;font-weight:700;padding:2px 8px;margin-bottom:5px">🎞️ Vendu en rouleau complet</div>`
+    ? `<div style="display:inline-flex;align-items:center;gap:4px;background:#fff3e0;color:#e65100;border:1px solid #ffcc80;border-radius:50px;font-size:.65rem;font-weight:700;padding:2px 8px;margin-bottom:5px">${SVG.film.replace('width="18" height="18"','width="12" height="12"')} Vendu en rouleau complet</div>`
     : '';
   const showcaseEntry = (typeof showcaseTypeMap !== 'undefined') ? showcaseTypeMap[catId + '::' + p.id] : null;
   const isPromo = !!p.promo || (showcaseEntry && showcaseEntry.type === 'promo');
   const isNouveaute = !isPromo && showcaseEntry && showcaseEntry.type === 'nouveaute';
   const hasFlatOldPrice = isPromo && p.oldPrice;
-  const promoBadge = isPromo ? `<div class="promo-ribbon">Promo</div>` : (isNouveaute ? `<div class="new-ribbon">✨ Nouveauté</div>` : '');
-  const videoBadge = p.video ? `<div class="video-ribbon">▶️ Vidéo</div>` : '';
+  let pct = null;
+  if (hasFlatOldPrice) {
+    const oldNum = parseFloat((p.oldPrice||'').replace(/[^\d,]/g,'').replace(',','.')) || 0;
+    if (oldNum > 0) pct = Math.round((1 - priceNum / oldNum) * 100);
+  }
+  const promoBadge = isPromo
+    ? (pct != null ? `<div class="cc__promo">-${pct} %</div>` : `<div class="cc__promo">Promo</div>`)
+    : (isNouveaute ? `<div class="cc__new">${SVG.sparkle.replace('width="18" height="18"','width="11" height="11"')} Nouveauté</div>` : '');
+  const videoBadge = p.video ? `<div class="cc__video">${SVG.film.replace('width="18" height="18"','width="11" height="11"')} Vidéo</div>` : '';
+
   const priceDisplay = isRouleau
-    ? `<div style="display:flex;flex-direction:column;line-height:1.2">
-        <span class="p-price">${p.price} DT</span>
-        <span style="font-size:.65rem;color:#94a3b8;font-weight:500">${p.priceNote||'/ rouleau · prix confirmé par tél.'}</span>
+    ? `<div class="cc__price" style="font-size:16px;line-height:1.2">${formatDT ? formatDT(priceNum) : p.price + ' DT'}
+        <span style="display:block;font-size:.62rem;color:var(--gray-400);font-weight:500">${p.priceNote||'/ rouleau · prix confirmé par tél.'}</span>
        </div>`
     : hasFlatOldPrice
-    ? `<div style="display:flex;flex-direction:column;line-height:1.25">
-        <span style="font-size:.72rem;color:#94a3b8;text-decoration:line-through">${p.oldPrice}</span>
-        <span class="p-price" style="color:#e53e3e">${p.price}</span>
-       </div>`
+    ? `<div class="cc__price cc__price--promo"><s>${p.oldPrice}</s>${p.price}</div>`
     : isPromo
-    ? `<div class="p-price" style="color:#e53e3e">${p.price}</div>`
+    ? `<div class="cc__price cc__price--promo">${p.price}</div>`
     : p.price === 'En arrivage'
-    ? `<div style="display:inline-flex;align-items:center;gap:4px;background:#fff3e0;color:#e65100;border:1px solid #ffcc80;border-radius:50px;font-size:.68rem;font-weight:700;padding:3px 10px">📦 En arrivage</div>`
-    : `<div class="${p.price==='À confirmer'||p.price==='Sur devis'?'p-price na':'p-price'}">${p.price}</div>`;
+    ? `<div style="display:inline-flex;align-items:center;gap:4px;background:#fff3e0;color:#e65100;border:1px solid #ffcc80;border-radius:50px;font-size:.68rem;font-weight:700;padding:3px 10px">${SVG.truck.replace('width="18" height="18"','width="13" height="13"')} En arrivage</div>`
+    : `<div class="${p.price==='À confirmer'||p.price==='Sur devis'?'cc__price na':'cc__price'}">${p.price}</div>`;
 
   const hasMultipleVariants = p.variants && p.variants.length > 1;
+  const stockQty  = (typeof Stock !== 'undefined') ? Stock.get(p.id) : undefined;
+  const isOut     = !isRouleau && !hasMultipleVariants && stockQty === 0;
   const addBtn = p.price === 'En arrivage'
-    ? `<button class="add-btn" disabled title="Pas encore disponible à la commande" style="opacity:.5;cursor:not-allowed" onclick="event.stopPropagation()">📦 Bientôt</button>`
+    ? `<button class="cc__add" disabled title="Pas encore disponible à la commande" onclick="event.stopPropagation()">${SVG.truck} Bientôt</button>`
     : isRouleau
-    ? `<button class="add-btn" title="Commander ce rouleau"
-        onclick="event.stopPropagation();confirmRouleauOAT('${p.id}','${catId}','${p.name.replace(/'/g,"\\'")}','${p.price}','${firstVariant}','${icon}')">🛒 Ajouter</button>`
+    ? `<button class="cc__add" title="Commander ce rouleau"
+        onclick="event.stopPropagation();confirmRouleauOAT('${p.id}','${catId}','${p.name.replace(/'/g,"\\'")}','${p.price}','${firstVariant}','${icon}')">${SVG.cart} Ajouter</button>`
     : hasMultipleVariants
-    ? `<button class="add-btn" title="Choisir une variante"
-        onclick="event.stopPropagation();openModal('${p.id}','${catId}')">🛒 Ajouter</button>`
-    : `<button class="add-btn" title="Ajouter au panier"
-        onclick="event.stopPropagation();if(!blockIfOutOfStock('${p.id}'))Cart.add({productId:'${p.id}',code:'${p.id}',catId:'${catId}',name:'${p.name.replace(/'/g,"\\'")}',variant:'${firstVariant}',price:'${p.price}',priceNum:${priceNum},qty:1,icon:'${icon}'})">🛒 Ajouter</button>`;
+    ? `<button class="cc__add" title="Choisir une variante"
+        onclick="event.stopPropagation();openModal('${p.id}','${catId}')">${SVG.cart} Ajouter</button>`
+    : isOut
+    ? `<button class="cc__add" disabled title="Rupture de stock" onclick="event.stopPropagation()">${SVG.cart} Ajouter</button>`
+    : `<button class="cc__add" title="Ajouter au panier"
+        onclick="event.stopPropagation();if(!blockIfOutOfStock('${p.id}'))Cart.add({productId:'${p.id}',code:'${p.id}',catId:'${catId}',name:'${p.name.replace(/'/g,"\\'")}',variant:'${firstVariant}',price:'${p.price}',priceNum:${priceNum},qty:1,icon:'${icon}'})">${SVG.cart} Ajouter</button>`;
 
-  return `<div class="prod-card" onclick="openModal('${p.id}','${catId}')">
-    <div class="prod-card-img"${imgBg}>
+  return `<article class="cc${isOut?' cc--out':''}" onclick="openModal('${p.id}','${catId}')">
+    <div class="cc__media"${imgMix}>
       ${promoBadge}
       ${videoBadge}
-      ${p.img ? `<img src="${p.img}" alt="${p.name}"${imgMix} class="zoomable" onclick="openModal('${p.id}','${catId}')">` : `<span class="placeholder">${icon}</span>`}
+      <span class="cc__zoom" aria-hidden="true">${SVG.search}</span>
+      ${p.img ? `<img src="${p.img}" alt="${p.name}" class="zoomable" loading="lazy" onclick="event.stopPropagation();openModal('${p.id}','${catId}')">` : `<span class="placeholder">${SVG.image}</span>`}
     </div>
-    <div class="prod-card-body">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">
-        <div class="p-cat">${cat.label||''}</div>
-        <div style="font-size:.58rem;font-weight:600;color:#b8c2cf;background:#f8fafc;border-radius:4px;padding:1px 5px;letter-spacing:.03em">${p.id}</div>
-      </div>
+    <div class="cc__body">
+      <div class="cc__top"><span class="cc__cat">${cat.label||''}</span><span class="cc__code">${p.id}</span></div>
       ${rouleauBadge}
-      <div class="p-name">${p.name}</div>
-      <div class="p-desc">${p.desc}</div>
-      <div class="p-variants">${(p.variants||[]).slice(0,3).map(v=>`<span class="p-var">${v}</span>`).join('')}${(p.variants||[]).length>3?`<span class="p-var">+${p.variants.length-3}</span>`:''}</div>
+      <h3 class="cc__name">${p.name}</h3>
+      <p class="cc__desc">${p.desc}</p>
+      <div class="cc__vars">${(p.variants||[]).slice(0,3).map((v,i)=>`<span class="cc__var${i===0?' is-on':''}">${v}</span>`).join('')}${(p.variants||[]).length>3?`<span class="cc__var cc__var--more">+${p.variants.length-3}</span>`:''}</div>
+      <span class="cc__stock" data-cstock-id="${p.id}" style="display:none"></span>
     </div>
-    <div class="stock-wrap" data-stock-id="${p.id}"></div>
-    <div class="prod-card-footer">
+    <div class="cc__foot">
       ${priceDisplay}
-      <div style="display:flex;gap:6px;align-items:center">
-        <a href="https://wa.me/21626068664?text=${encodeURIComponent('Bonjour, je suis intéressé(e) par : ' + p.name + ' (Réf: ' + p.id + ') — ' + p.price)}" target="_blank" onclick="event.stopPropagation()" title="Demander sur WhatsApp" style="width:30px;height:30px;background:#25D366;border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;flex-shrink:0">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        </a>
-        ${addBtn}
-      </div>
+      <a class="cc__wa" href="https://wa.me/21626068664?text=${encodeURIComponent('Bonjour, je suis intéressé(e) par : ' + p.name + ' (Réf: ' + p.id + ') — ' + p.price)}" target="_blank" onclick="event.stopPropagation()" title="Demander sur WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+      ${addBtn}
     </div>
-  </div>`;
+  </article>`;
 }
 
 function confirmRouleauOAT(id, catId, name, price, variant, icon) {
@@ -1295,16 +1475,16 @@ function confirmRouleauOAT(id, catId, name, price, variant, icon) {
   popup.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
   popup.innerHTML = `
     <div style="background:#fff;border-radius:16px;padding:24px;max-width:360px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.25);font-family:Poppins,Arial,sans-serif">
-      <div style="font-size:2rem;text-align:center;margin-bottom:12px">🎞️</div>
+      <div style="text-align:center;margin-bottom:12px;color:#1B4E7A">${SVG.film.replace('width="18" height="18"','width="34" height="34"')}</div>
       <div style="font-weight:800;font-size:1rem;color:#1B4E7A;text-align:center;margin-bottom:8px">Produit vendu en rouleau complet</div>
       <div style="font-size:.84rem;color:#475569;text-align:center;line-height:1.6;margin-bottom:16px">
         <b>${name}</b> est vendu en <b>rouleau entier</b>.<br>
         Chaque rouleau a un poids spécifique en kg.<br><br>
-        💰 Fourchette de prix : <b>${price} DT / rouleau</b><br>
-        📞 Le prix exact sera confirmé par notre équipe après votre commande.
+        Fourchette de prix : <b>${price} DT / rouleau</b><br>
+        Le prix exact sera confirmé par notre équipe après votre commande.
       </div>
       <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:10px;padding:10px 14px;font-size:.78rem;color:#7b5300;margin-bottom:18px;text-align:center">
-        ⚠️ En continuant, vous acceptez d'être contacté par téléphone pour confirmer le prix et le poids du rouleau.
+        En continuant, vous acceptez d'être contacté par téléphone pour confirmer le prix et le poids du rouleau.
       </div>
       <div style="display:flex;gap:10px">
         <button onclick="document.getElementById('rouleau-oat-popup').remove()"
@@ -1312,8 +1492,8 @@ function confirmRouleauOAT(id, catId, name, price, variant, icon) {
           Annuler
         </button>
         <button onclick="Cart.add({productId:'${id}',code:'${id}',catId:'${catId}',name:'${name.replace(/'/g,"\\'")}',variant:'${variant}',price:'Prix à confirmer par tél.',priceNum:0,qty:1,icon:'${icon}'});document.getElementById('rouleau-oat-popup').remove()"
-          style="flex:2;padding:10px;background:#0d9488;color:#fff;border:none;border-radius:10px;font-family:Poppins,Arial,sans-serif;font-size:.82rem;font-weight:700;cursor:pointer">
-          ✓ Je comprends, ajouter au panier
+          style="flex:2;padding:10px;background:#0d9488;color:#fff;border:none;border-radius:10px;font-family:Poppins,Arial,sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px">
+          ${SVG.check.replace('width="18" height="18"','width="14" height="14"')} Je comprends, ajouter au panier
         </button>
       </div>
     </div>`;
@@ -1328,11 +1508,11 @@ function renderTissuPage(content, cat) {
   <!-- En-tête -->
   <div style="background:linear-gradient(135deg,#4A1A6E,#1B4E7A);border-radius:var(--radius-lg);padding:24px 28px;color:#fff;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
     <div>
-      <div style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(43,190,200,.9);margin-bottom:6px">🧵 Tissus d'Ameublement</div>
-      <h2 style="font-family:'Raleway',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:4px">8 Collections — 72 Coloris Disponibles</h2>
+      <div style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(43,190,200,.9);margin-bottom:6px;display:flex;align-items:center;gap:6px">${SVG.scissors.replace('width="18" height="18"','width="13" height="13"')} Tissus d'Ameublement</div>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:4px">8 Collections — 72 Coloris Disponibles</h2>
       <p style="font-size:.83rem;color:rgba(255,255,255,.75)">Cliquez sur une collection pour voir ses coloris et commander.</p>
     </div>
-    <div style="font-size:3.5rem;opacity:.4">🧵</div>
+    <div style="opacity:.4">${SVG.scissors.replace('width="18" height="18"','width="56" height="56"')}</div>
   </div>
 
   <!-- Liste des collections — layout gauche/droite -->
@@ -1344,10 +1524,10 @@ function renderTissuPage(content, cat) {
       <div class="tissu-img-col" style="width:280px;flex-shrink:0;position:relative;overflow:hidden;background:${c.bgColor}">
         ${c.img
           ? `<img src="${c.img}" alt="Gamme ${c.label}" class="tissu-zoom-img" style="width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:transform .3s" onclick="event.stopPropagation();openLightbox(this.src,'Gamme ${c.label} — ${c.coloris.length} coloris disponibles')" onerror="this.style.display='none'">`
-          : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.3">🧵</div>`
+          : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;opacity:.3">${SVG.scissors.replace('width="18" height="18"','width="48" height="48"')}</div>`
         }
-        <div style="position:absolute;top:10px;left:10px;background:${c.color};color:#fff;font-family:'Raleway',sans-serif;font-weight:900;font-size:.95rem;padding:5px 14px;border-radius:50px;letter-spacing:.06em">${c.label}</div>
-        ${c.img ? `<div class="tissu-zoom-hint" style="position:absolute;inset:0;background:rgba(0,0,0,0);display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s;cursor:zoom-in;pointer-events:none"><span style="background:rgba(0,0,0,.55);color:#fff;font-size:1.4rem;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)">🔍</span></div>` : ''}
+        <div style="position:absolute;top:10px;left:10px;background:${c.color};color:#fff;font-family:'Poppins',sans-serif;font-weight:900;font-size:.95rem;padding:5px 14px;border-radius:50px;letter-spacing:.06em">${c.label}</div>
+        ${c.img ? `<div class="tissu-zoom-hint" style="position:absolute;inset:0;background:rgba(0,0,0,0);display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s;cursor:zoom-in;pointer-events:none"><span style="background:rgba(0,0,0,.55);color:#fff;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)">${SVG.search.replace('width="18" height="18"','width="20" height="20"')}</span></div>` : ''}
       </div>
 
       <!-- DROITE : infos + coloris + bouton -->
@@ -1355,11 +1535,11 @@ function renderTissuPage(content, cat) {
         <!-- Titre + prix -->
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px">
           <div>
-            <div style="font-family:'Raleway',sans-serif;font-size:1.2rem;font-weight:900;color:${c.color};letter-spacing:.04em">${c.label}</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:1.2rem;font-weight:900;color:${c.color};letter-spacing:.04em">${c.label}</div>
             <div style="font-size:.78rem;color:var(--gray-500);margin-top:2px">${c.coloris.length} coloris disponibles</div>
           </div>
           <div style="text-align:right;flex-shrink:0">
-            <div style="font-family:'Raleway',sans-serif;font-size:1.15rem;font-weight:800;color:${c.color}">${c.price}</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:1.15rem;font-weight:800;color:${c.color}">${c.price}</div>
             <div style="font-size:.68rem;color:var(--gray-400)">par mètre linéaire</div>
           </div>
         </div>
@@ -1375,8 +1555,8 @@ function renderTissuPage(content, cat) {
         <!-- Stock + Bouton commander -->
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
           <div class="stock-wrap" data-stock-id="tissu-${c.id}"></div>
-          <button onclick="openTissuOrder('${c.id}')" style="padding:10px 24px;background:${c.color};color:#fff;border:none;border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;transition:.2s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
-            🛒 Commander ${c.label}
+          <button onclick="openTissuOrder('${c.id}')" style="padding:10px 24px;background:${c.color};color:#fff;border:none;border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+            ${SVG.cart} Commander ${c.label}
           </button>
         </div>
       </div>
@@ -1397,7 +1577,7 @@ function renderTissuPage(content, cat) {
       <div id="tissu-modal-head" style="padding:20px 24px;display:flex;align-items:center;justify-content:space-between">
         <div>
           <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gray-400)">Commander</div>
-          <div id="tissu-modal-title" style="font-size:1.2rem;font-weight:800;font-family:'Raleway',sans-serif"></div>
+          <div id="tissu-modal-title" style="font-size:1.2rem;font-weight:800;font-family:'Poppins',sans-serif"></div>
         </div>
         <button onclick="closeTissuModal()" style="background:var(--gray-100);border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1.1rem">✕</button>
       </div>
@@ -1417,11 +1597,11 @@ function renderTissuPage(content, cat) {
           </div>
           <div>
             <label style="display:block;font-size:.82rem;font-weight:700;color:var(--gray-800);margin-bottom:6px">Prix unitaire</label>
-            <div id="tissu-prix-display" style="height:42px;background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Raleway',sans-serif;font-size:.95rem;color:var(--navy-dark)">—</div>
+            <div id="tissu-prix-display" style="height:42px;background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Poppins',sans-serif;font-size:.95rem;color:var(--navy-dark)">—</div>
           </div>
         </div>
-        <button onclick="addTissuToCart()" id="tissu-add-btn" style="width:100%;padding:13px;background:var(--navy-dark);color:#fff;border:none;border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer">
-          🛒 Ajouter au panier
+        <button onclick="addTissuToCart()" id="tissu-add-btn" style="width:100%;padding:13px;background:var(--navy-dark);color:#fff;border:none;border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px">
+          ${SVG.cart} Ajouter au panier
         </button>
       </div>
     </div>
@@ -1505,8 +1685,8 @@ function renderMoussePage(content, cat) {
   <!-- En-tête -->
   <div style="background:linear-gradient(135deg,#1B3A6E,#1B6E6A);border-radius:var(--radius-lg);padding:28px 32px;color:var(--white);margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
     <div>
-      <div style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(43,190,200,.9);margin-bottom:6px">🛏️ Matelas Mousse</div>
-      <h2 style="font-family:'Raleway',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:6px">7 Qualités de Mousse Disponibles</h2>
+      <div style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(43,190,200,.9);margin-bottom:6px;display:flex;align-items:center;gap:6px">${SVG.bed.replace('width="18" height="18"','width="13" height="13"')} Matelas Mousse</div>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:6px">7 Qualités de Mousse Disponibles</h2>
       <p style="font-size:.88rem;color:rgba(255,255,255,.75);max-width:520px">Dimensions standard disponibles en stock. Toute dimension spéciale est réalisable sur commande — indiquez vos mesures dans le formulaire ci-dessous.</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
         ${cat.types.map(t=>`<span style="background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:50px">${t.label}</span>`).join('')}
@@ -1519,7 +1699,7 @@ function renderMoussePage(content, cat) {
 
   <!-- Note dimensions spéciales -->
   <div style="background:rgba(43,190,200,.07);border:1.5px solid rgba(43,190,200,.25);border-radius:var(--radius);padding:14px 20px;display:flex;align-items:center;gap:14px;margin-bottom:16px">
-    <span style="font-size:1.4rem">📐</span>
+    <span style="color:var(--teal-dark)">${SVG.ruler.replace('width="16" height="16"','width="26" height="26"')}</span>
     <div>
       <strong style="font-size:.88rem;color:var(--teal-dark)">Dimension spéciale ? Aucun problème !</strong>
       <p style="font-size:.8rem;color:var(--gray-600);margin-top:2px">Nos dimensions standard sont listées ci-dessous. Si votre mesure n'y figure pas, utilisez le formulaire de commande pour saisir vos dimensions personnalisées. Nous réalisons toute taille sur commande.</p>
@@ -1528,9 +1708,9 @@ function renderMoussePage(content, cat) {
 
   <!-- Note livraison sur devis -->
   <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);border:2px solid #f59e0b;border-radius:var(--radius-lg);padding:16px 22px;display:flex;align-items:center;gap:16px;margin-bottom:28px;box-shadow:0 4px 16px rgba(245,158,11,.15)">
-    <span style="font-size:2rem;flex-shrink:0">🚚</span>
+    <span style="flex-shrink:0;color:#92400e">${SVG.truck.replace('width="18" height="18"','width="32" height="32"')}</span>
     <div>
-      <strong style="font-size:.95rem;color:#92400e">🔔 Livraison sur devis</strong>
+      <strong style="font-size:.95rem;color:#92400e">Livraison sur devis</strong>
       <p style="font-size:.82rem;color:#78350f;margin-top:3px;line-height:1.5">Les matelas mousse sont des articles volumineux — les frais de livraison sont déterminés au cas par cas, notamment pour les clients situés hors de notre ville (autres régions de Tunisie). Notre équipe vous contactera pour confirmer le tarif exact.</p>
     </div>
   </div>
@@ -1540,9 +1720,9 @@ function renderMoussePage(content, cat) {
   <!-- FORMULAIRE DE COMMANDE -->
   <div id="mousse-quote-form" style="background:var(--white);border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);margin-bottom:28px">
     <div style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));padding:20px 28px;display:flex;align-items:center;gap:14px">
-      <span style="font-size:1.6rem">🛒</span>
+      <span style="color:#fff">${SVG.cart.replace('width="18" height="18"','width="28" height="28"')}</span>
       <div>
-        <h3 style="font-family:'Raleway',sans-serif;font-size:1.1rem;font-weight:800;color:var(--white)">Formulaire de Commande / Devis</h3>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:800;color:var(--white)">Formulaire de Commande / Devis</h3>
         <p style="font-size:.8rem;color:rgba(255,255,255,.7)">Sélectionnez votre qualité, saisissez vos dimensions et quantité — nous vous répondons rapidement.</p>
       </div>
     </div>
@@ -1569,26 +1749,26 @@ function renderMoussePage(content, cat) {
         <label style="display:block;font-size:.82rem;font-weight:700;color:var(--gray-800);margin-bottom:10px">2. Saisir les dimensions (cm) *</label>
         <div class="mousse-dim-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end">
           <div>
-            <label style="font-size:.75rem;color:var(--gray-600);display:block;margin-bottom:5px">📏 Longueur (cm)</label>
+            <label style="font-size:.75rem;color:var(--gray-600);display:block;margin-bottom:5px">Longueur (cm)</label>
             <input type="number" id="dim-l" placeholder="ex: 190" min="1" max="300"
               style="width:100%;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.9rem;outline:none;transition:var(--transition)"
               onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--gray-200)'">
           </div>
           <div>
-            <label style="font-size:.75rem;color:var(--gray-600);display:block;margin-bottom:5px">📏 Largeur (cm)</label>
+            <label style="font-size:.75rem;color:var(--gray-600);display:block;margin-bottom:5px">Largeur (cm)</label>
             <input type="number" id="dim-w" placeholder="ex: 70" min="1" max="300"
               style="width:100%;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.9rem;outline:none;transition:var(--transition)"
               onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--gray-200)'">
           </div>
           <div>
-            <label style="font-size:.75rem;color:var(--gray-600);display:block;margin-bottom:5px">📏 Épaisseur (cm)</label>
+            <label style="font-size:.75rem;color:var(--gray-600);display:block;margin-bottom:5px">Épaisseur (cm)</label>
             <input type="number" id="dim-h" placeholder="ex: 14" min="1" max="50"
               style="width:100%;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.9rem;outline:none;transition:var(--transition)"
               onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--gray-200)'">
           </div>
-          <button onclick="clearDims()" style="padding:10px 14px;background:var(--gray-100);border:1.5px solid var(--gray-200);border-radius:var(--radius);cursor:pointer;font-size:.85rem;color:var(--gray-600);font-family:'Poppins',sans-serif;white-space:nowrap" title="Effacer">🔄 Réinitialiser</button>
+          <button onclick="clearDims()" style="padding:10px 14px;background:var(--gray-100);border:1.5px solid var(--gray-200);border-radius:var(--radius);cursor:pointer;font-size:.85rem;color:var(--gray-600);font-family:'Poppins',sans-serif;white-space:nowrap" title="Effacer">Réinitialiser</button>
         </div>
-        <div style="margin-top:8px;font-size:.75rem;color:var(--gray-400)">💡 Ou cliquez sur une dimension "sur devis" ci-dessous pour la remplir automatiquement</div>
+        <div style="margin-top:8px;font-size:.75rem;color:var(--gray-400)">Ou cliquez sur une dimension "sur devis" ci-dessous pour la remplir automatiquement</div>
       </div>
 
       <!-- Ligne 3 : Quantité + Notes -->
@@ -1617,8 +1797,8 @@ function renderMoussePage(content, cat) {
             <input type="checkbox" id="mousse-jersey-opt" onchange="updateRecap()" style="width:20px;height:20px;accent-color:var(--teal);cursor:pointer;flex-shrink:0">
           </div>
           <div>
-            <div style="font-size:.9rem;font-weight:700;color:var(--navy-dark);margin-bottom:3px">
-              🧵 Ajouter un Jersey <span style="background:var(--teal);color:#fff;font-size:.65rem;font-weight:800;padding:2px 8px;border-radius:50px;margin-left:6px">+15,000 DT</span>
+            <div style="font-size:.9rem;font-weight:700;color:var(--navy-dark);margin-bottom:3px;display:flex;align-items:center;gap:6px">
+              ${SVG.scissors.replace('width="18" height="18"','width="14" height="14"')} Ajouter un Jersey <span style="background:var(--teal);color:#fff;font-size:.65rem;font-weight:800;padding:2px 8px;border-radius:50px;margin-left:6px">+15,000 DT</span>
             </div>
             <div style="font-size:.78rem;color:var(--gray-600);line-height:1.5">Un matelas en mousse habillé de jersey désigne une literie où l'âme du matelas est recouverte d'un tissu en maille extensible.</div>
           </div>
@@ -1626,14 +1806,14 @@ function renderMoussePage(content, cat) {
       </div>
 
       <div id="form-recap" style="display:none;background:rgba(43,190,200,.06);border:1.5px solid rgba(43,190,200,.2);border-radius:var(--radius);padding:14px 18px;margin-bottom:20px">
-        <div style="font-size:.8rem;font-weight:700;color:var(--teal-dark);margin-bottom:8px">📋 Récapitulatif de votre demande</div>
+        <div style="font-size:.8rem;font-weight:700;color:var(--teal-dark);margin-bottom:8px">Récapitulatif de votre demande</div>
         <div id="recap-content" style="font-size:.85rem;color:var(--gray-800);line-height:1.9"></div>
       </div>
 
       <!-- Boutons -->
       <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <button onclick="previewOrder()" style="flex:1;min-width:160px;padding:13px 20px;background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:600;color:var(--gray-800);cursor:pointer;transition:var(--transition)" onmouseover="this.style.background='var(--gray-100)'" onmouseout="this.style.background='var(--gray-50)'">👁️ Aperçu de la commande</button>
-        <button onclick="submitMousseOrder()" style="flex:2;min-width:200px;padding:13px 20px;background:linear-gradient(135deg,var(--teal),var(--navy-light));border:none;border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;color:var(--white);cursor:pointer;box-shadow:0 4px 16px rgba(43,190,200,.3);transition:var(--transition)" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">🛒 Ajouter au Panier</button>
+        <button onclick="previewOrder()" style="flex:1;min-width:160px;padding:13px 20px;background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:600;color:var(--gray-800);cursor:pointer;transition:var(--transition)" onmouseover="this.style.background='var(--gray-100)'" onmouseout="this.style.background='var(--gray-50)'">Aperçu de la commande</button>
+        <button onclick="submitMousseOrder()" style="flex:2;min-width:200px;padding:13px 20px;background:linear-gradient(135deg,var(--teal),var(--navy-light));border:none;border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;color:var(--white);cursor:pointer;box-shadow:0 4px 16px rgba(43,190,200,.3);transition:var(--transition);display:inline-flex;align-items:center;justify-content:center;gap:6px" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">${SVG.cart} Ajouter au Panier</button>
       </div>
     </div>
   </div>
@@ -1658,28 +1838,28 @@ function renderMoussePage(content, cat) {
       <!-- Card header -->
       <div style="background:${t.bgColor};border-bottom:1.5px solid ${t.color}22;padding:14px 20px;display:flex;align-items:center;justify-content:space-between">
         <div>
-          <div style="font-size:1.1rem;font-weight:800;color:${t.color};font-family:'Raleway',sans-serif">${t.label}</div>
+          <div style="font-size:1.1rem;font-weight:800;color:${t.color};font-family:'Poppins',sans-serif">${t.label}</div>
           <div style="font-size:.78rem;color:var(--gray-600);margin-top:2px">${t.desc}</div>
         </div>
         ${!t.img ? `<span style="background:${t.color};color:var(--white);font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:50px;white-space:nowrap">${t.badge}</span>` : ''}
       </div>
       <!-- Dimensions -->
       <div style="padding:16px 20px">
-        <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-600);margin-bottom:12px">📏 Dimensions disponibles (Longueur × Largeur × Épaisseur en cm)</div>
+        <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-600);margin-bottom:12px">Dimensions disponibles (Longueur × Largeur × Épaisseur en cm)</div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
           ${t.dims.map(d => d.prix != null ? `
           <div style="display:flex;align-items:center;gap:7px;background:${t.bgColor};border:1px solid ${t.color}44;border-radius:8px;padding:6px 6px 6px 10px">
             <span style="font-size:.62rem;font-weight:700;color:#94a3b8;background:#f1f5f9;border-radius:4px;padding:1px 5px">${d.code}</span>
             <span style="font-size:.78rem;font-weight:700;color:${t.color}">${d.d}</span>
             <span style="font-size:.78rem;font-weight:800;color:var(--navy-dark)">${formatDT(d.prix)}</span>
-            <button onclick="addMousseToCart('${t.id}','${d.d}',${d.prix},'${d.code}')" style="width:24px;height:24px;border:none;background:${t.color};color:#fff;border-radius:6px;cursor:pointer;font-size:.78rem;display:flex;align-items:center;justify-content:center" title="Ajouter au panier">🛒</button>
+            <button onclick="addMousseToCart('${t.id}','${d.d}',${d.prix},'${d.code}')" style="width:24px;height:24px;border:none;background:${t.color};color:#fff;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center" title="Ajouter au panier">${SVG.cart.replace('width="18" height="18"','width="13" height="13"')}</button>
           </div>` : `
           <span onclick="fillDim('${t.id}','${d.d}')" style="background:var(--gray-50);border:1px dashed var(--gray-300);color:var(--gray-600);font-size:.75rem;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer;transition:.2s;font-family:'Poppins',sans-serif" onmouseover="this.style.borderColor='${t.color}';this.style.color='${t.color}'" onmouseout="this.style.borderColor='var(--gray-300)';this.style.color='var(--gray-600)'" title="Sur devis — cliquer pour demander">
             <span style="font-size:.62rem;font-weight:700;color:#94a3b8">${d.code}</span> ${d.d} <span style="font-size:.68rem;opacity:.75">(sur devis)</span></span>`
           ).join('')}
         </div>
         <div style="font-size:.73rem;color:var(--gray-400);display:flex;align-items:center;gap:5px">
-          <span>💡</span> Cliquez sur "sur devis" pour remplir le formulaire de demande personnalisée
+          Cliquez sur "sur devis" pour remplir le formulaire de demande personnalisée
         </div>
         <div class="stock-wrap" data-stock-id="mousse-${t.id}" style="margin-top:10px"></div>
       </div>
@@ -1783,7 +1963,7 @@ function selectJerseyOpt(withJersey) {
   sel.style.background = 'rgba(43,190,200,.05)';
   const btn = document.getElementById('jerseyConfirmBtn');
   btn.disabled = false;
-  btn.textContent = '🛒 Ajouter au Panier — ' + formatDT(_jerseyPending.prix + (withJersey ? 15 : 0));
+  btn.innerHTML = SVG.cart + ' Ajouter au Panier — ' + formatDT(_jerseyPending.prix + (withJersey ? 15 : 0));
 }
 
 function confirmJerseyCart() {
@@ -1833,10 +2013,10 @@ function updateRecap() {
     const withJersey = document.getElementById('mousse-jersey-opt')?.checked;
     recap.style.display = '';
     document.getElementById('recap-content').innerHTML =
-      `<span>🛏️ <strong>Qualité :</strong> ${selectedMousseLabel}</span><br>
-       <span>📏 <strong>Dimensions :</strong> ${l} × ${w} × ${h} cm</span><br>
-       <span>📦 <strong>Quantité :</strong> ${q} unité(s)</span><br>
-       ${withJersey ? '<span>🧵 <strong>Jersey :</strong> Inclus <span style="color:var(--teal-dark);font-weight:700">(+15,000 DT)</span></span><br>' : '<span>🧵 <strong>Jersey :</strong> Non (sans habillage)</span><br>'}`;
+      `<span><strong>Qualité :</strong> ${selectedMousseLabel}</span><br>
+       <span><strong>Dimensions :</strong> ${l} × ${w} × ${h} cm</span><br>
+       <span><strong>Quantité :</strong> ${q} unité(s)</span><br>
+       ${withJersey ? '<span><strong>Jersey :</strong> Inclus <span style="color:var(--teal-dark);font-weight:700">(+15,000 DT)</span></span><br>' : '<span><strong>Jersey :</strong> Non (sans habillage)</span><br>'}`;
   }
 }
 
@@ -1905,8 +2085,8 @@ function renderTabkaPage(content, cat) {
   content.innerHTML = `
   <div style="background:linear-gradient(135deg,#3E2723,#6D4C41);border-radius:var(--radius-lg);padding:26px 30px;color:#fff;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
     <div>
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,204,128,.85);margin-bottom:6px">🟫 Plaque de Mousse</div>
-      <h2 style="font-family:'Raleway',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:6px">TABKA — ${cat.baseDim}</h2>
+      <div style="font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,204,128,.85);margin-bottom:6px;display:flex;align-items:center;gap:6px">${SVG.box.replace('width="18" height="18"','width="13" height="13"')} Plaque de Mousse</div>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:6px">TABKA — ${cat.baseDim}</h2>
       <p style="font-size:.85rem;color:rgba(255,255,255,.72);max-width:480px">${cat.desc}</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
         ${cat.types.map(t=>`<span style="background:rgba(255,255,255,.15);color:#fff;font-size:.72rem;font-weight:600;padding:4px 12px;border-radius:50px">${t.label} — ${t.badge}</span>`).join('')}
@@ -1919,9 +2099,9 @@ function renderTabkaPage(content, cat) {
 
   <!-- Note livraison sur devis -->
   <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);border:2px solid #f59e0b;border-radius:var(--radius-lg);padding:16px 22px;display:flex;align-items:center;gap:16px;margin-bottom:24px;box-shadow:0 4px 16px rgba(245,158,11,.15)">
-    <span style="font-size:2rem;flex-shrink:0">🚚</span>
+    <span style="flex-shrink:0;color:#92400e">${SVG.truck.replace('width="18" height="18"','width="32" height="32"')}</span>
     <div>
-      <strong style="font-size:.95rem;color:#92400e">🔔 Livraison sur devis</strong>
+      <strong style="font-size:.95rem;color:#92400e">Livraison sur devis</strong>
       <p style="font-size:.82rem;color:#78350f;margin-top:3px;line-height:1.5">Les plaques TABKA sont des articles volumineux — les frais de livraison sont déterminés au cas par cas, notamment pour les clients situés hors de notre ville (autres régions de Tunisie). Notre équipe vous contactera pour confirmer le tarif exact.</p>
     </div>
   </div>
@@ -1945,13 +2125,13 @@ function renderTabkaTypeGrid(cat, typeIdx) {
   const t = cat.types[typeIdx];
   const bannerImg = t.img
     ? `<img src="${t.img}" alt="${t.label}" class="zoomable" onclick="openLightbox(this.src,this.alt)" style="width:110px;height:80px;object-fit:cover;border-radius:10px;border:2px solid ${t.color}55;flex-shrink:0">`
-    : `<div style="font-size:2.5rem">🟫</div>`;
+    : `<div style="color:${t.color}">${SVG.box.replace('width="18" height="18"', 'width="40" height="40"')}</div>`;
   return `
   <div style="background:${t.bgColor};border:1.5px solid ${t.color}44;border-radius:var(--radius-lg);padding:16px 22px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
     <div style="display:flex;align-items:center;gap:16px">
       ${bannerImg}
       <div>
-        <div style="font-size:1.1rem;font-weight:800;color:${t.color};font-family:'Raleway',sans-serif">${t.label}</div>
+        <div style="font-size:1.1rem;font-weight:800;color:${t.color};font-family:'Poppins',sans-serif">${t.label}</div>
         <div style="font-size:.82rem;color:var(--gray-600);margin-top:3px">${t.desc}</div>
       </div>
     </div>
@@ -1960,31 +2140,29 @@ function renderTabkaTypeGrid(cat, typeIdx) {
       <span style="font-size:.75rem;color:var(--gray-400)">${t.dim || cat.baseDim} — ${t.thicknesses.length} épaisseur${t.thicknesses.length>1?'s':''}</span>
     </div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px;margin-bottom:16px">
-    ${t.thicknesses.map(th => `<div class="prod-card" style="cursor:default">
-      <div class="prod-card-img" style="height:108px;overflow:hidden;position:relative;padding:0">
+  <div class="cgrid" style="margin-bottom:16px">
+    ${t.thicknesses.map(th => `<article class="cc" style="cursor:default">
+      <div class="cc__media">
         ${t.img
-          ? `<img src="${t.img}" alt="${t.label}" class="zoomable" onclick="openLightbox(this.src,this.alt)" style="width:100%;height:100%;object-fit:cover">`
-          : `<div style="text-align:center"><div style="font-size:2rem">🟫</div></div>`
+          ? `<img src="${t.img}" alt="${t.label}" class="zoomable" loading="lazy" onclick="event.stopPropagation();openLightbox(this.src,this.alt)">`
+          : `<span class="placeholder">${SVG.image}</span>`
         }
-        <div style="position:absolute;bottom:0;left:0;right:0;background:${t.color}CC;padding:3px 6px;text-align:center">
-          <span style="font-size:.95rem;font-weight:800;color:#fff;font-family:'Raleway',sans-serif">${th.ep}</span>
+        <span class="cc__new" style="background:${t.color}">${th.ep}</span>
+      </div>
+      <div class="cc__body">
+        <div class="cc__top">
+          <span class="cc__cat">Plaque Mousse TABKA</span>
+          <span class="cc__code">${th.code}</span>
         </div>
+        <h3 class="cc__name">Tabka ${t.label}</h3>
+        <p class="cc__desc">${th.dim || t.dim || cat.baseDim} — Ép. ${th.ep}</p>
+        <span class="cc__stock" data-cstock-id="tabka-${typeIdx}-${th.ep.replace(/\s/g,'')}" style="display:none"></span>
       </div>
-      <div class="prod-card-body">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">
-          <div class="p-cat">Plaque Mousse TABKA</div>
-          <div style="font-size:.65rem;font-weight:700;color:#94a3b8;background:#f1f5f9;border-radius:4px;padding:1px 6px;letter-spacing:.04em">CODE: ${th.code}</div>
-        </div>
-        <div class="p-name" style="font-size:.86rem">Tabka ${t.label}</div>
-        <div class="p-desc">${th.dim || t.dim || cat.baseDim} — Ép. ${th.ep}</div>
+      <div class="cc__foot">
+        <div class="cc__price">${formatDT(th.prix)}</div>
+        <button class="cc__add" onclick="event.stopPropagation();addTabkaToCart(${typeIdx},'${th.ep}',${th.prix},'${th.dim || t.dim || cat.baseDim}','${th.code}')">${SVG.cart} Ajouter</button>
       </div>
-      <div class="stock-wrap" data-stock-id="tabka-${typeIdx}-${th.ep.replace(/\s/g,'')}"></div>
-      <div class="prod-card-footer">
-        <div class="p-price">${formatDT(th.prix)}</div>
-        <button class="add-btn" onclick="event.stopPropagation();addTabkaToCart(${typeIdx},'${th.ep}',${th.prix},'${th.dim || t.dim || cat.baseDim}','${th.code}')">🛒 Ajouter</button>
-      </div>
-    </div>`).join('')}
+    </article>`).join('')}
   </div>`;
 }
 
@@ -2001,7 +2179,7 @@ function switchTabkaTab(typeIdx, btn) {
   btn.style.borderColor = t.color;
   btn.style.color       = '#fff';
   document.getElementById('tabka-grid').innerHTML = renderTabkaTypeGrid(cat, typeIdx);
-  if (window.Stock) Stock.refreshAll();
+  refreshAllStock();
 }
 
 function addTabkaToCart(typeIdx, ep, prix, dim, code) {
@@ -2037,7 +2215,7 @@ function renderRessortPage(content, cat) {
           <img src="logo.png" alt="Cinq Frères" style="height:68px;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.45)">
           <div>
             <div style="font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(43,190,200,.9);margin-bottom:5px">Votre distributeur</div>
-            <div style="font-family:'Raleway',sans-serif;font-size:1.05rem;font-weight:800;color:#fff;line-height:1.3">Société Magasin<br>Les Cinq Frères</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:800;color:#fff;line-height:1.3">Société Magasin<br>Les Cinq Frères</div>
           </div>
         </div>
 
@@ -2052,38 +2230,38 @@ function renderRessortPage(content, cat) {
         <div style="display:flex;align-items:center;gap:16px">
           <div style="text-align:right">
             <div style="font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(43,190,200,.9);margin-bottom:5px">Notre fournisseur</div>
-            <div style="font-family:'Raleway',sans-serif;font-size:1.05rem;font-weight:800;color:#fff;line-height:1.3">Société<br>Super Mousse</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:800;color:#fff;line-height:1.3">Société<br>Super Mousse</div>
           </div>
           <img src="images/fournisseurs/super-mousse.jpg" alt="Super Mousse"
             style="height:68px;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.45);background:#fff;padding:6px;object-fit:contain"
-            onerror="this.outerHTML='<div style=&quot;height:68px;width:68px;border-radius:10px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:2rem&quot;>🏭</div>'">
+            onerror="this.outerHTML='<div style=&quot;height:68px;width:68px;border-radius:10px;background:rgba(255,255,255,.12)&quot;></div>'">
         </div>
       </div>
 
       <!-- Sous-titre collection -->
       <div style="margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-        <div style="font-family:'Raleway',sans-serif;font-size:.9rem;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.04em">
-          🛏️ Collection <span style="color:#2BBEC8">Super Siesta</span> — Matelas à Ressorts
+        <div style="font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.04em;display:flex;align-items:center;gap:7px">
+          ${SVG.bed.replace('width="18" height="18"','width="15" height="15"')} Collection <span style="color:#2BBEC8">Super Siesta</span> — Matelas à Ressorts
         </div>
         <div style="font-size:.75rem;color:rgba(43,190,200,.9);font-weight:600;background:rgba(43,190,200,.1);padding:5px 14px;border-radius:20px;border:1px solid rgba(43,190,200,.25)">
-          📅 Tarifs valables jusqu'au 30/06/2026
+          Tarifs valables jusqu'au 30/06/2026
         </div>
       </div>
     </div>
 
     <!-- Info bar -->
     <div style="background:rgba(43,190,200,.1);border-top:1px solid rgba(43,190,200,.2);padding:11px 32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
-      <span style="font-size:.8rem;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px"><span style="color:#2BBEC8;font-weight:700">✓</span> <strong>14 dimensions</strong> disponibles</span>
-      <span style="font-size:.8rem;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px"><span style="color:#2BBEC8;font-weight:700">✓</span> <strong>9 qualités</strong> de ressorts</span>
-      <span style="font-size:.8rem;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px"><span style="color:#2BBEC8;font-weight:700">✓</span> Livraison sur commande</span>
+      <span style="font-size:.8rem;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px"><span style="color:#2BBEC8">${SVG.check.replace('width="18" height="18"','width="14" height="14"')}</span> <strong>14 dimensions</strong> disponibles</span>
+      <span style="font-size:.8rem;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px"><span style="color:#2BBEC8">${SVG.check.replace('width="18" height="18"','width="14" height="14"')}</span> <strong>9 qualités</strong> de ressorts</span>
+      <span style="font-size:.8rem;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px"><span style="color:#2BBEC8">${SVG.check.replace('width="18" height="18"','width="14" height="14"')}</span> Livraison sur commande</span>
     </div>
   </div>
 
   <!-- Note livraison sur devis -->
   <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);border:2px solid #f59e0b;border-radius:var(--radius-lg);padding:16px 22px;display:flex;align-items:center;gap:16px;margin-bottom:24px;box-shadow:0 4px 16px rgba(245,158,11,.15)">
-    <span style="font-size:2rem;flex-shrink:0">🚚</span>
+    <span style="flex-shrink:0;color:#92400e">${SVG.truck.replace('width="18" height="18"','width="32" height="32"')}</span>
     <div>
-      <strong style="font-size:.95rem;color:#92400e">🔔 Livraison sur devis</strong>
+      <strong style="font-size:.95rem;color:#92400e">Livraison sur devis</strong>
       <p style="font-size:.82rem;color:#78350f;margin-top:3px;line-height:1.5">Les matelas ressorts sont des articles volumineux — les frais de livraison sont déterminés au cas par cas, notamment pour les clients situés hors de notre ville (autres régions de Tunisie). Notre équipe vous contactera pour confirmer le tarif exact.</p>
     </div>
   </div>
@@ -2140,14 +2318,14 @@ function buildRessortDetail(cat, typeIdx) {
       <td class="ressort-prix-cell">${prix != null ? prix + ' DT' : '<span style="color:var(--gray-400);font-style:italic;font-size:.75rem">Sur devis</span>'}</td>
       <td><span class="ressort-code-cell">${code}</span></td>
       <td><div class="stock-wrap" data-stock-id="ressort-${typeIdx}-${s.dim}" style="display:inline"></div></td>
-      <td>${prix != null ? `<button class="ressort-add-btn" onclick="addRessortToCart('${s.dim}',${typeIdx},${prix},'${code}')" title="Ajouter au panier">🛒</button>` : ''}</td>
+      <td>${prix != null ? `<button class="ressort-add-btn" onclick="addRessortToCart('${s.dim}',${typeIdx},${prix},'${code}')" title="Ajouter au panier" style="display:inline-flex;align-items:center;justify-content:center">${SVG.cart.replace('width="18" height="18"','width="14" height="14"')}</button>` : ''}</td>
     </tr>`;
   }).join('');
 
   const specsHTML = (t.specs && t.specs.length)
     ? `<div class="ressort-specs-box">
         <div style="font-size:.7rem;font-weight:800;color:${t.color};text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;display:flex;align-items:center;gap:8px">
-          <span style="display:inline-flex;width:22px;height:22px;background:${t.color}18;border:1.5px solid ${t.color}55;border-radius:6px;align-items:center;justify-content:center;font-size:.75rem">✦</span>
+          <span style="display:inline-flex;width:22px;height:22px;background:${t.color}18;border:1.5px solid ${t.color}55;border-radius:6px;align-items:center;justify-content:center;color:${t.color}">${SVG.sparkle.replace('width="18" height="18"','width="13" height="13"')}</span>
           Caractéristiques
         </div>
         <ul>${t.specs.map(s => {
@@ -2160,10 +2338,10 @@ function buildRessortDetail(cat, typeIdx) {
   return `<div class="ressort-detail">
     <!-- Colonne 1 : Photo -->
     <div class="ressort-img-box">
-      ${t.img ? `<img src="${t.img}" alt="${t.label}" onclick="openLightbox(this.src,'${t.label}')">` : `<div style="height:100%;min-height:400px;display:flex;align-items:center;justify-content:center;background:var(--gray-50);font-size:5rem">🛏️</div>`}
+      ${t.img ? `<img src="${t.img}" alt="${t.label}" onclick="openLightbox(this.src,'${t.label}')">` : `<div style="height:100%;min-height:400px;display:flex;align-items:center;justify-content:center;background:var(--gray-50);color:var(--gray-300)">${SVG.bed.replace('width="18" height="18"','width="80" height="80"')}</div>`}
       <div class="ressort-img-box-overlay">
         <span style="background:${t.color};color:#fff;font-size:.62rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.06em">${t.badge}</span>
-        <div style="font-family:'Raleway',sans-serif;font-size:1.2rem;font-weight:900;color:#fff;margin-top:5px;line-height:1.2">${t.label}</div>
+        <div style="font-family:'Poppins',sans-serif;font-size:1.2rem;font-weight:900;color:#fff;margin-top:5px;line-height:1.2">${t.label}</div>
         <div style="font-size:.72rem;color:rgba(255,255,255,.75);margin-top:3px">${t.desc}</div>
       </div>
     </div>
@@ -2196,7 +2374,7 @@ function switchRessortView(typeIdx, btn) {
   btn.style.borderColor = t.color;
   btn.style.color       = '#fff';
   document.getElementById('ressort-detail-panel').innerHTML = buildRessortDetail(cat, typeIdx);
-  if (window.Stock) Stock.refreshAll();
+  refreshAllStock();
 }
 
 function addRessortToCart(dim, typeIdx, prix, code) {
@@ -2219,13 +2397,13 @@ function addRessortToCart(dim, typeIdx, prix, code) {
 
 function renderTools(content) {
   let html = `<div class="sec-header">
-    <div><h2>🛠️ Outils de Tapisserie</h2><p>Matériel professionnel complet pour tapissiers — plus de 30 familles de produits</p></div>
+    <div><h2>${SVG.tools.replace('width="18" height="18"','width="20" height="20"')} Outils de Tapisserie</h2><p>Matériel professionnel complet pour tapissiers — plus de 30 familles de produits</p></div>
     <span class="item-count">${toolCategories.length} catégories</span>
   </div>
   <div class="tools-grid">`;
   toolCategories.forEach((tc,i) => {
     html += `<div class="tool-card" onclick="showToolCat(${i})">
-      <div class="t-icon">${tc.icon}</div>
+      <div class="t-icon">${SVG[TOOL_SUB_ICONS[i]] || SVG.tools}</div>
       <div class="t-name">${tc.name}</div>
       <div class="t-desc">${tc.desc}</div>
     </div>`;
@@ -2237,7 +2415,7 @@ function renderTools(content) {
 function toolsPreview() {
   return `<div class="tools-grid">${toolCategories.slice(0,8).map((tc,i)=>`
     <div class="tool-card" onclick="showToolCat(${i})">
-      <div class="t-icon">${tc.icon}</div>
+      <div class="t-icon">${SVG[TOOL_SUB_ICONS[i]] || SVG.tools}</div>
       <div class="t-name">${tc.name}</div>
       <div class="t-desc">${tc.desc}</div>
     </div>`).join('')}
@@ -2261,11 +2439,11 @@ function showToolCat(i, e) {
       </button>
     </div>
     <div class="sec-header">
-      <div><h2>${tc.icon} ${tc.name}</h2><p>${tc.desc}</p></div>
+      <div><h2>${(SVG[TOOL_SUB_ICONS[i]] || SVG.tools).replace('width="18" height="18"','width="20" height="20"')} ${tc.name}</h2><p>${tc.desc}</p></div>
       <span class="item-count">${tc.items.length} article${tc.items.length > 1 ? 's' : ''}</span>
     </div>
     <div class="prod-grid">${cards}</div>`;
-  if (window.Stock) Stock.refreshAll();
+  refreshAllStock();
 }
 
 function toolItemCard(tc, item, catIdx, itemIdx) {
@@ -2289,26 +2467,26 @@ function toolItemCard(tc, item, catIdx, itemIdx) {
   const isTnt    = typeof item === 'object' && item.tnt;
 
   const priceBlock = isTnt
-    ? `<div class="p-price" style="font-size:.82rem;line-height:1.3">📏 ${formatNum(item.tntMeterPrice)} DT/m
-        <br><span style="font-size:.68rem;color:var(--gray-500);font-weight:600">ou 📦 ${formatNum(item.tntRollPrice)} DT / rouleau ${item.tntRollLength}m</span></div>`
+    ? `<div class="p-price" style="font-size:.82rem;line-height:1.3">${SVG.ruler.replace('width="18" height="18"','width="12" height="12"')} ${formatNum(item.tntMeterPrice)} DT/m
+        <br><span style="font-size:.68rem;color:var(--gray-500);font-weight:600">ou ${SVG.box.replace('width="18" height="18"','width="12" height="12"')} ${formatNum(item.tntRollPrice)} DT / rouleau ${item.tntRollLength}m</span></div>`
     : `<div class="${hasPrix ? 'p-price' : 'p-price na'}">${hasPrix ? prix : 'Sur devis'}</div>`;
 
   const addBtn = isTnt
-    ? `<button class="add-btn" title="Choisir votre quantité" onclick="event.stopPropagation();openTntChoice(${catIdx},${itemIdx})">🛒 Choisir</button>`
-    : `<button class="add-btn" title="Ajouter au panier" onclick="event.stopPropagation();addToolToCart(${catIdx},${itemIdx})">🛒 Ajouter</button>`;
+    ? `<button class="add-btn" title="Choisir votre quantité" onclick="event.stopPropagation();openTntChoice(${catIdx},${itemIdx})">${SVG.cart} Choisir</button>`
+    : `<button class="add-btn" title="Ajouter au panier" onclick="event.stopPropagation();addToolToCart(${catIdx},${itemIdx})">${SVG.cart} Ajouter</button>`;
 
   const videoBtn = (typeof item === 'object' && item.video)
-    ? `<button onclick="event.stopPropagation();openVideoModal('${item.video}')" title="Voir la vidéo" style="position:absolute;bottom:6px;right:6px;display:flex;align-items:center;gap:4px;background:rgba(18,47,75,.85);color:#fff;border:none;border-radius:50px;padding:4px 10px;font-family:'Poppins',sans-serif;font-size:.66rem;font-weight:700;cursor:pointer;z-index:2">▶️ Vidéo</button>`
+    ? `<button onclick="event.stopPropagation();openVideoModal('${item.video}')" title="Voir la vidéo" style="position:absolute;bottom:6px;right:6px;display:flex;align-items:center;gap:4px;background:rgba(18,47,75,.85);color:#fff;border:none;border-radius:50px;padding:4px 10px;font-family:'Poppins',sans-serif;font-size:.66rem;font-weight:700;cursor:pointer;z-index:2">${SVG.film.replace('width="18" height="18"','width="11" height="11"')} Vidéo</button>`
     : '';
 
   const toolShowcaseEntry = (typeof showcaseTypeMap !== 'undefined') ? showcaseTypeMap['outils::' + code] : null;
   const toolBadge = toolShowcaseEntry && toolShowcaseEntry.type === 'promo' ? `<div class="promo-ribbon">Promo</div>`
-    : toolShowcaseEntry && toolShowcaseEntry.type === 'nouveaute' ? `<div class="new-ribbon">✨ Nouveauté</div>` : '';
+    : toolShowcaseEntry && toolShowcaseEntry.type === 'nouveaute' ? `<div class="new-ribbon">${SVG.sparkle.replace('width="18" height="18"','width="12" height="12"')} Nouveauté</div>` : '';
 
   return `<div class="prod-card">
     <div class="prod-card-img" style="position:relative">
       ${toolBadge}
-      ${img ? `<img src="${img}" alt="${nom}">` : `<span class="placeholder">${tc.icon}</span>`}
+      ${img ? `<img src="${img}" alt="${nom}">` : `<span class="placeholder">${SVG[TOOL_SUB_ICONS[catIdx]] || SVG.tools}</span>`}
       ${videoBtn}
     </div>
     <div class="prod-card-body">
@@ -2336,6 +2514,7 @@ function openModal(pid, catId) {
   const p = cat.products.find(x => x.id === pid);
   if (!p) return;
   const icon     = cat.icon || '📦';
+  const iconSvg  = catIconSvg(catId);
   const priceNum = parseFloat((p.price||'').replace(/[^\d.]/g,'')) || 0;
   const hasMultipleVariants = p.variants && p.variants.length > 1;
 
@@ -2348,21 +2527,21 @@ function openModal(pid, catId) {
       <div style="flex:1;background:#fff;border-radius:var(--radius);overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:280px;max-height:420px;border:1px solid var(--gray-100);position:relative">
         ${isPromo ? `<div class="promo-ribbon">Promo</div>` : ''}
         <img id="modal-main-img" src="${p.img}" alt="${p.name}" class="zoomable" onclick="openLightbox(this.src,this.alt)" style="max-width:100%;max-height:420px;object-fit:contain;display:block">
-        ${p.video ? `<button onclick="event.stopPropagation();openVideoModal('${p.video}')" style="position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:6px;background:rgba(18,47,75,.85);color:#fff;border:none;border-radius:50px;padding:7px 14px;font-family:'Poppins',sans-serif;font-size:.76rem;font-weight:700;cursor:pointer;z-index:2">▶️ Voir la vidéo</button>` : ''}
+        ${p.video ? `<button onclick="event.stopPropagation();openVideoModal('${p.video}')" style="position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:6px;background:rgba(18,47,75,.85);color:#fff;border:none;border-radius:50px;padding:7px 14px;font-family:'Poppins',sans-serif;font-size:.76rem;font-weight:700;cursor:pointer;z-index:2">${SVG.film.replace('width="18" height="18"','width="13" height="13"')} Voir la vidéo</button>` : ''}
       </div>
       ${p.gallery && p.gallery.length > 1 ? `
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <img src="${p.gallery[0]}" alt="Photo produit" onclick="switchModalImg(this)" class="zoomable" title="Photo produit" style="width:80px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2.5px solid var(--teal);transition:.2s">
         ${p.gallery.slice(1).map(src=>`<img src="${src}" alt="Exemple d'utilisation" onclick="switchModalImg(this)" class="zoomable" title="Exemple d'utilisation" style="width:80px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2.5px solid var(--gray-200);transition:.2s">`).join('')}
       </div>
-      <div style="font-size:.7rem;color:var(--gray-400)">🖼️ Cliquer miniature = changer vue &nbsp;·&nbsp; 🔍 Grande image = zoomer</div>
-      ` : '<div style="font-size:.7rem;color:var(--gray-400);text-align:center">🔍 Cliquez sur l\'image pour zoomer</div>'}
+      <div style="font-size:.7rem;color:var(--gray-400)">Cliquer miniature = changer vue &nbsp;·&nbsp; Grande image = zoomer</div>
+      ` : '<div style="font-size:.7rem;color:var(--gray-400);text-align:center">Cliquez sur l\'image pour zoomer</div>'}
     </div>` : '';
 
   const detailHTML = `
     <div class="${p.img ? 'modal-detail-col' : ''}" style="${!p.img ? 'padding:24px 28px' : ''}">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--gray-100)">
-        <span style="font-size:2.2rem">${icon}</span>
+        <span style="color:var(--teal-dark)">${iconSvg.replace('width="18" height="18"','width="34" height="34"')}</span>
         <div>
           <div style="font-size:.74rem;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.08em;font-weight:700">${cat.label}</div>
           <div style="font-size:1.1rem;font-weight:800;color:var(--navy-dark);line-height:1.2">${p.name}</div>
@@ -2372,7 +2551,7 @@ function openModal(pid, catId) {
             <span style="font-size:.95rem;font-weight:800;color:#e53e3e">${p.price}</span>
             <span style="background:#e53e3e;color:#fff;font-size:.62rem;font-weight:800;padding:2px 8px;border-radius:50px">PROMO</span>
           </div>` : isPromo ? `<div style="margin-top:6px">
-            <span style="background:#e53e3e;color:#fff;font-size:.62rem;font-weight:800;padding:2px 8px;border-radius:50px">🔥 PROMO — prix par coloris ci-dessous</span>
+            <span style="background:#e53e3e;color:#fff;font-size:.62rem;font-weight:800;padding:2px 8px;border-radius:50px">PROMO — prix par coloris ci-dessous</span>
           </div>` : ''}
         </div>
       </div>
@@ -2419,17 +2598,17 @@ function openModal(pid, catId) {
 
       <div style="display:flex;gap:10px">
         ${p.price === 'En arrivage'
-          ? `<button class="btn btn-primary" disabled style="flex:1;justify-content:center;padding:13px;opacity:.5;cursor:not-allowed">📦 Bientôt disponible</button>`
+          ? `<button class="btn btn-primary" disabled style="flex:1;justify-content:center;padding:13px;opacity:.5;cursor:not-allowed">${SVG.truck.replace('width="18" height="18"','width="15" height="15"')} Bientôt disponible</button>`
           : `<button class="btn btn-primary" style="flex:1;justify-content:center;padding:13px" onclick="addToCartFromModal('${p.id}','${catId}','${p.name.replace(/'/g,"\\'")}','${p.price}',${priceNum},'${icon}')">
-          🛒 Ajouter au Panier
+          ${SVG.cart} Ajouter au Panier
         </button>`}
-        <button class="btn btn-outline-navy" style="padding:13px 16px" title="Copier le lien de cet article" onclick="shareArticle('${p.id}')">🔗 Partager</button>
+        <button class="btn btn-outline-navy" style="padding:13px 16px" title="Copier le lien de cet article" onclick="shareArticle('${p.id}')">${SVG.link.replace('width="18" height="18"','width="15" height="15"')} Partager</button>
         <button class="btn btn-outline-navy" style="padding:13px 20px" onclick="closeModalBtn()">Fermer</button>
       </div>
     </div>`;
 
   const similarHTML = similarProductsHTML(p, cat, catId);
-  const reviewsHTML = `<div id="reviewsSection-${p.id}" style="padding:20px 28px 24px;border-top:1px solid var(--gray-100)">⏳ Chargement des avis…</div>`;
+  const reviewsHTML = `<div id="reviewsSection-${p.id}" style="padding:20px 28px 24px;border-top:1px solid var(--gray-100)">Chargement des avis…</div>`;
   document.getElementById('modalBody').innerHTML = (p.img
     ? `<div class="modal-2col">${galleryHTML}${detailHTML}</div>`
     : detailHTML) + reviewsHTML + similarHTML;
@@ -2457,25 +2636,24 @@ function renderReviewsSection(pid, pname, reviews) {
   const box = document.getElementById('reviewsSection-' + pid);
   if (!box) return;
   const avg = reviews.length ? (reviews.reduce((s,r)=>s+(r.rating||0),0) / reviews.length) : 0;
-  const starsHTML = (n) => '⭐'.repeat(Math.round(n)) + '☆'.repeat(5-Math.round(n));
 
   box.innerHTML = `
     <h4 style="font-size:.78rem;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px">
-      ⭐ Avis clients ${reviews.length ? `— ${avg.toFixed(1)}/5 (${reviews.length} avis)` : ''}
+      Avis clients ${reviews.length ? `— ${avg.toFixed(1)}/5 (${reviews.length} avis)` : ''}
     </h4>
     ${reviews.length ? `<div style="margin-bottom:16px">${reviews.map(r => `
       <div style="padding:10px 0;border-bottom:1px solid var(--gray-100)">
-        <div style="font-size:.85rem;font-weight:700;color:var(--navy-dark)">${starsHTML(r.rating)} <span style="color:var(--gray-500);font-weight:600;margin-left:4px">${r.clientName||'Client'}</span></div>
+        <div style="font-size:.85rem;font-weight:700;color:var(--navy-dark)">${starsRow(r.rating,14)} <span style="color:var(--gray-500);font-weight:600;margin-left:4px">${r.clientName||'Client'}</span></div>
         ${r.comment ? `<div style="font-size:.82rem;color:var(--gray-700);margin-top:3px">${r.comment}</div>` : ''}
       </div>`).join('')}</div>` : `<p style="font-size:.82rem;color:var(--gray-400);margin-bottom:14px">Aucun avis pour le moment — soyez le premier à donner votre avis !</p>`}
 
     <div style="margin-top:14px;padding:16px;background:var(--gray-50);border:1.5px solid var(--gray-100);border-radius:12px">
-      <div style="font-size:.85rem;font-weight:800;color:var(--navy-dark);margin-bottom:10px">✏️ Donnez votre avis sur cet article</div>
+      <div style="font-size:.85rem;font-weight:800;color:var(--navy-dark);margin-bottom:10px">Donnez votre avis sur cet article</div>
       <input id="revName-${pid}" placeholder="Votre nom" style="width:100%;box-sizing:border-box;margin-bottom:8px;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:'Poppins',sans-serif;font-size:.83rem;outline:none">
       <div style="font-size:.76rem;color:var(--gray-500);margin-bottom:4px">Votre note :</div>
-      <div id="revStars-${pid}" style="margin-bottom:10px;font-size:1.5rem;cursor:pointer">${[1,2,3,4,5].map(i=>`<span onclick="setReviewRating('${pid}',${i})" data-star="${i}" style="opacity:.35">⭐</span>`).join('')}</div>
+      <div id="revStars-${pid}" style="margin-bottom:10px;color:#f5a623;cursor:pointer">${[1,2,3,4,5].map(i=>`<span onclick="setReviewRating('${pid}',${i})" data-star="${i}" style="opacity:.35;display:inline-flex">${_starSvg(true,22)}</span>`).join('')}</div>
       <textarea id="revComment-${pid}" rows="2" placeholder="Votre commentaire (optionnel)" style="width:100%;box-sizing:border-box;margin-bottom:10px;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:'Poppins',sans-serif;font-size:.83rem;outline:none;resize:none"></textarea>
-      <button onclick="submitReview('${pid}','${pname.replace(/'/g,"\\'")}')" style="width:100%;padding:11px;background:linear-gradient(135deg,var(--teal),var(--navy-light));color:#fff;border:none;border-radius:8px;font-family:'Poppins',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer">📤 Envoyer mon avis</button>
+      <button onclick="submitReview('${pid}','${pname.replace(/'/g,"\\'")}')" style="width:100%;padding:11px;background:linear-gradient(135deg,var(--teal),var(--navy-light));color:#fff;border:none;border-radius:8px;font-family:'Poppins',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px">${SVG.send.replace('width="18" height="18"','width="14" height="14"')} Envoyer mon avis</button>
       <div id="revMsg-${pid}" style="display:none;font-size:.76rem;margin-top:8px;font-weight:600"></div>
     </div>`;
 }
@@ -2508,12 +2686,12 @@ function submitReview(pid, pname) {
     productId: pid, productName: pname, clientName: name, rating, comment,
     approved: false, createdAt: Date.now()
   }).then(() => {
-    showMsg('success', '✅ Merci ! Votre avis sera publié après validation.');
+    showMsg('success', 'Merci ! Votre avis sera publié après validation.');
     document.getElementById('revName-' + pid).value = '';
     document.getElementById('revComment-' + pid).value = '';
     delete _reviewRatings[pid];
     document.querySelectorAll(`#revStars-${pid} span`).forEach(s => s.style.opacity = '.35');
-  }).catch(() => showMsg('error', '❌ Erreur, veuillez réessayer.'));
+  }).catch(() => showMsg('error', 'Erreur, veuillez réessayer.'));
 }
 
 /* ── Produits similaires (même catégorie, même matière si possible) ── */
@@ -2528,12 +2706,12 @@ function similarProductsHTML(p, cat, catId) {
   if (!similar.length) return '';
   return `
   <div style="padding:20px 28px 24px;border-top:1px solid var(--gray-100);margin-top:4px">
-    <h4 style="font-size:.78rem;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px">✨ Vous pourriez aussi aimer</h4>
+    <h4 style="font-size:.78rem;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;display:flex;align-items:center;gap:6px">${SVG.sparkle.replace('width="18" height="18"','width="14" height="14"')} Vous pourriez aussi aimer</h4>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px">
       ${similar.map(s => `
         <div onclick="openModal('${s.id}','${catId}')" style="cursor:pointer;border:1px solid var(--gray-100);border-radius:10px;padding:8px;text-align:center;transition:.2s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--gray-100)'">
           <div style="width:100%;height:60px;background:var(--gray-50);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:6px">
-            ${s.img ? `<img src="${s.img}" style="width:100%;height:100%;object-fit:contain">` : `<span style="font-size:1.5rem">${cat.icon||'📦'}</span>`}
+            ${s.img ? `<img src="${s.img}" style="width:100%;height:100%;object-fit:contain">` : `<span style="color:var(--gray-300)">${catIconSvg(catId).replace('width="18" height="18"','width="26" height="26"')}</span>`}
           </div>
           <div style="font-size:.7rem;font-weight:700;color:var(--navy-dark);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.name}</div>
           <div style="font-size:.68rem;color:var(--teal-dark);font-weight:700;margin-top:2px">${s.price}</div>
@@ -2554,7 +2732,7 @@ function updateModalVariantPrice() {
   const tag = document.getElementById('modalVariantPriceTag');
   if (!sel || !tag) return;
   const vPrice = extractVariantPrice(sel.value);
-  tag.textContent = vPrice ? '💰 ' + vPrice : '';
+  tag.textContent = vPrice ? vPrice : '';
 }
 
 function addToCartFromModal(pid, catId, name, price, priceNum, icon) {
@@ -2621,11 +2799,11 @@ function openTntChoice(catIdx, itemIdx) {
   popup.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
   popup.innerHTML = `
     <div style="background:#fff;border-radius:16px;padding:24px;max-width:380px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.25);font-family:Poppins,Arial,sans-serif">
-      <div style="font-size:2rem;text-align:center;margin-bottom:8px">🧻</div>
+      <div style="text-align:center;margin-bottom:8px;color:#1B4E7A">${SVG.box.replace('width="18" height="18"','width="34" height="34"')}</div>
       <div style="font-weight:800;font-size:1rem;color:#1B4E7A;text-align:center;margin-bottom:16px">${item.name}</div>
 
       <div style="margin-bottom:16px">
-        <div style="font-size:.78rem;font-weight:700;color:var(--gray-700);margin-bottom:8px">🎨 Couleur</div>
+        <div style="font-size:.78rem;font-weight:700;color:var(--gray-700);margin-bottom:8px">Couleur</div>
         <div style="display:flex;gap:10px">
           <div id="tnt-color-noir" onclick="selectTntColor('Noir')" style="flex:1;display:flex;align-items:center;gap:8px;border:2px solid var(--teal);background:rgba(43,190,200,.06);border-radius:10px;padding:10px 12px;cursor:pointer">
             <span style="width:18px;height:18px;border-radius:50%;background:#1a1a1a;border:1px solid #ccc;flex-shrink:0"></span>
@@ -2640,7 +2818,7 @@ function openTntChoice(catIdx, itemIdx) {
 
       <div id="tnt-opt-metre" onclick="selectTntOpt('metre')" style="border:2px solid var(--teal);background:rgba(43,190,200,.06);border-radius:12px;padding:14px 16px;margin-bottom:12px;cursor:pointer">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div style="font-weight:700;font-size:.88rem;color:var(--navy-dark)">📏 Au mètre</div>
+          <div style="font-weight:700;font-size:.88rem;color:var(--navy-dark);display:flex;align-items:center;gap:5px">${SVG.ruler.replace('width="16" height="16"','width="13" height="13"')} Au mètre</div>
           <div style="font-weight:800;color:var(--teal-dark)">${formatNum(item.tntMeterPrice)} DT/m</div>
         </div>
         <div style="display:flex;align-items:center;gap:8px" onclick="event.stopPropagation()">
@@ -2652,7 +2830,7 @@ function openTntChoice(catIdx, itemIdx) {
 
       <div id="tnt-opt-rouleau" onclick="selectTntOpt('rouleau')" style="border:2px solid var(--gray-200);border-radius:12px;padding:14px 16px;margin-bottom:18px;cursor:pointer">
         <div style="display:flex;align-items:center;justify-content:space-between">
-          <div style="font-weight:700;font-size:.88rem;color:var(--navy-dark)">📦 Rouleau complet (${item.tntRollLength}m)</div>
+          <div style="font-weight:700;font-size:.88rem;color:var(--navy-dark);display:flex;align-items:center;gap:5px">${SVG.box.replace('width="18" height="18"','width="13" height="13"')} Rouleau complet (${item.tntRollLength}m)</div>
           <div style="font-weight:800;color:var(--navy-dark)">${formatDT(item.tntRollPrice)}</div>
         </div>
       </div>
@@ -2663,8 +2841,8 @@ function openTntChoice(catIdx, itemIdx) {
           Annuler
         </button>
         <button onclick="confirmTntCart(${catIdx},${itemIdx})"
-          style="flex:2;padding:10px;background:#0d9488;color:#fff;border:none;border-radius:10px;font-family:Poppins,Arial,sans-serif;font-size:.82rem;font-weight:700;cursor:pointer">
-          🛒 Ajouter au panier
+          style="flex:2;padding:10px;background:#0d9488;color:#fff;border:none;border-radius:10px;font-family:Poppins,Arial,sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px">
+          ${SVG.cart.replace('width="18" height="18"','width="14" height="14"')} Ajouter au panier
         </button>
       </div>
     </div>`;
@@ -2830,19 +3008,19 @@ function setView(mode, btn) {
   document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   const grid = document.getElementById('prodGrid');
-  if (grid) grid.className = `prod-grid ${mode==='list'?'list-view':''}`;
+  if (grid) grid.className = `prod-grid cgrid ${mode==='list'?'list-view':''}`;
 }
 
 /* ── Groupes de couleurs pour le filtre piètement ── */
 const PIET_COLOR_GROUPS = [
-  { label:'Gold / Doré',       icon:'🟡', match:['gold','doré','doré/gold','gold foncé','gold clair'] },
-  { label:'Fumé',              icon:'🌫️', match:['fumé'] },
-  { label:'Chrome / Argent',   icon:'⚪', match:['chrome','argent'] },
-  { label:'Noir',              icon:'⚫', match:['noir','noir matt','noir/gold'] },
-  { label:'Blanc',             icon:'⬜', match:['blanc','blanc/gold'] },
-  { label:'Gris / Grège',      icon:'🩶', match:['gris','grège','taupe','créme','grège/gold','taupe/gold'] },
-  { label:'Marron / Chocolat', icon:'🟫', match:['marron','chocolat'] },
-  { label:'Rose Gold',         icon:'🌸', match:['rose gold'] },
+  { label:'Gold / Doré',       swatch:'#D4AF37', match:['gold','doré','doré/gold','gold foncé','gold clair'] },
+  { label:'Fumé',              swatch:'#6b7280', match:['fumé'] },
+  { label:'Chrome / Argent',   swatch:'#C0C0C0', match:['chrome','argent'] },
+  { label:'Noir',              swatch:'#1a1a1a', match:['noir','noir matt','noir/gold'] },
+  { label:'Blanc',             swatch:'#ffffff', match:['blanc','blanc/gold'] },
+  { label:'Gris / Grège',      swatch:'#9CA3AF', match:['gris','grège','taupe','créme','grège/gold','taupe/gold'] },
+  { label:'Marron / Chocolat', swatch:'#6B4226', match:['marron','chocolat'] },
+  { label:'Rose Gold',         swatch:'#E8B4B8', match:['rose gold'] },
 ];
 const PIET_H_MIN = 4;
 const PIET_H_MAX = 85;
@@ -2855,7 +3033,7 @@ function initPietFilterPanel() {
   <div class="pfp">
     <!-- Hauteur -->
     <div class="pfp-section">
-      <div class="pfp-title">📏 Hauteur (cm)</div>
+      <div class="pfp-title">${SVG.ruler.replace('width="16" height="16"','width="14" height="14"')} Hauteur (cm)</div>
       <div class="pfp-range-vals">
         <span id="pfMinLbl">${PIET_H_MIN}cm</span>
         <span id="pfMaxLbl">${PIET_H_MAX}cm</span>
@@ -2868,24 +3046,24 @@ function initPietFilterPanel() {
     </div>
     <!-- Matière -->
     <div class="pfp-section">
-      <div class="pfp-title">🏗️ Matière</div>
+      <div class="pfp-title">Matière</div>
       <div class="pfp-checks">
-        <label class="pfp-check"><input type="checkbox" value="bois"      class="pf-mat" checked> 🌲 Bois</label>
-        <label class="pfp-check"><input type="checkbox" value="metal"     class="pf-mat" checked> 🔧 Métal</label>
-        <label class="pfp-check"><input type="checkbox" value="plastique" class="pf-mat" checked> 🟡 Plastique</label>
+        <label class="pfp-check"><input type="checkbox" value="bois"      class="pf-mat" checked> Bois</label>
+        <label class="pfp-check"><input type="checkbox" value="metal"     class="pf-mat" checked> Métal</label>
+        <label class="pfp-check"><input type="checkbox" value="plastique" class="pf-mat" checked> Plastique</label>
       </div>
     </div>
     <!-- Couleur -->
     <div class="pfp-section">
-      <div class="pfp-title">🎨 Couleur</div>
+      <div class="pfp-title">Couleur</div>
       <div class="pfp-checks pfp-colors">
-        ${PIET_COLOR_GROUPS.map(g=>`<label class="pfp-check"><input type="checkbox" value="${g.label}" class="pf-col"> ${g.icon} ${g.label}</label>`).join('')}
+        ${PIET_COLOR_GROUPS.map(g=>`<label class="pfp-check"><input type="checkbox" value="${g.label}" class="pf-col"> <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${g.swatch};border:1px solid rgba(0,0,0,.15);vertical-align:-1px;margin-right:2px"></span>${g.label}</label>`).join('')}
       </div>
     </div>
     <!-- Boutons -->
     <div class="pfp-btns">
-      <button class="pfp-btn-apply" onclick="applyPietFilter()">🎯 Filtrer</button>
-      <button class="pfp-btn-reset" onclick="resetPietFilter()">✕ Réinit.</button>
+      <button class="pfp-btn-apply" onclick="applyPietFilter()">Filtrer</button>
+      <button class="pfp-btn-reset" onclick="resetPietFilter()">${SVG.x.replace('width="18" height="18"','width="12" height="12"')} Réinit.</button>
     </div>
   </div>`;
   updatePietRangeFill();
@@ -2958,13 +3136,13 @@ function applyPietFilter() {
 
   content.innerHTML = `
     <div class="sec-header">
-      <div><h2>🪑 Piètements</h2><p>${subtitle}</p></div>
+      <div><h2>${catIconSvg('pietement')} Piètements</h2><p>${subtitle}</p></div>
       <span class="item-count">${products.length} article${products.length>1?'s':''}</span>
     </div>
-    <div class="prod-grid" id="prodGrid">
-      ${products.length ? products.map(p => productCard(p,'pietement')).join('') : '<div class="empty-state"><div class="e-icon">🔍</div><h3>Aucun résultat</h3><p>Modifiez les filtres pour voir plus de produits.</p></div>'}
+    <div class="prod-grid cgrid" id="prodGrid">
+      ${products.length ? products.map(p => productCard(p,'pietement')).join('') : `<div class="empty-state"><div class="e-icon">${SVG.search.replace('width="18" height="18"','width="34" height="34"')}</div><h3>Aucun résultat</h3><p>Modifiez les filtres pour voir plus de produits.</p></div>`}
     </div>`;
-  if (window.Stock) Stock.refreshAll();
+  refreshAllStock();
 }
 
 function resetPietFilter() {
@@ -3014,7 +3192,7 @@ function applyPietFilters() {
 
   const grid = document.getElementById('prodGrid');
   if (grid) grid.innerHTML = filtered.map(p => productCard(p, 'pietement')).join('');
-  if (window.Stock) Stock.refreshAll();
+  refreshAllStock();
 }
 
 function filterSub(btn, sub) {
@@ -3035,7 +3213,7 @@ function filterSub(btn, sub) {
   const filtered = sub === 'all' ? cat.products : cat.products.filter(p => p.sub === sub);
   const grid = document.getElementById('prodGrid');
   if (grid) grid.innerHTML = filtered.map(p => productCard(p, currentCat)).join('');
-  if (window.Stock) Stock.refreshAll();
+  refreshAllStock();
 }
 
 function handleSearch(q) {
@@ -3060,10 +3238,10 @@ function globalSearchFn(q) {
   const match   = hay => hay.includes(ql) || hay.replace(/[\s\-_.\/]/g,'').includes(qlNorm);
   let cards = [];
 
-  function miniCard(catLabel, icon, img, title, sub, code, prix, addOnclick) {
+  function miniCard(catLabel, iconKey, img, title, sub, code, prix, addOnclick) {
     return `<div class="prod-card" style="cursor:default">
       <div class="prod-card-img">
-        ${img ? `<img src="${img}" alt="${title}">` : `<span class="placeholder">${icon}</span>`}
+        ${img ? `<img src="${img}" alt="${title}">` : `<span class="placeholder">${SVG[iconKey] || SVG.package}</span>`}
       </div>
       <div class="prod-card-body">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">
@@ -3076,7 +3254,7 @@ function globalSearchFn(q) {
       </div>
       <div class="prod-card-footer">
         <div class="${prix != null ? 'p-price' : 'p-price na'}">${prix != null ? formatDT(prix) : 'Sur devis'}</div>
-        ${addOnclick ? `<button class="add-btn" title="Ajouter au panier" onclick="event.stopPropagation();${addOnclick}">🛒 Ajouter</button>` : ''}
+        ${addOnclick ? `<button class="add-btn" title="Ajouter au panier" onclick="event.stopPropagation();${addOnclick}">${SVG.cart} Ajouter</button>` : ''}
       </div>
     </div>`;
   }
@@ -3105,7 +3283,7 @@ function globalSearchFn(q) {
           const haystack = [d.code||'', d.d||'', t.label||'', t.desc||'', cat.label||''].join(' ').toLowerCase();
           if (match(haystack)) {
             const onAdd = d.prix != null ? `addMousseToCart('${t.id}','${d.d}',${d.prix},'${d.code}')` : null;
-            cards.push(miniCard('Matelas Mousse', '🛏️', t.img, 'Matelas Mousse ' + t.label, d.d + ' cm', d.code, d.prix, onAdd));
+            cards.push(miniCard('Matelas Mousse', 'bed', t.img, 'Matelas Mousse ' + t.label, d.d + ' cm', d.code, d.prix, onAdd));
           }
         });
       });
@@ -3119,7 +3297,7 @@ function globalSearchFn(q) {
           if (match(haystack)) {
             const dim = th.dim || t.dim || cat.baseDim;
             const onAdd = `addTabkaToCart(${cat.types.indexOf(t)},'${th.ep}',${th.prix},'${dim}','${th.code}')`;
-            cards.push(miniCard('Plaque Mousse TABKA', '🟫', t.img, 'Tabka ' + t.label, dim + ' — Ép. ' + th.ep, th.code, th.prix, onAdd));
+            cards.push(miniCard('Plaque Mousse TABKA', 'box', t.img, 'Tabka ' + t.label, dim + ' — Ép. ' + th.ep, th.code, th.prix, onAdd));
           }
         });
       });
@@ -3136,7 +3314,7 @@ function globalSearchFn(q) {
           const haystack = [code, s.dim||'', t.label||'', t.desc||'', cat.label||''].join(' ').toLowerCase();
           if (match(haystack)) {
             const onAdd = prix != null ? `addRessortToCart('${s.dim}',${typeIdx},${prix},'${code}')` : null;
-            cards.push(miniCard('Super Siesta', '🛏️', t.img, t.label, s.dim + ' cm', code, prix, onAdd));
+            cards.push(miniCard('Super Siesta', 'bed', t.img, t.label, s.dim + ' cm', code, prix, onAdd));
           }
         });
       });
@@ -3157,9 +3335,9 @@ function globalSearchFn(q) {
     });
   }
 
-  content.innerHTML = `<div class="sec-header"><div><h2>🔍 Résultats pour "${q}"</h2></div><span class="item-count">${cards.length} article(s)</span></div>
-    <div class="prod-grid">${cards.length ? cards.join('') : '<div class="empty-state"><div class="e-icon">🔍</div><h3>Aucun résultat pour "'+q+'"</h3></div>'}</div>`;
-  if (window.Stock) Stock.refreshAll();
+  content.innerHTML = `<div class="sec-header"><div><h2>${SVG.search.replace('width="18" height="18"','width="20" height="20"')} Résultats pour "${q}"</h2></div><span class="item-count">${cards.length} article(s)</span></div>
+    <div class="prod-grid cgrid">${cards.length ? cards.join('') : '<div class="empty-state"><div class="e-icon">'+SVG.search.replace('width="18" height="18"','width="34" height="34"')+'</div><h3>Aucun résultat pour "'+q+'"</h3></div>'}</div>`;
+  refreshAllStock();
 }
 
 function sortProducts(val) {
@@ -3170,7 +3348,7 @@ function sortProducts(val) {
   let prods = [...cat.products];
   if (val === 'name') prods.sort((a,b) => a.name.localeCompare(b.name));
   grid.innerHTML = prods.map(p => productCard(p, currentCat)).join('');
-  if (window.Stock) Stock.refreshAll();
+  refreshAllStock();
 }
 
 // Mise à jour dynamique du compteur mécanisme
