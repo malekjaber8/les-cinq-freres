@@ -938,10 +938,17 @@
     });
   }
 
+  // Applique aussi les overrides de prix (collection "price_overrides") sur le catalogue
+  // partagé, comme le fait catalogue.html — sinon "Prix pro & colisage" et "Vitrine Accueil"
+  // affichent encore le prix d'origine de catalogue-data.js au lieu du prix réellement en
+  // vigueur côté client.
   const _adminMergeReady = (typeof db === 'undefined')
     ? Promise.resolve()
     : db.collection('admin_products').get()
         .then(snap => mergeAdminProductsIntoDashboard(snap.docs.map(d => d.data())))
+        .catch(() => {})
+        .then(() => PricingShared.loadPriceOverrides(db))
+        .then(overrides => PricingShared.applyPriceOverrides(catalogue, overrides, typeof toolCategories !== 'undefined' ? toolCategories : []))
         .catch(() => {});
 
   let currentUser = null;
