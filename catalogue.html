@@ -437,9 +437,9 @@
     .pv[disabled] { opacity:.55; cursor:not-allowed; background:var(--surface-alt); }
     .pv[disabled] .pv__txt b { text-decoration:line-through; }
     .pv__sw { grid-area:sw; width:24px; height:24px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12), 0 0 0 2px #fff, 0 0 0 3px var(--border); }
-    .pv__txt { grid-area:txt; display:flex; align-items:baseline; gap:5px; min-width:0; }
-    .pv__txt b { font:600 13px/18px var(--font-sans); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
-    .pv__txt small { font:400 11px/14px var(--font-sans); color:var(--ink-muted); flex:none; white-space:nowrap; }
+    .pv__txt { grid-area:txt; display:flex; flex-direction:column; align-items:flex-start; gap:0; min-width:0; }
+    .pv__txt b { max-width:100%; font:600 13px/17px var(--font-sans); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+    .pv__txt small { font:400 11px/14px var(--font-sans); color:var(--ink-muted); white-space:nowrap; }
     .pv__price { grid-area:price; font:700 13px/18px var(--font-sans); white-space:nowrap; }
     .pv__price small { font-size:10px; }
     .pv__st { grid-area:st; display:inline-flex; align-items:center; gap:5px; font:600 11px/1 var(--font-sans); }
@@ -468,12 +468,13 @@
     .pm__sticky { display:none; }
     @media (max-width:900px) {
       .pm__grid { grid-template-columns:1fr; gap:var(--space-5); padding:var(--space-5); }
+      .pm__main { height:260px; max-height:none; }
     }
     @media (max-width:720px) {
-      .pmo { padding:0; }
+      .pmo { padding:0; backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--surface); }
       .pm { border-radius:0; min-height:100%; padding-bottom:84px; }
       .pm__bar { position:sticky; top:0; z-index:2; padding:10px 12px 10px 16px; background:var(--surface); }
-      .pm__path { font-size:12px; } .pm__path > svg:first-child { display:none; }
+      .pm__path b { white-space:nowrap; } .pm__path { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; display:block; font-size:12px; } .pm__path > svg:first-child { display:none; }
       .pm__tool span { display:none; } .pm__tool { width:40px; padding:0; justify-content:center; }
       .pm__grid { padding:var(--space-4); }
       .pm__gal { grid-template-columns:1fr; }
@@ -1038,6 +1039,8 @@ const SVG = {
   check:        _svg('<path d="M20 6 9 17l-5-5"/>'),
   x:            _svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'),
   truck:        _svg('<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>'),
+  cash:         _svg('<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>'),
+  shield:       _svg('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'),
   stapler:      _svg('<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V9a1 1 0 0 1 1-1V7a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v1a1 1 0 0 1 1 1z"/>'),
   zap:          _svg('<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'),
   wind:         _svg('<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>'),
@@ -2791,8 +2794,9 @@ function renderModalBody() {
         Commander sur WhatsApp
       </a>
       <div class="pm__trust">
-        <span>${SVG.truck.replace('width="18" height="18"', 'width="15" height="15"')} Livraison rapide</span>
-        <span>${SVG.check.replace('width="18" height="18"', 'width="15" height="15"')} Paiement à la livraison</span>
+        <span>${SVG.truck.replace('width="18" height="18"', 'width="15" height="15"')} Livraison partout en Tunisie</span>
+        <span>${SVG.cash.replace('width="18" height="18"', 'width="15" height="15"')} Paiement à la livraison</span>
+        <span>${SVG.shield.replace('width="18" height="18"', 'width="15" height="15"')} Retour sous 7 jours</span>
       </div>
     </div>`;
 
