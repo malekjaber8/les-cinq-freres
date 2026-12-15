@@ -796,14 +796,7 @@
         </label>
       </div>
       <div id="ptTiersBlock" style="display:none">
-        <div style="display:flex;gap:16px;margin-bottom:12px">
-          <label style="display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--gray-700);cursor:pointer">
-            <input type="radio" name="ptMode" value="pourcentage" onchange="changePtMode()" checked> Remise en %
-          </label>
-          <label style="display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--gray-700);cursor:pointer">
-            <input type="radio" name="ptMode" value="prix" onchange="changePtMode()"> Prix fixe par palier
-          </label>
-        </div>
+        <p style="font-size:.78rem;color:var(--gray-400);margin:0 0 10px">Indiquez à partir de quelle quantité chaque prix s'applique. Le prix doit baisser à chaque palier.</p>
         <div id="ptTiersTable" style="overflow-x:auto"></div>
         <button onclick="addPtTier()" style="margin-top:10px;padding:8px 14px;background:rgba(43,190,200,.12);border:none;color:var(--teal-dark);font-size:.8rem;font-weight:700;border-radius:8px;cursor:pointer">+ Ajouter un palier</button>
       </div>
@@ -1892,12 +1885,27 @@
     const active = !!(pricing && pricing.paliersActifs);
     document.getElementById('ptActive').checked = active;
     document.getElementById('ptTiersBlock').style.display = active ? '' : 'none';
-    const mode = (pricing && pricing.mode) || 'pourcentage';
-    const modeInput = document.querySelector(`input[name="ptMode"][value="${mode}"]`);
-    if (modeInput) modeInput.checked = true;
-    _ptTiers = (pricing && pricing.paliers && pricing.paliers.length)
+
+    let tiers = (pricing && pricing.paliers && pricing.paliers.length)
       ? JSON.parse(JSON.stringify(pricing.paliers))
       : [{ min: parseInt(document.getElementById('ptMinimum').value) || 1 }];
+
+    // Anciens réglages (remise % ou prix par coloris) -> un seul prix par palier.
+    if (pricing && pricing.mode === 'pourcentage') {
+      tiers = tiers.map(t => t.pct != null
+        ? { min: t.min, prix: Math.round((it.basePrice || 0) * (1 - t.pct / 100) * 1000) / 1000 }
+        : { min: t.min });
+    } else {
+      tiers = tiers.map(t => {
+        if (t.prix && typeof t.prix === 'object') {
+          const vals = Object.values(t.prix).filter(v => v != null);
+          return { min: t.min, prix: vals.length ? vals[0] : null };
+        }
+        return t;
+      });
+    }
+    _ptTiers = tiers;
+    if (active) ensurePtMinTiers();
     renderPtTiersTable();
     document.getElementById('ptErrMsg').style.display = 'none';
     document.getElementById('ptEditModal').style.display = 'flex';
@@ -1907,43 +1915,49 @@
     document.getElementById('ptEditModal').style.display = 'none';
   }
 
+  // S'assure qu'il y a toujours au moins 3 lignes (prix normal + 2 paliers) dès l'activation.
+  function ensurePtMinTiers() {
+    const minimum = parseInt(document.getElementById('ptMinimum').value) || 1;
+    if (!_ptTiers.length) _ptTiers = [{ min: minimum }];
+    let step = 1;
+    while (_ptTiers.length < 3) {
+      const last = _ptTiers[_ptTiers.length - 1];
+      _ptTiers.push({ min: (last.min || minimum) + 10 * step });
+      step++;
+    }
+  }
+
   function togglePtActive() {
     const active = document.getElementById('ptActive').checked;
     document.getElementById('ptTiersBlock').style.display = active ? '' : 'none';
-    if (active && !_ptTiers.length) _ptTiers = [{ min: parseInt(document.getElementById('ptMinimum').value) || 1 }];
+    if (active) ensurePtMinTiers();
     renderPtTiersTable();
   }
 
-  function changePtMode() { renderPtTiersTable(); }
-
   function renderPtTiersTable() {
-    const modeInput = document.querySelector('input[name="ptMode"]:checked');
-    const mode = modeInput ? modeInput.value : 'pourcentage';
     const minimum = parseInt(document.getElementById('ptMinimum').value) || 1;
     if (_ptTiers[0]) _ptTiers[0].min = minimum;
-    const colors = (_ptEditing && _ptEditing.variantLabels && _ptEditing.variantLabels.length) ? _ptEditing.variantLabels : null;
+    const basePrice = (_ptEditing && _ptEditing.basePrice) || 0;
     const wrap = document.getElementById('ptTiersTable');
-    const colHead = (mode === 'prix' && colors)
-      ? colors.map(c => `<th style="padding:6px 8px;font-size:.7rem;text-align:left">${c}</th>`).join('')
-      : `<th style="padding:6px 8px;font-size:.7rem;text-align:left">Remise %</th>`;
 
     wrap.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:.82rem">
-      <thead><tr style="background:var(--gray-50)"><th style="padding:6px 8px;text-align:left;font-size:.7rem">À partir de (qté)</th>${colHead}<th></th></tr></thead>
+      <thead><tr style="background:var(--gray-50)">
+        <th style="padding:6px 8px;text-align:left;font-size:.7rem">À partir de (quantité)</th>
+        <th style="padding:6px 8px;text-align:left;font-size:.7rem">Prix unitaire (DT)</th>
+        <th></th>
+      </tr></thead>
       <tbody>
         ${_ptTiers.map((t, i) => {
           if (i === 0) {
-            return `<tr><td style="padding:6px 8px;font-weight:700">${t.min}</td><td colspan="${mode === 'prix' && colors ? colors.length : 1}" style="padding:6px 8px;color:var(--gray-400);font-style:italic">Prix normal</td><td></td></tr>`;
-          }
-          if (mode === 'prix' && colors) {
             return `<tr>
-              <td style="padding:6px 8px"><input type="number" min="1" value="${t.min}" oninput="updatePtTier(${i},'min',this.value)" style="width:70px;padding:5px 7px;border:1px solid var(--gray-200);border-radius:6px"></td>
-              ${colors.map(c => `<td style="padding:6px 8px"><input type="number" step="0.001" min="0" value="${(t.prix && t.prix[c] != null) ? t.prix[c] : ''}" placeholder="—" oninput="updatePtTierColor(${i},'${c.replace(/'/g, "\\'")}',this.value)" style="width:85px;padding:5px 7px;border:1px solid var(--gray-200);border-radius:6px"></td>`).join('')}
-              <td><button onclick="removePtTier(${i})" style="background:none;border:none;color:#c62828;cursor:pointer;font-size:.9rem">✕</button></td>
+              <td style="padding:6px 8px;font-weight:700">${t.min}</td>
+              <td style="padding:6px 8px;color:var(--gray-500)">${PricingShared.formatDT(basePrice)} <em style="font-style:normal;color:var(--gray-400);font-size:.7rem">(prix normal)</em></td>
+              <td></td>
             </tr>`;
           }
           return `<tr>
-            <td style="padding:6px 8px"><input type="number" min="1" value="${t.min}" oninput="updatePtTier(${i},'min',this.value)" style="width:70px;padding:5px 7px;border:1px solid var(--gray-200);border-radius:6px"></td>
-            <td style="padding:6px 8px"><input type="number" min="0" max="50" value="${t.pct || 0}" oninput="updatePtTier(${i},'pct',this.value)" style="width:70px;padding:5px 7px;border:1px solid var(--gray-200);border-radius:6px"> %</td>
+            <td style="padding:6px 8px"><input type="number" min="1" value="${t.min}" oninput="updatePtTier(${i},'min',this.value)" style="width:90px;padding:5px 7px;border:1px solid var(--gray-200);border-radius:6px"></td>
+            <td style="padding:6px 8px"><input type="number" step="0.001" min="0" value="${t.prix != null ? t.prix : ''}" placeholder="0,000" oninput="updatePtTier(${i},'prix',this.value)" style="width:100px;padding:5px 7px;border:1px solid var(--gray-200);border-radius:6px"></td>
             <td><button onclick="removePtTier(${i})" style="background:none;border:none;color:#c62828;cursor:pointer;font-size:.9rem">✕</button></td>
           </tr>`;
         }).join('')}
@@ -1953,13 +1967,7 @@
   }
 
   function updatePtTier(i, field, val) {
-    _ptTiers[i][field] = field === 'min' ? (parseInt(val) || 0) : (parseFloat(val) || 0);
-    refreshPtPreview();
-  }
-  function updatePtTierColor(i, color, val) {
-    if (!_ptTiers[i].prix) _ptTiers[i].prix = {};
-    if (val === '') delete _ptTiers[i].prix[color];
-    else _ptTiers[i].prix[color] = parseFloat(val) || 0;
+    _ptTiers[i][field] = field === 'min' ? (parseInt(val) || 0) : (val === '' ? null : (parseFloat(val) || 0));
     refreshPtPreview();
   }
   function addPtTier() {
@@ -1978,17 +1986,14 @@
     if (!_ptEditing) return;
     const active = document.getElementById('ptActive').checked;
     if (!active) { box.innerHTML = `<div style="padding:16px;color:var(--gray-400);font-size:.82rem;text-align:center">Paliers désactivés — le tableau sera masqué côté client.</div>`; return; }
-    const modeInput = document.querySelector('input[name="ptMode"]:checked');
-    const mode = modeInput ? modeInput.value : 'pourcentage';
-    const sampleColor = (_ptEditing.variantLabels && _ptEditing.variantLabels[0]) || null;
-    const draft = { paliersActifs: true, mode, paliers: _ptTiers };
+    const draft = { paliersActifs: true, mode: 'prix', paliers: _ptTiers };
     const minimum = parseInt(document.getElementById('ptMinimum').value) || 1;
-    const rows = PricingTiers.buildTierTable(_ptEditing.basePrice, draft, minimum, sampleColor);
+    const rows = PricingTiers.buildTierTable(_ptEditing.basePrice, draft, minimum, null);
     if (!rows.length) { box.innerHTML = `<div style="padding:16px;color:var(--gray-400);font-size:.82rem;text-align:center">Ajoutez au moins un palier.</div>`; return; }
     box.innerHTML = `
-      <div style="background:#E3F6F7;color:#0E7A82;padding:10px 14px;font-size:.78rem;font-weight:700">Prix professionnels dégressifs${mode === 'prix' && sampleColor ? ` — aperçu pour « ${sampleColor} »` : ''}</div>
+      <div style="background:#E3F6F7;color:#0E7A82;padding:10px 14px;font-size:.78rem;font-weight:700">Prix professionnels dégressifs</div>
       ${rows.map(r => `<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-top:1px solid var(--gray-100);font-size:.82rem;${r.isActive ? 'background:#F3FBFC' : ''}">
-        <span>${r.label}${r.pct ? ` <em style="color:#2e7d32;font-style:normal;font-size:.7rem;background:#e6f4ec;border-radius:50px;padding:2px 7px;margin-left:4px">-${r.pct} %</em>` : ''}</span>
+        <span>${r.label}</span>
         <b>${PricingShared.formatDT(r.unitPrice)}</b>
       </div>`).join('')}
     `;
@@ -2001,9 +2006,7 @@
     if (!minimum || minimum < 1) return 'Quantité minimum invalide.';
     const active = document.getElementById('ptActive').checked;
     if (!active) return null;
-    if (_ptTiers.length < 2) return 'Ajoutez au moins un palier de remise (en plus du prix normal).';
-    const modeInput = document.querySelector('input[name="ptMode"]:checked');
-    const mode = modeInput ? modeInput.value : 'pourcentage';
+    if (_ptTiers.length < 2) return 'Ajoutez au moins un palier de prix (en plus du prix normal).';
 
     let prevMin = -Infinity;
     for (let i = 0; i < _ptTiers.length; i++) {
@@ -2012,26 +2015,12 @@
       prevMin = t.min;
     }
 
-    if (mode === 'pourcentage') {
-      let prevPct = 0;
-      for (let i = 1; i < _ptTiers.length; i++) {
-        const pct = _ptTiers[i].pct;
-        if (pct == null || isNaN(pct) || pct <= 0) return `Palier n°${i + 1} : indiquez un pourcentage de remise.`;
-        if (pct > 50) return `Palier n°${i + 1} : la remise ne peut pas dépasser 50 %.`;
-        if (pct <= prevPct) return `Palier n°${i + 1} : la remise doit être supérieure à celle du palier précédent.`;
-        prevPct = pct;
-      }
-    } else {
-      const colors = (_ptEditing.variantLabels && _ptEditing.variantLabels.length) ? _ptEditing.variantLabels : ['__default__'];
-      for (const c of colors) {
-        let prevPrice = _ptEditing.basePrice;
-        for (let i = 1; i < _ptTiers.length; i++) {
-          const val = _ptTiers[i].prix ? _ptTiers[i].prix[c] : null;
-          if (val == null || isNaN(val)) return `Palier n°${i + 1} : indiquez un prix pour « ${c} ».`;
-          if (prevPrice && val >= prevPrice) return `Palier n°${i + 1} (« ${c} ») : le prix doit être inférieur à celui du palier précédent.`;
-          prevPrice = val;
-        }
-      }
+    let prevPrice = _ptEditing.basePrice;
+    for (let i = 1; i < _ptTiers.length; i++) {
+      const val = _ptTiers[i].prix;
+      if (val == null || isNaN(val)) return `Palier n°${i + 1} : indiquez un prix.`;
+      if (prevPrice && val >= prevPrice) return `Palier n°${i + 1} : le prix doit être inférieur à celui du palier précédent.`;
+      prevPrice = val;
     }
     return null;
   }
@@ -2044,12 +2033,10 @@
       minimum: parseInt(document.getElementById('ptMinimum').value) || 1,
       multipleObligatoire: document.getElementById('ptMultiple').checked,
     };
-    const modeInput = document.querySelector('input[name="ptMode"]:checked');
-    const mode = modeInput ? modeInput.value : 'pourcentage';
     return {
       colisage: (colisage.parColis > 1 || colisage.minimum > 1) ? colisage : null,
       paliersActifs: active,
-      mode: mode,
+      mode: 'prix',
       paliers: active ? _ptTiers : [],
     };
   }
@@ -2073,9 +2060,6 @@
     const errEl = document.getElementById('ptErrMsg');
     if (err) { errEl.textContent = err; errEl.style.display = ''; return; }
     errEl.style.display = 'none';
-    const modeInput = document.querySelector('input[name="ptMode"]:checked');
-    const mode = modeInput ? modeInput.value : 'pourcentage';
-    if (mode === 'prix') { showToast('error', 'Non disponible', 'L\'application en masse n\'est possible qu\'en mode "Remise en %" — les prix fixes dépendent des coloris propres à chaque article.'); return; }
 
     const targets = _ptAllProducts.filter(p => p.catId === _ptEditing.catId && p.id !== _ptEditing.id);
     if (!targets.length) { showToast('info', 'Aucun autre article', 'Cette catégorie ne contient pas d\'autre article.'); return; }

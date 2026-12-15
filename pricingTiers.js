@@ -10,10 +10,13 @@
    {
      colisage: { unite, parColis, minimum, multipleObligatoire } | null,
      paliersActifs: boolean,
-     mode: 'pourcentage' | 'prix',
-     paliers: [ {min}, {min,pct}, ... ]            // mode "pourcentage"
-            | [ {min}, {min,prix:{Coloris:nombre}} ] // mode "prix"
+     mode: 'prix',
+     paliers: [ {min}, {min,prix:nombre}, ... ]   // prix unique par palier, toutes variantes confondues
    }
+
+   Formats hérités, encore lus pour l'affichage (plus jamais écrits depuis le
+   tableau de bord) : mode "pourcentage" ({min,pct}) et prix par coloris
+   ({min, prix:{Coloris:nombre}}).
    ================================================================ */
 
 /* Trie les paliers par quantité croissante (copie, ne mute pas l'original). */
@@ -38,6 +41,16 @@ function tierColorKey(variantLabel) {
   return String(variantLabel).split(' — ')[0].trim();
 }
 
+/* Prix fixe d'un palier : nombre direct (format actuel) ou objet par coloris (ancien format). */
+function tierFixedPrice(tier, variantLabel) {
+  if (tier.prix == null) return null;
+  if (typeof tier.prix === 'object') {
+    const colorKey = tierColorKey(variantLabel);
+    return (colorKey && tier.prix[colorKey] != null) ? tier.prix[colorKey] : null;
+  }
+  return tier.prix;
+}
+
 /* Calcule le prix unitaire réellement appliqué pour une quantité + variante données.
    Retourne { unitPrice, pct, label, isDiscounted } — basePriceNum reste la référence
    si aucun palier ne s'applique (produit sans product_pricing, ou palier de base). */
@@ -51,8 +64,7 @@ function computeTierUnitPrice(basePriceNum, pricing, qty, variantLabel) {
   const isBaseline = tiers[0] === active;
 
   if (pricing.mode === 'prix') {
-    const colorKey = tierColorKey(variantLabel);
-    const fixedPrice = active.prix && colorKey && active.prix[colorKey] != null ? active.prix[colorKey] : null;
+    const fixedPrice = tierFixedPrice(active, variantLabel);
     if (fixedPrice == null) return none;
     const discounted = fixedPrice < basePriceNum;
     return {
@@ -84,8 +96,7 @@ function buildTierTable(basePriceNum, pricing, qty, variantLabel) {
     const max = next ? (next.min - 1) : null;
     let unitPrice = basePriceNum, pct = 0;
     if (pricing.mode === 'prix') {
-      const colorKey = tierColorKey(variantLabel);
-      const fixed = t.prix && colorKey && t.prix[colorKey] != null ? t.prix[colorKey] : null;
+      const fixed = tierFixedPrice(t, variantLabel);
       unitPrice = fixed != null ? fixed : basePriceNum;
     } else {
       pct = t.pct || 0;
