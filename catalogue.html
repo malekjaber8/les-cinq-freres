@@ -2724,7 +2724,8 @@ function renderModalBody() {
   const showTiers = !!(pricing && pricing.paliersActifs && tierRows.length > 1);
 
   const variantImg = (p.variantImg && vParts.color && p.variantImg[vParts.color]) ? p.variantImg[vParts.color] : null;
-  const galleryImgs = variantImg ? [variantImg] : ((p.gallery && p.gallery.length) ? p.gallery : (p.img ? [p.img] : []));
+  const baseGalleryImgs = (p.gallery && p.gallery.length) ? p.gallery : (p.img ? [p.img] : []);
+  const galleryImgs = variantImg ? [variantImg, ...baseGalleryImgs.filter(src => src !== variantImg)] : baseGalleryImgs;
   if (_pm.imgIdx >= galleryImgs.length) _pm.imgIdx = 0;
   const mainImg = galleryImgs[_pm.imgIdx] || p.img || '';
 
