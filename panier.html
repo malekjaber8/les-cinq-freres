@@ -724,6 +724,7 @@
 <div class="toast-container" id="toastContainer"></div>
 <script src="script.js"></script>
 <script src="pricing.js"></script>
+<script src="pricingTiers.js"></script>
 <script src="cart.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
@@ -833,7 +834,9 @@
         <th></th>
       </tr></thead>
       <tbody id="cartTbody">
-        ${items.map(item => `
+        ${items.map(item => {
+          const step = Cart.qtyStep(item);
+          return `
         <tr id="row-${item.cartId}">
           <td>
             <div class="item-info">
@@ -845,6 +848,7 @@
                 </div>
                 ${item.variant ? `<div class="item-variant">📐 ${item.variant}</div>` : ''}
                 ${item.note    ? `<div class="item-note">💬 ${item.note}</div>` : ''}
+                ${item.tierLabel ? `<div style="display:inline-block;margin-top:3px;background:rgba(43,190,200,.14);color:var(--teal-dark);font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:50px">${item.tierLabel}</div>` : ''}
                 <div style="font-size:.7rem;color:var(--gray-400);margin-top:2px">Ajouté le ${item.addedAt}</div>
               </div>
             </div>
@@ -852,14 +856,14 @@
           <td class="price-cell">${item.price}</td>
           <td>
             <div class="qty-ctrl">
-              <button class="qty-btn" onclick="pageUpdateQty('${item.cartId}', ${item.qty - 1})">−</button>
+              <button class="qty-btn" onclick="pageUpdateQty('${item.cartId}', ${item.qty - step})">−</button>
               <span class="qty-val">${item.qty}</span>
-              <button class="qty-btn" onclick="pageUpdateQty('${item.cartId}', ${item.qty + 1})">+</button>
+              <button class="qty-btn" onclick="pageUpdateQty('${item.cartId}', ${item.qty + step})">+</button>
             </div>
           </td>
           <td class="price-cell">${item.priceNum > 0 ? formatDT(item.priceNum * item.qty) : 'Sur devis'}</td>
           <td><button class="del-btn" onclick="pageRemove('${item.cartId}')" title="Supprimer">🗑️</button></td>
-        </tr>`).join('')}
+        </tr>`;}).join('')}
       </tbody>
     </table>`;
 
@@ -1022,7 +1026,7 @@
           ...order,
           items: order.items.map(i => ({
             name: i.name, code: i.code || i.productId || '', variant: i.variant || '', price: i.price,
-            priceNum: i.priceNum || 0, qty: i.qty, icon: i.icon || '📦'
+            priceNum: i.priceNum || 0, qty: i.qty, icon: i.icon || '📦', tierLabel: i.tierLabel || ''
           }))
         }).catch(e => console.warn('Firestore order:', e.message));
       }
@@ -1295,7 +1299,7 @@
       return `<tr>
         <td style="font-size:.72rem;font-weight:700;color:#94a3b8">${it.code||it.productId||'—'}</td>
         <td style="font-weight:600">${it.icon||'📦'} ${it.name||'—'}</td>
-        <td style="color:#64748b;font-size:.78rem">${it.variant||'—'}</td>
+        <td style="color:#64748b;font-size:.78rem">${it.variant||'—'}${it.tierLabel ? `<br><span style="color:#0E7A82;font-weight:700;font-size:.68rem">${it.tierLabel}</span>` : ''}</td>
         <td style="text-align:center;font-weight:700">${it.qty||1}</td>
         <td>${pu}</td>
         <td style="font-weight:700">${total}</td>
@@ -1362,7 +1366,7 @@
       return `<tr>
         <td style="font-size:.72rem;font-weight:700;color:#94a3b8">${it.code||it.productId||'—'}</td>
         <td style="font-weight:600">${it.icon||'📦'} ${it.name||'—'}</td>
-        <td style="color:#64748b;font-size:.78rem">${it.variant||'—'}</td>
+        <td style="color:#64748b;font-size:.78rem">${it.variant||'—'}${it.tierLabel ? `<br><span style="color:#0E7A82;font-weight:700;font-size:.68rem">${it.tierLabel}</span>` : ''}</td>
         <td style="text-align:center;font-weight:700">${it.qty||1}</td>
         <td>${pu}</td>
         <td style="font-weight:700">${total}</td>

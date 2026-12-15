@@ -364,57 +364,135 @@
     }
     .zoomable { cursor:zoom-in !important; }
 
-    /* ===== MODAL ===== */
-    .modal-overlay {
-      display:none; position:fixed; inset:0;
-      background:rgba(18,47,75,.7); z-index:1000;
-      backdrop-filter:blur(6px);
-      align-items:center; justify-content:center;
-      padding:16px;
+    /* ===== MODAL PRODUIT — identique à maquette/fenetre-produit.html ===== */
+    .lcf-icon { flex:none; display:inline-block; vertical-align:middle; }
+    .lcf-btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2); height:48px; padding:0 var(--space-5); border-radius:var(--radius-md); border:1.5px solid transparent; font:600 15px/20px var(--font-sans); text-decoration:none; cursor:pointer; transition:background .2s, border-color .2s, box-shadow .2s, transform .2s; white-space:nowrap; }
+    .lcf-btn:focus-visible { outline:3px solid var(--teal-500); outline-offset:2px; }
+    .lcf-btn--primary { background:var(--navy-700); color:var(--surface); }
+    .lcf-btn--primary:hover { background:var(--navy-500); }
+    .lcf-btn--whatsapp { background:var(--whatsapp); color:var(--surface); }
+    .lcf-btn--whatsapp:hover { filter:brightness(1.08); }
+    .lcf-btn--outline { background:var(--surface); color:var(--navy-700); border-color:var(--border); }
+    .lcf-btn--outline:hover { border-color:var(--navy-700); }
+    .lcf-btn--sm { height:38px; padding:0 var(--space-3); font-size:14px; border-radius:var(--radius-sm); }
+    .lcf-btn--icon { width:38px; padding:0; }
+    .lcf-btn[disabled] { background:var(--surface-alt); color:var(--ink-subtle); border-color:var(--border); cursor:not-allowed; }
+    .lcf-field { display:flex; flex-direction:column; gap:6px; }
+    .lcf-field label { font:600 13px/18px var(--font-sans); color:var(--navy-900); }
+    .lcf-input { height:44px; padding:0 var(--space-3); border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); font:400 15px/20px var(--font-sans); color:var(--navy-900); width:100%; box-sizing:border-box; }
+    .lcf-input:focus { outline:none; border-color:var(--teal-500); box-shadow:0 0 0 3px var(--teal-100); }
+
+    .pmo { display:none; position:fixed; inset:0; z-index:1000; background:rgba(18,47,75,.55); backdrop-filter:blur(6px); align-items:flex-start; justify-content:center; padding:32px 24px; overflow-y:auto; }
+    .pmo.open { display:flex; }
+    .pm { position:relative; width:100%; max-width:860px; background:var(--surface); border-radius:20px; box-shadow:0 40px 90px rgba(18,47,75,.35); overflow:hidden; font-family:var(--font-sans); color:var(--navy-900); }
+    .pm__bar { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); padding:14px 20px 14px 28px; border-bottom:1px solid var(--border); background:linear-gradient(90deg,#F4F9FC,var(--surface)); }
+    .pm__path { display:flex; align-items:center; gap:8px; font:500 13px/18px var(--font-sans); color:var(--ink-muted); }
+    .pm__path > svg:first-child { color:var(--teal-700); }
+    .pm__path b { color:var(--navy-900); font-weight:600; }
+    .pm__tools { display:flex; align-items:center; gap:8px; }
+    .pm__tool { display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 14px; border-radius:var(--radius-pill); border:1px solid var(--border); background:var(--surface); color:var(--navy-900); font:600 13px/1 var(--font-sans); cursor:pointer; }
+    .pm__close { width:40px; height:40px; border-radius:50%; border:0; background:var(--navy-900); color:#fff; display:grid; place-items:center; cursor:pointer; }
+    .pm__close:hover { background:var(--navy-700); }
+    .pm__grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-5); padding:var(--space-5) var(--space-6) var(--space-5); }
+    .pm__grid > * { min-width:0; }
+    .pm__gal { display:grid; grid-template-columns:64px 1fr; gap:var(--space-2); align-self:start; }
+    .pm__thumbs { display:grid; gap:8px; align-content:start; }
+    .pm__thumb { width:64px; height:64px; padding:5px; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:var(--surface); cursor:pointer; }
+    .pm__thumb img { width:100%; height:100%; object-fit:contain; display:block; }
+    .pm__thumb.is-on { border-color:var(--navy-700); box-shadow:0 0 0 3px var(--teal-100); }
+    .pm__main { position:relative; height:260px; border-radius:16px; background:radial-gradient(circle at 50% 45%,#fff 0 42%,#EDF3F8 80%); display:grid; place-items:center; padding:var(--space-4); overflow:hidden; }
+    .pm__main img { max-width:100%; max-height:100%; object-fit:contain; mix-blend-mode:multiply; cursor:zoom-in; }
+    .pm__badge { position:absolute; top:16px; left:16px; display:inline-flex; align-items:center; gap:6px; background:#E6F4EC; color:var(--success); font:600 12px/1 var(--font-sans); padding:7px 10px; border-radius:var(--radius-pill); }
+    .pm__badge.pm__badge--low { background:#FDF1E1; color:var(--warning); }
+    .pm__badge.pm__badge--out { background:#FBE9E9; color:var(--error); }
+    .pm__badge i { width:7px; height:7px; border-radius:50%; background:var(--success); }
+    .pm__badge--low i { background:var(--warning); } .pm__badge--out i { background:var(--error); }
+    .pm__zoom { position:absolute; right:16px; bottom:16px; width:40px; height:40px; border-radius:50%; border:0; background:var(--surface); color:var(--navy-700); box-shadow:var(--shadow-md); display:grid; place-items:center; cursor:pointer; }
+    .pm__cat { font:600 11px/15px var(--font-sans); letter-spacing:.08em; text-transform:uppercase; color:var(--teal-700); }
+    .pm__info h2 { font:700 22px/28px var(--font-sans); letter-spacing:-.01em; margin:4px 0 6px; }
+    .pm__meta { display:flex; flex-wrap:wrap; gap:6px; font:400 13px/18px var(--font-sans); color:var(--ink-muted); }
+    .pm__ref { font-weight:600; color:var(--navy-700); }
+    .pm__price { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; margin:var(--space-4) 0 var(--space-4); padding-bottom:var(--space-4); border-bottom:1px solid var(--border); }
+    .pm__price b { font:800 28px/32px var(--font-sans); color:var(--navy-900); letter-spacing:-.01em; }
+    .pm__price span { font:700 15px/1 var(--font-sans); color:var(--navy-900); }
+    .pm__price small { flex-basis:100%; font:400 12px/16px var(--font-sans); color:var(--ink-muted); }
+    .pm__price s { font:500 15px/1 var(--font-sans); color:var(--ink-subtle); }
+    .pm__promopct { display:inline-flex; align-items:center; background:var(--promo); color:#fff; font:700 11px/1 var(--font-sans); padding:4px 8px; border-radius:var(--radius-pill); }
+    .pm__colisage { font:400 12px/16px var(--font-sans); color:var(--ink-muted); margin:-6px 0 var(--space-3); }
+    .pm__tiers { border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; margin-bottom:var(--space-4); }
+    .pm__tiershead { display:flex; align-items:center; gap:7px; padding:9px 14px; background:var(--teal-100); color:var(--teal-700); font:600 13px/18px var(--font-sans); }
+    .pm__tiershead span { margin-left:auto; font-weight:400; font-size:11px; color:var(--ink-muted); }
+    .pm__tier { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 14px; border-top:1px solid var(--border); font:400 13px/18px var(--font-sans); transition:background .15s; }
+    .pm__tier em { font-style:normal; font:600 11px/1 var(--font-sans); color:var(--success); background:#E6F4EC; border-radius:var(--radius-pill); padding:4px 7px; margin-left:6px; }
+    .pm__tier b { font:700 14px/20px var(--font-sans); white-space:nowrap; }
+    .pm__tier.is-on { background:#F3FBFC; box-shadow:inset 3px 0 0 var(--teal-500); }
+    .pm__tier.is-on b { color:var(--teal-700); }
+    .pm__tiersnote { padding:9px 16px; border-top:1px solid var(--border); font:400 12px/16px var(--font-sans); color:var(--ink-muted); background:var(--surface-alt); }
+    .pm__lbl { display:flex; justify-content:space-between; font:600 13px/18px var(--font-sans); margin-bottom:var(--space-2); }
+    .pm__lbl span { font-weight:500; color:var(--ink-muted); font-size:12px; }
+    .pm__vars { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:var(--space-4); }
+    .pv { display:grid; grid-template-columns:26px 1fr auto; grid-template-areas:"sw txt price" "sw st st"; column-gap:8px; row-gap:3px; align-items:center; text-align:left; padding:9px 11px; border:1.5px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); font-family:var(--font-sans); color:var(--navy-900); transition:border-color .15s, box-shadow .15s; cursor:pointer; }
+    .pv:hover:not([disabled]) { border-color:var(--teal-500); }
+    .pv.is-on { border-color:var(--navy-700); box-shadow:0 0 0 3px var(--teal-100); background:#FAFDFE; }
+    .pv[disabled] { opacity:.55; cursor:not-allowed; background:var(--surface-alt); }
+    .pv[disabled] .pv__txt b { text-decoration:line-through; }
+    .pv__sw { grid-area:sw; width:24px; height:24px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12), 0 0 0 2px #fff, 0 0 0 3px var(--border); }
+    .pv__txt { grid-area:txt; display:flex; align-items:baseline; gap:5px; }
+    .pv__txt b { font:600 13px/18px var(--font-sans); }
+    .pv__txt small { font:400 11px/14px var(--font-sans); color:var(--ink-muted); }
+    .pv__price { grid-area:price; font:700 13px/18px var(--font-sans); white-space:nowrap; }
+    .pv__price small { font-size:10px; }
+    .pv__st { grid-area:st; display:inline-flex; align-items:center; gap:5px; font:600 11px/1 var(--font-sans); }
+    .pv__st i { width:6px; height:6px; border-radius:50%; }
+    .pv__st--ok { color:var(--success); } .pv__st--ok i { background:var(--success); }
+    .pv__st--low { color:var(--warning); } .pv__st--low i { background:var(--warning); }
+    .pv__st--out { color:var(--error); } .pv__st--out i { background:var(--error); }
+    .pm__buy { display:flex; gap:var(--space-2); margin-top:var(--space-4); }
+    .pm__qty { display:flex; align-items:center; height:44px; border:1.5px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; flex:none; }
+    .pm__qty button { width:38px; height:100%; border:0; background:var(--surface-alt); font:600 18px/1 var(--font-sans); color:var(--navy-900); cursor:pointer; }
+    .pm__qty button[disabled] { opacity:.4; cursor:not-allowed; }
+    .pm__qty input { width:44px; height:100%; border:0; text-align:center; font:700 14px/1 var(--font-sans); color:var(--navy-900); -moz-appearance:textfield; }
+    .pm__qty input::-webkit-inner-spin-button { -webkit-appearance:none; }
+    .pm__add { flex:1; height:44px; font-size:14px; }
+    .pm__total { display:flex; justify-content:flex-end; align-items:baseline; gap:7px; margin:8px 2px 10px; font:400 13px/18px var(--font-sans); color:var(--ink-muted); }
+    .pm__total b { font:700 16px/20px var(--font-sans); color:var(--navy-700); }
+    .pm__wa { width:100%; height:44px; font-size:14px; }
+    .pm__trust { display:flex; flex-wrap:wrap; gap:7px 16px; margin-top:var(--space-3); padding-top:var(--space-3); border-top:1px solid var(--border); font:500 12px/16px var(--font-sans); color:var(--ink-muted); }
+    .pm__trust span { display:inline-flex; align-items:center; gap:6px; } .pm__trust svg { color:var(--teal-700); }
+    .pm__rev { background:var(--surface-alt); padding:var(--space-5) var(--space-6) var(--space-6); border-top:1px solid var(--border); }
+    .pm__revhead { display:flex; align-items:center; flex-wrap:wrap; gap:9px 12px; margin-bottom:var(--space-3); }
+    .pm__revhead h3 { font:700 17px/24px var(--font-sans); margin:0; }
+    .pm__stars { display:inline-flex; gap:2px; color:var(--star); }
+    .pm__revnone { flex-basis:100%; font:400 13px/18px var(--font-sans); color:var(--ink-muted); }
+    .pm__similar { padding:0 var(--space-6) var(--space-6); background:var(--surface-alt); }
+    .pm__sticky { display:none; }
+    @media (max-width:900px) {
+      .pm__grid { grid-template-columns:1fr; gap:var(--space-5); padding:var(--space-5); }
     }
-    .modal-overlay.open { display:flex; }
-    .modal {
-      background:var(--white); border-radius:var(--radius-lg);
-      width:min(96vw, 1050px);
-      max-height:94vh; overflow-y:auto;
-      box-shadow:0 24px 80px rgba(0,0,0,.35);
-      animation:modalIn .22s ease;
-      display:flex; flex-direction:column;
-    }
-    @keyframes modalIn { from{transform:scale(.96);opacity:0} to{transform:scale(1);opacity:1} }
-    .modal-header {
-      background:linear-gradient(135deg,var(--navy-dark),var(--teal-dark));
-      padding:20px 28px;
-      display:flex; align-items:flex-start; justify-content:space-between;
-      color:var(--white);
-      flex-shrink:0;
-      border-radius:var(--radius-lg) var(--radius-lg) 0 0;
-    }
-    .modal-header h2 { font-family:'Poppins',sans-serif; font-size:1.25rem; font-weight:800; }
-    .modal-header p  { font-size:.82rem; color:rgba(255,255,255,.75); margin-top:3px; }
-    .modal-close { background:rgba(255,255,255,.15); border:none; color:var(--white); width:34px; height:34px; border-radius:8px; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:var(--transition); }
-    .modal-close:hover { background:rgba(255,255,255,.3); }
-    .modal-body { padding:0; flex:1; }
-    .modal-2col {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      min-height:0;
-    }
-    .modal-img-col {
-      padding:24px;
-      border-right:1px solid var(--gray-100);
-      display:flex; flex-direction:column; gap:10px;
-      background:var(--gray-50);
-    }
-    .modal-detail-col {
-      padding:24px 28px;
-      overflow-y:auto;
-      max-height:calc(94vh - 80px);
-    }
-    @media(max-width:680px){
-      .modal-2col { grid-template-columns:1fr; }
-      .modal-img-col { border-right:none; border-bottom:1px solid var(--gray-100); padding:16px; }
-      .modal-detail-col { max-height:none; padding:16px; }
+    @media (max-width:720px) {
+      .pmo { padding:0; }
+      .pm { border-radius:0; min-height:100%; padding-bottom:84px; }
+      .pm__bar { position:sticky; top:0; z-index:2; padding:10px 12px 10px 16px; background:var(--surface); }
+      .pm__path { font-size:12px; } .pm__path > svg:first-child { display:none; }
+      .pm__tool span { display:none; } .pm__tool { width:40px; padding:0; justify-content:center; }
+      .pm__grid { padding:var(--space-4); }
+      .pm__gal { grid-template-columns:1fr; }
+      .pm__thumbs { order:2; grid-auto-flow:column; justify-content:start; }
+      .pm__thumb { width:64px; height:64px; }
+      .pm__main { padding:var(--space-5); }
+      .pm__info h2 { font-size:26px; line-height:32px; }
+      .pm__price b { font-size:34px; line-height:38px; }
+      .pm__vars { grid-template-columns:1fr; }
+      .pm__trust { flex-direction:column; }
+      .pm__rev, .pm__similar { padding:var(--space-5) var(--space-4); }
+      .pm__sticky { display:flex; align-items:center; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:3; padding:12px 16px; background:var(--surface); box-shadow:0 -8px 24px rgba(18,47,75,.12); }
+      .pm__sticky div { margin-right:auto; display:grid; }
+      .pm__sticky small { font:400 12px/14px var(--font-sans); color:var(--ink-muted); }
+      .pm__sticky b { font:800 20px/24px var(--font-sans); }
+      .pm__wa2 { width:48px; height:48px; border-radius:var(--radius-md); background:var(--whatsapp); color:#fff !important; display:grid; place-items:center; }
+      .pm__sticky .lcf-btn { height:48px; }
+      .pm__buy .pm__add, .pm__wa { display:none; }
+      .pm__buy { margin-top:var(--space-4); } .pm__total { justify-content:flex-start; }
     }
 
     /* Variants table */
@@ -891,23 +969,24 @@
   </div>
 </div>
 
-<!-- ===== PRODUCT DETAIL MODAL ===== -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-  <div class="modal" id="modal">
-    <div class="modal-header">
-      <div>
-        <h2 id="modalTitle">—</h2>
-        <p id="modalSub">—</p>
+<!-- ===== PRODUCT DETAIL MODAL (identique a maquette/fenetre-produit.html) ===== -->
+<div class="pmo" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="pmTitle" onclick="closeModal(event)">
+  <div class="pm" id="modal" onclick="event.stopPropagation()">
+    <div class="pm__bar">
+      <nav class="pm__path" id="modalPath"></nav>
+      <div class="pm__tools">
+        <button class="pm__tool" onclick="shareArticle(_modalCurrentPid)"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>Partager</span></button>
+        <button class="pm__close" onclick="closeModalBtn()" aria-label="Fermer"><svg class="lcf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
-      <button class="modal-close" onclick="closeModalBtn()">✕</button>
     </div>
-    <div class="modal-body" id="modalBody"></div>
+    <div id="modalBody"></div>
   </div>
 </div>
 
 <div class="toast-container" id="toastContainer"></div>
 <script src="script.js"></script>
 <script src="pricing.js"></script>
+<script src="pricingTiers.js"></script>
 <script src="cart.js"></script>
 <!-- Firebase compat SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -1082,6 +1161,7 @@ function refreshAllStock() {
 let currentCat    = 'all';
 let viewMode      = 'grid';
 let showcaseTypeMap = {}; // { 'catId::itemId': {type:'promo'|'nouveaute'} } — chargé depuis home_showcase (admin)
+let _allProductPricing = {}; // { productId: pricingDoc } — chargé depuis product_pricing (dashboard "Prix pro & colisage")
 let pietSubFilter  = 'all';
 let pietSizeFilter = 'all';
 
@@ -2525,119 +2605,234 @@ function toolItemCard(tc, item, catIdx, itemIdx) {
 }
 
 /* ===== MODAL ===== */
+/* ===== FENÊTRE PRODUIT (openModal v8 — identique à maquette/fenetre-produit.html + prix pro dégressifs) ===== */
+let _pm = null;              // état de la fenêtre produit ouverte : {p, cat, catId, icon, pricing, selectedIdx, imgIdx, qty}
+let _modalCurrentPid = null; // pour le bouton "Partager" du bandeau
+
+function _pvSwatchColor(name) {
+  const n = String(name || '').trim().toLowerCase();
+  if (n.includes('or') || n.includes('gold'))            return '#D4AF37';
+  if (n.includes('fumé') || n.includes('fume'))          return '#6B6258';
+  if (n.includes('noir'))                                return '#1F2328';
+  if (n.includes('chrome') || n.includes('argent'))      return 'linear-gradient(135deg,#F2F4F6,#9AA5AD)';
+  if (n.includes('blanc'))                                return '#FFFFFF';
+  return '#C8CDD2';
+}
+
+/* "Gold — 12cm — 7,500 DT" -> {color:'Gold', dim:'12cm'} */
+function _modalVariantParts(v) {
+  const parts = String(v || '').split(' — ').map(s => s.trim());
+  return { color: parts[0] || '', dim: parts.length >= 3 ? parts[1] : '' };
+}
+
+/* Statut stock pour badge/puce — ne montre jamais un faux "en stock" (undefined/-1 -> pas d'indicateur) */
+function _modalStockInfo(stockId) {
+  const qty = (typeof Stock !== 'undefined') ? Stock.get(stockId) : undefined;
+  if (qty === undefined || qty === -1) return null;
+  if (qty === 0) return { cls: 'out', label: 'Rupture de stock', disabled: true };
+  if (qty <= 5)  return { cls: 'low', label: 'Stock limité', disabled: false };
+  return { cls: 'ok', label: 'En stock', disabled: false };
+}
+
 function openModal(pid, catId) {
   let cat = catalogue[catId];
   if (cat && !cat.products && cat.parent) { catId = cat.parent; cat = catalogue[catId]; }
   if (!cat || !cat.products) return;
   const p = cat.products.find(x => x.id === pid);
   if (!p) return;
-  const icon     = cat.icon || '📦';
-  const iconSvg  = catIconSvg(catId);
-  const priceNum = parseFloat((p.price||'').replace(/[^\d.]/g,'')) || 0;
-  const hasMultipleVariants = p.variants && p.variants.length > 1;
 
-  document.getElementById('modalTitle').textContent = p.name;
-  document.getElementById('modalSub').textContent   = cat.label;
+  _pm = {
+    p, cat, catId,
+    icon: cat.icon || '📦',
+    pricing: _allProductPricing[p.id] || null,
+    selectedIdx: 0,
+    imgIdx: 0,
+    qty: 1,
+  };
+  _modalCurrentPid = p.id;
+  const colisage = _pm.pricing && _pm.pricing.colisage;
+  if (colisage && window.PricingTiers) _pm.qty = PricingTiers.clampQtyToColisage(1, colisage);
+
+  renderModalBody();
+  document.getElementById('modalOverlay').classList.add('open');
+  if (window.Stock) {
+    Stock.refreshAll();
+    Stock.loadAll().then(() => { if (_pm && _pm.p.id === p.id) renderModalBody(); });
+  }
+  loadProductReviews(p.id, p.name);
+}
+
+function renderModalBody() {
+  if (!_pm) return;
+  const { p, cat, catId, icon } = _pm;
+  const variants = (p.variants && p.variants.length) ? p.variants : [p.price];
+  const hasMultipleVariants = variants.length > 1;
+  if (_pm.selectedIdx >= variants.length) _pm.selectedIdx = 0;
+  const curVariant = variants[_pm.selectedIdx];
+  const vParts = _modalVariantParts(curVariant);
+
+  const curVPrice = extractVariantPrice(curVariant);
+  const baseVariantPriceNum = curVPrice
+    ? parseFloat(curVPrice.replace(/[^\d.,]/g, '').replace(',', '.'))
+    : (parseFloat((p.price || '').replace(/[^\d.]/g, '')) || 0);
+
   const isPromo = !!p.promo;
-  const hasFlatOldPrice = isPromo && p.oldPrice;
-  const galleryHTML = p.img ? `
-    <div class="modal-img-col">
-      <div style="flex:1;background:#fff;border-radius:var(--radius);overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:280px;max-height:420px;border:1px solid var(--gray-100);position:relative">
-        ${isPromo ? `<div class="promo-ribbon">Promo</div>` : ''}
-        <img id="modal-main-img" src="${p.img}" alt="${p.name}" class="zoomable" onclick="openLightbox(this.src,this.alt)" style="max-width:100%;max-height:420px;object-fit:contain;display:block">
-        ${p.video ? `<button onclick="event.stopPropagation();openVideoModal('${p.video}')" style="position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:6px;background:rgba(18,47,75,.85);color:#fff;border:none;border-radius:50px;padding:7px 14px;font-family:'Poppins',sans-serif;font-size:.76rem;font-weight:700;cursor:pointer;z-index:2">${SVG.film.replace('width="18" height="18"','width="13" height="13"')} Voir la vidéo</button>` : ''}
+  const vOldPrice = isPromo ? (p.oldPrices ? p.oldPrices[vParts.color] : p.oldPrice) : null;
+  let promoPct = 0;
+  if (vOldPrice) {
+    const oldNum = parsePriceStr(vOldPrice) || parseFloat(String(vOldPrice).replace(/[^\d.,]/g, '').replace(',', '.'));
+    if (oldNum > 0) promoPct = Math.round((1 - baseVariantPriceNum / oldNum) * 100);
+  }
+
+  const pricing  = _pm.pricing;
+  const colisage = pricing ? pricing.colisage : null;
+  if (window.PricingTiers) _pm.qty = PricingTiers.clampQtyToColisage(_pm.qty, colisage);
+  const step = window.PricingTiers ? PricingTiers.colisageStep(colisage) : 1;
+
+  const tier      = window.PricingTiers ? PricingTiers.computeTierUnitPrice(baseVariantPriceNum, pricing, _pm.qty, curVariant) : { unitPrice: baseVariantPriceNum, label: '', isDiscounted: false };
+  const unitPrice = tier.unitPrice;
+  const total     = unitPrice * _pm.qty;
+  const tierRows  = window.PricingTiers ? PricingTiers.buildTierTable(baseVariantPriceNum, pricing, _pm.qty, curVariant) : [];
+  const showTiers = !!(pricing && pricing.paliersActifs && tierRows.length > 1);
+
+  const galleryImgs = (p.gallery && p.gallery.length) ? p.gallery : (p.img ? [p.img] : []);
+  if (_pm.imgIdx >= galleryImgs.length) _pm.imgIdx = 0;
+  const mainImg = galleryImgs[_pm.imgIdx] || p.img || '';
+
+  const stockId   = hasMultipleVariants ? `${p.id}-v${_pm.selectedIdx}` : p.id;
+  const mainStock = _modalStockInfo(stockId);
+  const canOrder  = p.price !== 'En arrivage';
+
+  document.getElementById('modalPath').innerHTML = `
+    ${SVG.home.replace('width="18" height="18"', 'width="14" height="14"')}
+    <span>${cat.label}</span>
+    ${SVG.chevRight}
+    <b>${p.name}</b>`;
+
+  const galHTML = mainImg ? `
+    <div class="pm__gal"${galleryImgs.length > 1 ? '' : ' style="grid-template-columns:1fr"'}>
+      ${galleryImgs.length > 1 ? `
+      <div class="pm__thumbs">
+        ${galleryImgs.map((src, i) => `<button type="button" class="pm__thumb${i === _pm.imgIdx ? ' is-on' : ''}" onclick="selectModalImg(${i})"><img src="${src}" alt="${p.name}"></button>`).join('')}
+      </div>` : ''}
+      <div class="pm__main">
+        ${mainStock ? `<span class="pm__badge${mainStock.cls !== 'ok' ? ' pm__badge--' + mainStock.cls : ''}"><i></i>${mainStock.label}</span>` : ''}
+        <img src="${mainImg}" alt="${p.name}" onclick="openLightbox(this.src,this.alt)">
+        <button type="button" class="pm__zoom" title="Zoomer" onclick="openLightbox('${mainImg}','${p.name.replace(/'/g, "\\'")}')">
+          <svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+        </button>
+        ${p.video ? `<button type="button" onclick="event.stopPropagation();openVideoModal('${p.video}')" style="position:absolute;bottom:16px;left:16px;display:flex;align-items:center;gap:6px;background:rgba(18,47,75,.85);color:#fff;border:none;border-radius:50px;padding:7px 14px;font-family:var(--font-sans);font-size:.76rem;font-weight:700;cursor:pointer;z-index:2">${SVG.film.replace('width="18" height="18"', 'width="13" height="13"')} Voir la vidéo</button>` : ''}
       </div>
-      ${p.gallery && p.gallery.length > 1 ? `
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <img src="${p.gallery[0]}" alt="Photo produit" onclick="switchModalImg(this)" class="zoomable" title="Photo produit" style="width:80px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2.5px solid var(--teal);transition:.2s">
-        ${p.gallery.slice(1).map(src=>`<img src="${src}" alt="Exemple d'utilisation" onclick="switchModalImg(this)" class="zoomable" title="Exemple d'utilisation" style="width:80px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2.5px solid var(--gray-200);transition:.2s">`).join('')}
-      </div>
-      <div style="font-size:.7rem;color:var(--gray-400)">Cliquer miniature = changer vue &nbsp;·&nbsp; Grande image = zoomer</div>
-      ` : '<div style="font-size:.7rem;color:var(--gray-400);text-align:center">Cliquez sur l\'image pour zoomer</div>'}
     </div>` : '';
 
-  const detailHTML = `
-    <div class="${p.img ? 'modal-detail-col' : ''}" style="${!p.img ? 'padding:24px 28px' : ''}">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--gray-100)">
-        <span style="color:var(--teal-dark)">${iconSvg.replace('width="18" height="18"','width="34" height="34"')}</span>
-        <div>
-          <div style="font-size:.74rem;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.08em;font-weight:700">${cat.label}</div>
-          <div style="font-size:1.1rem;font-weight:800;color:var(--navy-dark);line-height:1.2">${p.name}</div>
-          <div style="font-size:.83rem;color:var(--gray-600);margin-top:3px">${p.desc}</div>
-          ${hasFlatOldPrice ? `<div style="margin-top:6px;display:flex;align-items:center;gap:8px">
-            <span style="font-size:.8rem;color:#94a3b8;text-decoration:line-through">${p.oldPrice}</span>
-            <span style="font-size:.95rem;font-weight:800;color:#e53e3e">${p.price}</span>
-            <span style="background:#e53e3e;color:#fff;font-size:.62rem;font-weight:800;padding:2px 8px;border-radius:50px">PROMO</span>
-          </div>` : isPromo ? `<div style="margin-top:6px">
-            <span style="background:#e53e3e;color:#fff;font-size:.62rem;font-weight:800;padding:2px 8px;border-radius:50px">PROMO — prix par coloris ci-dessous</span>
-          </div>` : ''}
-        </div>
+  const tiersHTML = showTiers ? `
+    <div class="pm__tiers">
+      <div class="pm__tiershead">${SVG.sparkle.replace('width="18" height="18"', 'width="15" height="15"')} Prix professionnels dégressifs <span>selon la quantité</span></div>
+      ${tierRows.map(r => `
+        <div class="pm__tier${r.isActive ? ' is-on' : ''}">
+          <span>${r.label}${r.pct > 0 ? `<em>-${r.pct} %</em>` : ''}</span>
+          <b>${formatDT(r.unitPrice)}</b>
+        </div>`).join('')}
+      <div class="pm__tiersnote">Prix par pièce pour le coloris choisi. La remise s'applique automatiquement au panier.</div>
+    </div>` : '';
+
+  const colisageHTML = colisage ? `<div class="pm__colisage">${PricingTiers.colisageLabel(colisage)}</div>` : '';
+
+  const varsHTML = hasMultipleVariants ? `
+    <div class="pm__lbl">Coloris &amp; variante <span>${variants.length} options</span></div>
+    <div class="pm__vars">
+      ${variants.map((v, i) => {
+        const parts   = _modalVariantParts(v);
+        const vPrice  = extractVariantPrice(v);
+        const vSt     = _modalStockInfo(`${p.id}-v${i}`);
+        const disabled = vSt && vSt.disabled;
+        return `
+        <button type="button" class="pv${i === _pm.selectedIdx ? ' is-on' : ''}" ${disabled ? 'disabled' : ''} onclick="${disabled ? '' : `selectModalVariant(${i})`}">
+          <span class="pv__sw" style="background:${_pvSwatchColor(parts.color)}"></span>
+          <span class="pv__txt"><b>${parts.color}</b>${parts.dim ? `<small>${parts.dim}</small>` : ''}</span>
+          <span class="pv__price">${vPrice || 'Sur devis'}</span>
+          ${vSt ? `<span class="pv__st pv__st--${vSt.cls}"><i></i>${vSt.label}</span>` : ''}
+        </button>`;
+      }).join('')}
+    </div>` : '';
+
+  const infoHTML = `
+    <div class="pm__info">
+      <div class="pm__cat">${cat.label}</div>
+      <h2 id="pmTitle">${p.name}</h2>
+      <div class="pm__meta"><span class="pm__ref">Réf. ${p.id}</span><span>${p.desc || ''}</span></div>
+
+      <div class="pm__price">
+        ${vOldPrice ? `<s>${vOldPrice}</s>` : ''}
+        <b>${formatDT(unitPrice)}</b>
+        ${promoPct > 0 ? `<span class="pm__promopct">-${promoPct}%</span>` : ''}
+        <small>Prix TTC à l'unité${tier.isDiscounted ? ' · ' + tier.label : ''}</small>
       </div>
+      ${colisageHTML}
+      ${tiersHTML}
+      ${varsHTML}
 
-      <div style="display:flex;gap:14px;align-items:end;margin-bottom:20px;flex-wrap:wrap">
-        <div style="flex:1;min-width:150px">
-          <label style="font-size:.76rem;font-weight:700;color:var(--gray-700);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Variante</label>
-          <select id="modalVariant" onchange="updateModalVariantPrice()" style="width:100%;padding:10px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.85rem;outline:none;background:#fff">
-            ${(p.variants||[p.price]).map(v=>`<option value="${v}">${v}</option>`).join('')}
-          </select>
-          <div id="modalVariantPriceTag" style="margin-top:6px;font-size:.88rem;font-weight:800;color:var(--teal-dark)"></div>
+      <div class="pm__buy">
+        <div class="pm__qty">
+          <button type="button" ${_pm.qty - step < (colisage && colisage.minimum ? colisage.minimum : 1) ? 'disabled' : ''} onclick="changeModalQty(${-step})">−</button>
+          <input type="number" value="${_pm.qty}" min="1" onchange="setModalQty(this.value)">
+          <button type="button" onclick="changeModalQty(${step})">+</button>
         </div>
-        <div style="width:110px">
-          <label style="font-size:.76rem;font-weight:700;color:var(--gray-700);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Quantité</label>
-          <div style="display:flex;align-items:center;border:1.5px solid var(--gray-200);border-radius:var(--radius);overflow:hidden;background:#fff">
-            <button onclick="document.getElementById('modalQty').value=Math.max(1,+document.getElementById('modalQty').value-1)" style="width:36px;height:40px;background:var(--gray-50);border:none;cursor:pointer;font-size:1.1rem;border-right:1px solid var(--gray-200)">−</button>
-            <input type="number" id="modalQty" value="1" min="1" style="width:38px;height:40px;text-align:center;border:none;font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:700;outline:none">
-            <button onclick="document.getElementById('modalQty').value=+document.getElementById('modalQty').value+1" style="width:36px;height:40px;background:var(--gray-50);border:none;cursor:pointer;font-size:1.1rem;border-left:1px solid var(--gray-200)">+</button>
-          </div>
-        </div>
+        ${canOrder
+          ? `<button type="button" class="lcf-btn lcf-btn--primary pm__add" ${mainStock && mainStock.disabled ? 'disabled' : ''} onclick="addToCartFromModal()">${SVG.cart} Ajouter au panier</button>`
+          : `<button type="button" class="lcf-btn lcf-btn--primary pm__add" disabled>${SVG.truck.replace('width="18" height="18"', 'width="16" height="16"')} Bientôt disponible</button>`}
       </div>
-
-      <h4 style="font-size:.75rem;font-weight:700;color:var(--gray-500);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em">Variantes & Prix</h4>
-      <table class="var-table" style="margin-bottom:22px">
-        <thead><tr><th>Variante</th><th>Prix</th><th>Stock</th></tr></thead>
-        <tbody>
-          ${(p.variants||[p.price]).map((v, vIdx) => {
-            const vPrice = extractVariantPrice(v) || (p.price !== 'À confirmer' && p.price !== 'Sur devis' ? p.price : null);
-            const varStockId = hasMultipleVariants ? `${p.id}-v${vIdx}` : p.id;
-            const vLabel = v.split(' — ')[0].trim();
-            const vOldPrice = isPromo && p.oldPrices ? p.oldPrices[vLabel] : null;
-            const priceCell = vOldPrice
-              ? `<div style="display:flex;flex-direction:column;line-height:1.3"><span style="color:#94a3b8;text-decoration:line-through;font-size:.68rem">${vOldPrice}</span><span style="color:#e53e3e;font-weight:800">${vPrice}</span></div>`
-              : (vPrice ? vPrice : '<span style="color:var(--gray-400);font-style:italic">Sur devis</span>');
-            return `
-            <tr onclick="document.getElementById('modalVariant').value='${v}';updateModalVariantPrice()" style="cursor:pointer">
-              <td style="font-weight:500">${v}</td>
-              <td class="price-cell">${priceCell}</td>
-              <td><div class="stock-wrap" data-stock-id="${varStockId}" style="display:inline-flex;align-items:center;gap:4px"></div></td>
-            </tr>`;
-          }).join('')}
-        </tbody>
-      </table>
-
-      <div style="display:flex;gap:10px">
-        ${p.price === 'En arrivage'
-          ? `<button class="btn btn-primary" disabled style="flex:1;justify-content:center;padding:13px;opacity:.5;cursor:not-allowed">${SVG.truck.replace('width="18" height="18"','width="15" height="15"')} Bientôt disponible</button>`
-          : `<button class="btn btn-primary" style="flex:1;justify-content:center;padding:13px" onclick="addToCartFromModal('${p.id}','${catId}','${p.name.replace(/'/g,"\\'")}','${p.price}',${priceNum},'${icon}')">
-          ${SVG.cart} Ajouter au Panier
-        </button>`}
-        <button class="btn btn-outline-navy" style="padding:13px 16px" title="Copier le lien de cet article" onclick="shareArticle('${p.id}')">${SVG.link.replace('width="18" height="18"','width="15" height="15"')} Partager</button>
-        <button class="btn btn-outline-navy" style="padding:13px 20px" onclick="closeModalBtn()">Fermer</button>
+      <div class="pm__total">Total <b>${formatDT(total)}</b></div>
+      <a class="lcf-btn lcf-btn--whatsapp pm__wa" target="_blank" rel="noopener" href="https://wa.me/?text=${_modalWaMessage()}">
+        <svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.82L2 22l5.4-1.36a9.82 9.82 0 0 0 4.64 1.18h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2m0 18.04h-.01a8.1 8.1 0 0 1-4.14-1.14l-.3-.18-3.08.8.82-3-.19-.31a8.09 8.09 0 0 1-1.24-4.3c0-4.48 3.65-8.13 8.14-8.13 2.17 0 4.21.85 5.75 2.39a8.07 8.07 0 0 1 2.38 5.75c0 4.49-3.65 8.12-8.13 8.12m4.46-6.08c-.24-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.17.24-.63.8-.77.96-.14.17-.28.19-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.17.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42-.14-.01-.3-.01-.46-.01-.17 0-.43.06-.66.3-.22.24-.86.84-.86 2.06 0 1.21.88 2.38 1 2.55.12.17 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.45-.59 1.65-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28"/></svg>
+        Commander sur WhatsApp
+      </a>
+      <div class="pm__trust">
+        <span>${SVG.truck.replace('width="18" height="18"', 'width="15" height="15"')} Livraison rapide</span>
+        <span>${SVG.check.replace('width="18" height="18"', 'width="15" height="15"')} Paiement à la livraison</span>
+        <span>${SVG.check.replace('width="18" height="18"', 'width="15" height="15"')} Retour sous 7 jours</span>
       </div>
     </div>`;
 
+  const reviewsHTML = `<div class="pm__rev" id="reviewsSection-${p.id}">Chargement des avis…</div>`;
   const similarHTML = similarProductsHTML(p, cat, catId);
-  const reviewsHTML = `<div id="reviewsSection-${p.id}" style="padding:20px 28px 24px;border-top:1px solid var(--gray-100)">Chargement des avis…</div>`;
-  document.getElementById('modalBody').innerHTML = (p.img
-    ? `<div class="modal-2col">${galleryHTML}${detailHTML}</div>`
-    : detailHTML) + reviewsHTML + similarHTML;
-  document.getElementById('modalOverlay').classList.add('open');
-  updateModalVariantPrice();
-  // Recharger le stock depuis Firebase pour avoir les dernières données
-  if (window.Stock) {
-    Stock.refreshAll(); // affichage immédiat avec données locales
-    Stock.loadAll();    // puis rechargement depuis Firebase → refreshAll() appelé automatiquement après
-  }
-  loadProductReviews(p.id, p.name);
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="pm__grid"${mainImg ? '' : ' style="grid-template-columns:1fr"'}>${galHTML}${infoHTML}</div>
+    ${reviewsHTML}
+    ${similarHTML}
+    <div class="pm__sticky">
+      <div><small>Total</small><b>${formatDT(total)}</b></div>
+      <a class="lcf-btn lcf-btn--whatsapp pm__wa2" target="_blank" rel="noopener" href="https://wa.me/?text=${_modalWaMessage()}" aria-label="Commander sur WhatsApp">
+        <svg class="lcf-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.82L2 22l5.4-1.36a9.82 9.82 0 0 0 4.64 1.18h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2"/></svg>
+      </a>
+      ${canOrder ? `<button type="button" class="lcf-btn lcf-btn--primary" ${mainStock && mainStock.disabled ? 'disabled' : ''} onclick="addToCartFromModal()">Ajouter</button>` : ''}
+    </div>`;
+}
+
+function selectModalVariant(i) { if (!_pm) return; _pm.selectedIdx = i; renderModalBody(); }
+function selectModalImg(i)     { if (!_pm) return; _pm.imgIdx = i; renderModalBody(); }
+function changeModalQty(delta) { if (!_pm) return; setModalQty(_pm.qty + delta); }
+function setModalQty(val) {
+  if (!_pm) return;
+  const colisage = _pm.pricing ? _pm.pricing.colisage : null;
+  _pm.qty = window.PricingTiers ? PricingTiers.clampQtyToColisage(val, colisage) : Math.max(1, parseInt(val) || 1);
+  renderModalBody();
+}
+
+function _modalWaMessage() {
+  if (!_pm) return '';
+  const { p } = _pm;
+  const variants = (p.variants && p.variants.length) ? p.variants : [p.price];
+  const curVariant = variants[_pm.selectedIdx];
+  const parts = _modalVariantParts(curVariant);
+  const lines = [
+    `Bonjour, je souhaite commander :`,
+    `${p.name} (Réf. ${p.id})`,
+    parts.color ? `Coloris : ${parts.color}${parts.dim ? ' — ' + parts.dim : ''}` : '',
+    `Quantité : ${_pm.qty}`,
+  ].filter(Boolean);
+  return encodeURIComponent(lines.join('\n'));
 }
 
 /* ── Avis clients (affichage + formulaire, modérés par l'admin) ── */
@@ -2656,16 +2851,18 @@ function renderReviewsSection(pid, pname, reviews) {
   const avg = reviews.length ? (reviews.reduce((s,r)=>s+(r.rating||0),0) / reviews.length) : 0;
 
   box.innerHTML = `
-    <h4 style="font-size:.78rem;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px">
-      Avis clients ${reviews.length ? `— ${avg.toFixed(1)}/5 (${reviews.length} avis)` : ''}
-    </h4>
+    <div class="pm__revhead">
+      <h3>Avis clients</h3>
+      <span class="pm__stars">${starsRow(Math.round(avg), 16)}</span>
+      ${!reviews.length ? `<span class="pm__revnone">Aucun avis pour le moment. Soyez le premier à donner votre avis !</span>` : `<span style="font-size:.82rem;color:var(--ink-muted)">${avg.toFixed(1)}/5 (${reviews.length} avis)</span>`}
+    </div>
     ${reviews.length ? `<div style="margin-bottom:16px">${reviews.map(r => `
-      <div style="padding:10px 0;border-bottom:1px solid var(--gray-100)">
-        <div style="font-size:.85rem;font-weight:700;color:var(--navy-dark)">${starsRow(r.rating,14)} <span style="color:var(--gray-500);font-weight:600;margin-left:4px">${r.clientName||'Client'}</span></div>
-        ${r.comment ? `<div style="font-size:.82rem;color:var(--gray-700);margin-top:3px">${r.comment}</div>` : ''}
-      </div>`).join('')}</div>` : `<p style="font-size:.82rem;color:var(--gray-400);margin-bottom:14px">Aucun avis pour le moment — soyez le premier à donner votre avis !</p>`}
+      <div style="padding:10px 0;border-bottom:1px solid var(--border)">
+        <div style="font-size:.85rem;font-weight:700;color:var(--navy-900)">${starsRow(r.rating,14)} <span style="color:var(--ink-muted);font-weight:600;margin-left:4px">${r.clientName||'Client'}</span></div>
+        ${r.comment ? `<div style="font-size:.82rem;color:var(--navy-700);margin-top:3px">${r.comment}</div>` : ''}
+      </div>`).join('')}</div>` : ''}
 
-    <div style="margin-top:14px;padding:16px;background:var(--gray-50);border:1.5px solid var(--gray-100);border-radius:12px">
+    <div style="margin-top:14px;padding:16px;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)">
       <div style="font-size:.85rem;font-weight:800;color:var(--navy-dark);margin-bottom:10px">Donnez votre avis sur cet article</div>
       <input id="revName-${pid}" placeholder="Votre nom" style="width:100%;box-sizing:border-box;margin-bottom:8px;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:'Poppins',sans-serif;font-size:.83rem;outline:none">
       <div style="font-size:.76rem;color:var(--gray-500);margin-bottom:4px">Votre note :</div>
@@ -2723,16 +2920,16 @@ function similarProductsHTML(p, cat, catId) {
   const similar = pool.slice(0, 4);
   if (!similar.length) return '';
   return `
-  <div style="padding:20px 28px 24px;border-top:1px solid var(--gray-100);margin-top:4px">
-    <h4 style="font-size:.78rem;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;display:flex;align-items:center;gap:6px">${SVG.sparkle.replace('width="18" height="18"','width="14" height="14"')} Vous pourriez aussi aimer</h4>
+  <div class="pm__similar">
+    <h4 style="font-size:.78rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;padding-top:20px;display:flex;align-items:center;gap:6px">${SVG.sparkle.replace('width="18" height="18"','width="14" height="14"')} Vous pourriez aussi aimer</h4>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px">
       ${similar.map(s => `
-        <div onclick="openModal('${s.id}','${catId}')" style="cursor:pointer;border:1px solid var(--gray-100);border-radius:10px;padding:8px;text-align:center;transition:.2s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--gray-100)'">
-          <div style="width:100%;height:60px;background:var(--gray-50);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:6px">
-            ${s.img ? `<img src="${s.img}" style="width:100%;height:100%;object-fit:contain">` : `<span style="color:var(--gray-300)">${catIconSvg(catId).replace('width="18" height="18"','width="26" height="26"')}</span>`}
+        <div onclick="openModal('${s.id}','${catId}')" style="cursor:pointer;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:8px;text-align:center;transition:.2s" onmouseover="this.style.borderColor='var(--teal-500)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="width:100%;height:60px;background:var(--surface-alt);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:6px">
+            ${s.img ? `<img src="${s.img}" style="width:100%;height:100%;object-fit:contain">` : `<span style="color:var(--ink-subtle)">${catIconSvg(catId).replace('width="18" height="18"','width="26" height="26"')}</span>`}
           </div>
-          <div style="font-size:.7rem;font-weight:700;color:var(--navy-dark);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.name}</div>
-          <div style="font-size:.68rem;color:var(--teal-dark);font-weight:700;margin-top:2px">${s.price}</div>
+          <div style="font-size:.7rem;font-weight:700;color:var(--navy-900);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.name}</div>
+          <div style="font-size:.68rem;color:var(--teal-700);font-weight:700;margin-top:2px">${s.price}</div>
         </div>`).join('')}
     </div>
   </div>`;
@@ -2744,31 +2941,29 @@ function extractVariantPrice(v) {
   return m ? (m[1] + ' ' + m[2].toUpperCase()) : null;
 }
 
-/* ── Met à jour le prix affiché selon la variante choisie dans la modale ── */
-function updateModalVariantPrice() {
-  const sel = document.getElementById('modalVariant');
-  const tag = document.getElementById('modalVariantPriceTag');
-  if (!sel || !tag) return;
-  const vPrice = extractVariantPrice(sel.value);
-  tag.textContent = vPrice ? vPrice : '';
-}
-
-function addToCartFromModal(pid, catId, name, price, priceNum, icon) {
-  const variant = document.getElementById('modalVariant')?.value || '';
-  const qty     = parseInt(document.getElementById('modalQty')?.value || 1);
-  const vPrice  = extractVariantPrice(variant);
-  const finalPrice    = vPrice || price;
-  const finalPriceNum = vPrice ? parseFloat(vPrice.replace(/[^\d.,]/g,'').replace(',','.')) : priceNum;
-
-  let cat = catalogue[catId];
-  if (cat && !cat.products && cat.parent) cat = catalogue[cat.parent];
-  const p = cat && cat.products ? cat.products.find(x => x.id === pid) : null;
-  const hasMultipleVariants = p && p.variants && p.variants.length > 1;
-  const vIdx = hasMultipleVariants ? p.variants.indexOf(variant) : -1;
-  const stockId = hasMultipleVariants && vIdx > -1 ? `${pid}-v${vIdx}` : pid;
+/* ── Ajoute au panier l'article/variante/quantité actuellement affichés dans la fenêtre produit ── */
+function addToCartFromModal() {
+  if (!_pm) return;
+  const { p, catId, icon, pricing } = _pm;
+  const variants = (p.variants && p.variants.length) ? p.variants : [p.price];
+  const hasMultipleVariants = variants.length > 1;
+  const idx     = _pm.selectedIdx;
+  const variant = variants[idx];
+  const stockId = hasMultipleVariants ? `${p.id}-v${idx}` : p.id;
   if (blockIfOutOfStock(stockId)) return;
 
-  Cart.add({ productId:pid, catId, name, variant, price:finalPrice, priceNum:finalPriceNum, qty, icon });
+  const vPrice = extractVariantPrice(variant);
+  const basePriceNum = vPrice
+    ? parseFloat(vPrice.replace(/[^\d.,]/g, '').replace(',', '.'))
+    : (parseFloat((p.price || '').replace(/[^\d.]/g, '')) || 0);
+  const colisage = pricing ? pricing.colisage : null;
+  const qty = window.PricingTiers ? PricingTiers.clampQtyToColisage(_pm.qty, colisage) : Math.max(1, _pm.qty);
+
+  Cart.add({
+    productId: p.id, code: p.id, catId, name: p.name, variant,
+    price: vPrice || p.price, priceNum: basePriceNum, basePriceNum,
+    tiers: pricing, colisage, qty, icon,
+  });
   closeModalBtn();
 }
 
@@ -2974,17 +3169,6 @@ function shareArticle(pid) {
 }
 
 /* ===== GALERIE MODAL ===== */
-function switchModalImg(thumb) {
-  const main = document.getElementById('modal-main-img');
-  if (!main) return;
-  main.src = thumb.src;
-  main.alt = thumb.alt;
-  const row = thumb.parentElement;
-  row.querySelectorAll('img').forEach(t => {
-    t.style.borderColor = (t === thumb) ? 'var(--teal)' : 'var(--gray-200)';
-  });
-}
-
 /* ===== LIGHTBOX ===== */
 function openLightbox(src, alt) {
   document.getElementById('lb-img').src = src;
@@ -3514,6 +3698,7 @@ function initCatalogue() {
     loadAdminArticles(),
     window.PricingShared ? window.PricingShared.loadPriceOverrides(db).then(ov => window.PricingShared.applyPriceOverrides(catalogue, ov, typeof toolCategories !== 'undefined' ? toolCategories : [])) : Promise.resolve(),
     (typeof db !== 'undefined' && window.ShowcaseShared) ? window.ShowcaseShared.loadShowcaseEntries(db).then(map => { showcaseTypeMap = map; }) : Promise.resolve(),
+    window.PricingTiers ? window.PricingTiers.loadAllProductPricing(db).then(map => { _allProductPricing = map; }) : Promise.resolve(),
   ]).then(start).catch(start);
   setTimeout(start, 2500);
 })();
@@ -3523,7 +3708,7 @@ function initCatalogue() {
 /* ===== PRINT MODE ===== */
 @media print {
   #topBanner, .cat-navbar, .cat-sidebar, .filter-bar, #fabWa, #backToTop,
-  .modal-overlay, #lb-overlay, .toast-container, .add-btn, .stock-edit-btn,
+  #modalOverlay, #lb-overlay, .toast-container, .add-btn, .stock-edit-btn,
   .view-toggle, .sort-select, #printBtn { display:none !important; }
   body { background:#fff !important; }
   .cat-layout { display:block !important; }

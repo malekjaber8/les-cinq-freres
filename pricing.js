@@ -153,6 +153,31 @@ function applyPriceOverrides(cat, overrides, tools) {
   });
 }
 
+/* Parcourt le catalogue et retourne une liste à plat d'un élément PAR PRODUIT (pas par variante),
+   pour l'onglet admin "Prix pro & colisage" — product_pricing est indexé par p.id (= p.code pour
+   les admin_products après fusion), pas par variante. `tools` = toolCategories (hors de `cat`). */
+function flattenPricingProducts(cat, tools) {
+  const out = [];
+  (tools || []).forEach(tc => {
+    (tc.items || []).forEach(it => {
+      out.push({ id: it.code, catId: 'outils', catLabel: 'Outils de Tapisserie', group: tc.name, name: it.name, img: it.img || null, basePrice: parsePriceStr(it.price), variantLabels: [] });
+    });
+  });
+  Object.entries(cat).forEach(([catId, c]) => {
+    if (Array.isArray(c.products)) {
+      c.products.forEach(p => {
+        const variants = (p.variants && p.variants.length) ? p.variants : null;
+        const variantLabels = variants ? [...new Set(variants.map(v => String(v).split(' — ')[0].trim()))] : [];
+        out.push({
+          id: p.id, catId, catLabel: c.label || catId, group: p.name, name: p.name,
+          img: p.img || null, basePrice: parsePriceStr(p.price), variantLabels,
+        });
+      });
+    }
+  });
+  return out;
+}
+
 /* Charge la collection Firestore "price_overrides" -> {key: prix(number)} */
 function loadPriceOverrides(db) {
   if (typeof db === 'undefined' || !db) return Promise.resolve({});
@@ -179,7 +204,7 @@ function deletePriceOverride(db, key) {
 if (typeof window !== 'undefined') {
   window.PricingShared = {
     formatDT, formatNum, parsePriceStr, replaceVariantPrice,
-    flattenPriceableItems, applyPriceOverrides,
+    flattenPriceableItems, flattenPricingProducts, applyPriceOverrides,
     loadPriceOverrides, savePriceOverride, deletePriceOverride,
   };
 }

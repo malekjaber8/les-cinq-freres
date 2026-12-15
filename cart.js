@@ -10,6 +10,17 @@ const CART_ICON_SVG  = (size=18) => _cartSvg('<circle cx="8" cy="21" r="1"/><cir
 const TRUCK_ICON_SVG = (size=18) => _cartSvg('<path d="M14 18V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/><path d="M14 9h4l4 4v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>', size);
 const TRASH_ICON_SVG = (size=18) => _cartSvg('<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>', size);
 
+/* Recalcule price/priceNum/tierLabel d'une ligne panier à partir de sa quantité,
+   en utilisant les infos de prix pro mises en cache sur la ligne à l'ajout
+   (basePriceNum + tiers). Ne fait rien pour les articles sans paliers. */
+function _recomputeCartItemPrice(item) {
+  if (!item || !item.tiers || typeof PricingTiers === 'undefined') return;
+  const res = PricingTiers.computeTierUnitPrice(item.basePriceNum || item.priceNum, item.tiers, item.qty, item.variant);
+  item.priceNum  = res.unitPrice;
+  item.price     = (typeof formatDT === 'function') ? formatDT(res.unitPrice) : (res.unitPrice + ' DT');
+  item.tierLabel = res.label || '';
+}
+
 const Cart = {
 
   /* ---------- Lecture / Écriture ---------- */
@@ -36,27 +47,38 @@ const Cart = {
 
   /* ---------- Actions ---------- */
   add(product) {
-    // product = { productId, catId, name, variant, price, priceNum, qty, note, icon }
+    // product = { productId, catId, name, variant, price, priceNum, qty, note, icon,
+    //             basePriceNum, tiers, colisage, tierLabel }
     const items = Cart.get();
     // Si même produit + même variante → incrémenter
     const existing = items.find(i => i.productId === product.productId && i.variant === product.variant);
     if (existing) {
       existing.qty += (product.qty || 1);
+      if (product.tiers)        existing.tiers        = product.tiers;
+      if (product.colisage)     existing.colisage      = product.colisage;
+      if (product.basePriceNum) existing.basePriceNum  = product.basePriceNum;
+      _recomputeCartItemPrice(existing);
     } else {
-      items.push({
-        cartId:    'C' + Date.now() + Math.random().toString(36).slice(2,5),
-        productId: product.productId,
-        code:      product.code      || product.productId || '',
-        catId:     product.catId,
-        name:      product.name,
-        variant:   product.variant   || '',
-        price:     product.price     || 'Sur devis',
-        priceNum:  product.priceNum  || 0,
-        qty:       product.qty       || 1,
-        note:      product.note      || '',
-        icon:      product.icon      || '📦',
-        addedAt:   new Date().toLocaleDateString('fr-FR'),
-      });
+      const item = {
+        cartId:        'C' + Date.now() + Math.random().toString(36).slice(2,5),
+        productId:     product.productId,
+        code:          product.code         || product.productId || '',
+        catId:         product.catId,
+        name:          product.name,
+        variant:       product.variant      || '',
+        price:         product.price        || 'Sur devis',
+        priceNum:      product.priceNum     || 0,
+        basePriceNum:  product.basePriceNum != null ? product.basePriceNum : (product.priceNum || 0),
+        tiers:         product.tiers        || null,
+        colisage:      product.colisage     || null,
+        tierLabel:     product.tierLabel    || '',
+        qty:           product.qty          || 1,
+        note:          product.note         || '',
+        icon:          product.icon         || '📦',
+        addedAt:       new Date().toLocaleDateString('fr-FR'),
+      };
+      _recomputeCartItemPrice(item);
+      items.push(item);
     }
     Cart.save(items);
     Cart.showAddFeedback(product.name, product.variant);
@@ -70,8 +92,18 @@ const Cart = {
   updateQty(cartId, qty) {
     const items = Cart.get();
     const item = items.find(i => i.cartId === cartId);
-    if (item) item.qty = Math.max(1, qty);
+    if (item) {
+      item.qty = (typeof PricingTiers !== 'undefined')
+        ? PricingTiers.clampQtyToColisage(qty, item.colisage)
+        : Math.max(1, qty);
+      _recomputeCartItemPrice(item);
+    }
     Cart.save(items);
+  },
+
+  /* Pas +/- à utiliser sur les boutons quantité d'une ligne (colisage ou 1 par défaut). */
+  qtyStep(item) {
+    return (typeof PricingTiers !== 'undefined') ? PricingTiers.colisageStep(item.colisage) : 1;
   },
 
   clear() {
@@ -182,6 +214,10 @@ const Cart = {
       const unitLabel = item.priceNum > 0 && item.qty > 1
         ? `<span style="font-size:.72rem;color:var(--gray-400);font-weight:400">${item.price} × ${item.qty}</span>`
         : '';
+      const tierBadge = item.tierLabel
+        ? `<span style="display:inline-block;margin-top:2px;background:rgba(43,190,200,.14);color:var(--teal-dark);font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:50px">${item.tierLabel}</span>`
+        : '';
+      const step = Cart.qtyStep(item);
       return `
       <div style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--gray-100)" id="drawer-item-${item.cartId}">
         <div style="width:46px;height:46px;background:linear-gradient(135deg,rgba(43,190,200,.12),rgba(27,78,122,.08));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">${item.icon}</div>
@@ -191,15 +227,16 @@ const Cart = {
             ${item.code ? `<span style="font-size:.6rem;font-weight:700;color:#94a3b8;background:#f1f5f9;border-radius:4px;padding:1px 5px;white-space:nowrap;flex-shrink:0">${item.code}</span>` : ''}
           </div>
           ${item.variant ? `<div style="font-size:.75rem;color:var(--gray-600);margin-bottom:4px">${item.variant}</div>` : ''}
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
+          ${tierBadge}
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:4px">
             <div style="display:flex;flex-direction:column;gap:1px">
               <div style="font-size:.85rem;font-weight:700;color:var(--teal-dark)">${lineTotal}</div>
               ${unitLabel}
             </div>
             <div style="display:flex;align-items:center;gap:6px">
-              <button onclick="Cart.updateQty('${item.cartId}', ${item.qty - 1})" style="width:24px;height:24px;border:1px solid var(--gray-200);border-radius:6px;background:var(--gray-50);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--gray-800)">−</button>
+              <button onclick="Cart.updateQty('${item.cartId}', ${item.qty - step})" style="width:24px;height:24px;border:1px solid var(--gray-200);border-radius:6px;background:var(--gray-50);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--gray-800)">−</button>
               <span style="font-size:.85rem;font-weight:700;color:var(--navy-dark);min-width:20px;text-align:center">${item.qty}</span>
-              <button onclick="Cart.updateQty('${item.cartId}', ${item.qty + 1})" style="width:24px;height:24px;border:1px solid var(--gray-200);border-radius:6px;background:var(--gray-50);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--gray-800)">+</button>
+              <button onclick="Cart.updateQty('${item.cartId}', ${item.qty + step})" style="width:24px;height:24px;border:1px solid var(--gray-200);border-radius:6px;background:var(--gray-50);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--gray-800)">+</button>
               <button onclick="Cart.remove('${item.cartId}')" style="width:24px;height:24px;border:none;background:rgba(229,62,62,.08);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--error)" title="Supprimer">${TRASH_ICON_SVG(14)}</button>
             </div>
           </div>

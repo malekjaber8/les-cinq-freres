@@ -225,6 +225,7 @@
         <div class="s-link" onclick="window.location.href='catalogue.html'"><span class="ico">🛍️</span> Catalogue</div>
         <div class="s-link" id="navArticleMgmt" onclick="showSection('articles')"><span class="ico">➕</span> Gestion des Articles</div>
         <div class="s-link" id="navPriceMgmt" onclick="showSection('prices')"><span class="ico">💲</span> Gestion des Prix</div>
+        <div class="s-link" id="navPricingTiers" onclick="showSection('pricing-tiers')"><span class="ico">📈</span> Prix pro &amp; colisage</div>
         <div class="s-link" id="navShowcase" onclick="showSection('showcase')"><span class="ico">⭐</span> Vitrine Accueil</div>
         <div class="s-link" onclick="window.location.href='catalogue.html'"><span class="ico">📊</span> Gérer le Stock</div>
         <div class="s-link" id="navPromo" onclick="showSection('promo')"><span class="ico">🏷️</span> Codes Promo</div>
@@ -621,6 +622,30 @@
         <div id="priceList"></div>
       </div><!-- end sec-prices -->
 
+      <!-- ════════════ SECTION PRIX PRO & COLISAGE ════════════ -->
+      <div id="sec-pricing-tiers" style="display:none">
+        <div style="margin-bottom:20px">
+          <h2 style="font-family:'Poppins',sans-serif;font-size:1.2rem;font-weight:800;color:var(--navy-dark);margin-bottom:4px">Prix pro &amp; colisage</h2>
+          <p style="font-size:.82rem;color:var(--gray-600)">Réglez les paliers de prix dégressifs et le colisage de chaque article — visibles dans la fenêtre produit et appliqués automatiquement au panier et aux commandes.</p>
+        </div>
+
+        <div style="background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);padding:18px 20px;margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <input id="ptSearchInput" type="text" placeholder="Rechercher un article (nom ou code...)"
+            oninput="onPtSearchInput()"
+            style="flex:1;min-width:220px;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.86rem;outline:none">
+          <select id="ptCatSelect" onchange="renderPtList()"
+            style="padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.86rem;outline:none;background:#fff">
+            <option value="">Toutes les catégories</option>
+          </select>
+          <label style="display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--gray-600);white-space:nowrap">
+            <input type="checkbox" id="ptActiveOnly" onchange="renderPtList()"> Paliers actifs seulement
+          </label>
+        </div>
+
+        <div id="ptListMeta" style="font-size:.82rem;color:var(--gray-500);margin-bottom:10px"></div>
+        <div id="ptList"></div>
+      </div><!-- end sec-pricing-tiers -->
+
       <!-- ════════════ SECTION VITRINE ACCUEIL ════════════ -->
       <div id="sec-showcase" style="display:none">
         <div style="margin-bottom:20px">
@@ -728,6 +753,77 @@
   </div>
 </div>
 
+<!-- ══ MODAL : PRIX PRO & COLISAGE — ÉDITION ══ -->
+<div id="ptEditModal" style="display:none;position:fixed;inset:0;background:rgba(18,47,75,.7);z-index:9998;align-items:flex-start;justify-content:center;overflow-y:auto;padding:30px 16px;backdrop-filter:blur(4px)">
+  <div style="background:#fff;border-radius:20px;padding:28px;max-width:720px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;padding-bottom:16px;border-bottom:2px solid #f1f5f9">
+      <div>
+        <div style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:800;color:#1B4E7A">Prix pro &amp; colisage</div>
+        <div id="ptEditProductLabel" style="font-size:.78rem;color:#64748b;margin-top:2px"></div>
+      </div>
+      <button onclick="closePtEditModal()" style="width:34px;height:34px;background:#f1f5f9;border:none;border-radius:9px;cursor:pointer;font-size:1rem">✕</button>
+    </div>
+
+    <div style="margin-bottom:22px">
+      <div style="font-size:.8rem;font-weight:800;color:var(--navy-dark);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em">Colisage</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:10px">
+        <div>
+          <label style="display:block;font-size:.76rem;font-weight:700;color:var(--gray-700);margin-bottom:5px">Vendu par</label>
+          <select id="ptUnite" style="width:100%;box-sizing:border-box;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:'Poppins',sans-serif;font-size:.85rem;outline:none;background:#fff">
+            <option value="pièce">Pièce</option><option value="lot">Lot</option><option value="carton">Carton</option>
+            <option value="paquet">Paquet</option><option value="rouleau">Rouleau</option><option value="mètre">Mètre</option><option value="kg">Kg</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:.76rem;font-weight:700;color:var(--gray-700);margin-bottom:5px">Quantité par colis</label>
+          <input id="ptParColis" type="number" min="1" value="1" oninput="refreshPtPreview()" style="width:100%;box-sizing:border-box;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:'Poppins',sans-serif;font-size:.85rem;outline:none">
+        </div>
+        <div>
+          <label style="display:block;font-size:.76rem;font-weight:700;color:var(--gray-700);margin-bottom:5px">Quantité minimum</label>
+          <input id="ptMinimum" type="number" min="1" value="1" oninput="refreshPtPreview()" style="width:100%;box-sizing:border-box;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:'Poppins',sans-serif;font-size:.85rem;outline:none">
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--gray-700)">
+        <input type="checkbox" id="ptMultiple"> Le client doit commander par multiple du colis
+      </label>
+    </div>
+
+    <div style="margin-bottom:22px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="font-size:.8rem;font-weight:800;color:var(--navy-dark);text-transform:uppercase;letter-spacing:.05em">Paliers de prix dégressifs</div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--gray-700)">
+          <input type="checkbox" id="ptActive" onchange="togglePtActive()"> Activer
+        </label>
+      </div>
+      <div id="ptTiersBlock" style="display:none">
+        <div style="display:flex;gap:16px;margin-bottom:12px">
+          <label style="display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--gray-700);cursor:pointer">
+            <input type="radio" name="ptMode" value="pourcentage" onchange="changePtMode()" checked> Remise en %
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--gray-700);cursor:pointer">
+            <input type="radio" name="ptMode" value="prix" onchange="changePtMode()"> Prix fixe par palier
+          </label>
+        </div>
+        <div id="ptTiersTable" style="overflow-x:auto"></div>
+        <button onclick="addPtTier()" style="margin-top:10px;padding:8px 14px;background:rgba(43,190,200,.12);border:none;color:var(--teal-dark);font-size:.8rem;font-weight:700;border-radius:8px;cursor:pointer">+ Ajouter un palier</button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:22px">
+      <div style="font-size:.8rem;font-weight:800;color:var(--navy-dark);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em">Aperçu côté client</div>
+      <div id="ptPreview" style="border:1px solid var(--gray-100);border-radius:12px;overflow:hidden"></div>
+    </div>
+
+    <div id="ptErrMsg" style="display:none;font-size:.8rem;color:#c62828;font-weight:600;margin-bottom:14px;padding:10px 14px;background:#fef2f2;border-radius:8px"></div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button onclick="savePtPricing()" style="flex:1;min-width:160px;padding:12px;background:linear-gradient(135deg,var(--teal),var(--navy-light));color:#fff;border:none;border-radius:10px;font-family:'Poppins',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer">Enregistrer</button>
+      <button onclick="closePtEditModal()" style="padding:12px 20px;background:#f1f5f9;border:none;border-radius:10px;font-family:'Poppins',sans-serif;font-size:.85rem;color:#64748b;cursor:pointer">Annuler</button>
+      <button onclick="applyPtToCategory()" style="padding:12px 16px;background:#fff;border:1.5px solid var(--gray-200);border-radius:10px;font-family:'Poppins',sans-serif;font-size:.8rem;color:var(--navy-dark);cursor:pointer">Appliquer à toute la catégorie</button>
+    </div>
+  </div>
+</div>
+
 <!-- ══ MODAL : ÉDITION COMMANDE ══ -->
 <div id="editOrderModal" style="display:none;position:fixed;inset:0;background:rgba(18,47,75,.7);z-index:9998;align-items:flex-start;justify-content:center;overflow-y:auto;padding:30px 16px;backdrop-filter:blur(4px)">
   <div style="background:#fff;border-radius:20px;padding:28px;max-width:620px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)">
@@ -810,6 +906,7 @@
 
 <script src="script.js"></script>
 <script src="pricing.js"></script>
+<script src="pricingTiers.js"></script>
 <script src="cart.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
@@ -977,6 +1074,7 @@
     document.getElementById('sec-parametres').style.display      = id === 'parametres'    ? '' : 'none';
     document.getElementById('sec-articles').style.display        = id === 'articles'      ? '' : 'none';
     document.getElementById('sec-prices').style.display          = id === 'prices'        ? '' : 'none';
+    document.getElementById('sec-pricing-tiers').style.display   = id === 'pricing-tiers' ? '' : 'none';
     document.getElementById('sec-showcase').style.display        = id === 'showcase'      ? '' : 'none';
     document.getElementById('sec-promo').style.display           = id === 'promo'         ? '' : 'none';
     document.getElementById('sec-reviews').style.display         = id === 'reviews'        ? '' : 'none';
@@ -995,6 +1093,10 @@
       initPriceMgmt();
     }
 
+    if (id === 'pricing-tiers') {
+      initPricingTiersMgmt();
+    }
+
     if (id === 'showcase') {
       initShowcaseMgmt();
     }
@@ -1007,7 +1109,7 @@
       loadReviewsList();
     }
 
-    const titles = { home:'Tableau de Bord', fiche:'Ma Fiche Client', 'mes-commandes':'Mes Commandes', 'admin-orders':'Commandes Admin', parametres:'Paramètres', articles:'Gestion des Articles', prices:'Gestion des Prix', showcase:'Vitrine Accueil', promo:'Codes Promo', reviews:'Avis Clients' };
+    const titles = { home:'Tableau de Bord', fiche:'Ma Fiche Client', 'mes-commandes':'Mes Commandes', 'admin-orders':'Commandes Admin', parametres:'Paramètres', articles:'Gestion des Articles', prices:'Gestion des Prix', 'pricing-tiers':'Prix pro & colisage', showcase:'Vitrine Accueil', promo:'Codes Promo', reviews:'Avis Clients' };
     document.getElementById('pageTitle').textContent = titles[id] || 'Tableau de Bord';
 
     document.querySelectorAll('.s-link').forEach(l => l.classList.remove('active'));
@@ -1679,6 +1781,315 @@
   }
 
   function g_label(it) { return it.group + (it.label && it.label !== 'Prix' ? ' (' + it.label + ')' : ''); }
+
+  /* ══════════════════════════════════════════
+     PRIX PRO & COLISAGE (admin)
+     Un document Firestore product_pricing/{productId} par produit (id = code
+     produit, ex. PM001). S'appuie sur catalogue-data.js + pricing.js + pricingTiers.js.
+     Lu en direct par catalogue.html (fenêtre produit) et cart.js/panier.html.
+  ══════════════════════════════════════════ */
+  let _ptAllProducts = [];
+  let _ptAllPricing = {};
+  let _ptMgmtInited = false;
+  let _ptSearchHadText = false;
+  let _ptEditing = null;   // produit en cours d'édition dans la modale
+  let _ptTiers = [];       // paliers en cours d'édition (tableau d'objets {min,pct} ou {min,prix:{}})
+
+  function initPricingTiersMgmt() {
+    if (typeof catalogue === 'undefined' || typeof PricingShared === 'undefined' || typeof PricingTiers === 'undefined') {
+      document.getElementById('ptList').innerHTML = `<div style="background:#fff;border:1px solid var(--gray-100);border-radius:14px;padding:40px;text-align:center;color:var(--gray-400)">Données catalogue indisponibles — rechargez la page.</div>`;
+      return;
+    }
+    document.getElementById('ptList').innerHTML = `<div style="text-align:center;padding:40px;color:var(--gray-400)">⏳ Chargement…</div>`;
+    _adminMergeReady.then(() => {
+      if (!_ptMgmtInited) {
+        _ptMgmtInited = true;
+        _ptAllProducts = PricingShared.flattenPricingProducts(catalogue, typeof toolCategories !== 'undefined' ? toolCategories : []);
+        const cats = [...new Map(_ptAllProducts.map(i => [i.catId, i.catLabel])).entries()].sort((a,b) => a[1].localeCompare(b[1]));
+        const sel = document.getElementById('ptCatSelect');
+        cats.forEach(([id, label]) => {
+          const opt = document.createElement('option'); opt.value = id; opt.textContent = label; sel.appendChild(opt);
+        });
+      }
+      loadPtPricingList();
+    });
+  }
+
+  function loadPtPricingList() {
+    document.getElementById('ptList').innerHTML = `<div style="text-align:center;padding:40px;color:var(--gray-400)">⏳ Chargement…</div>`;
+    PricingTiers.loadAllProductPricing(db).then(map => {
+      _ptAllPricing = map;
+      renderPtList();
+    });
+  }
+
+  function onPtSearchInput() {
+    const hasText = !!document.getElementById('ptSearchInput').value.trim();
+    if (hasText && !_ptSearchHadText) document.getElementById('ptCatSelect').value = '';
+    _ptSearchHadText = hasText;
+    renderPtList();
+  }
+
+  function renderPtList() {
+    const qRaw = (document.getElementById('ptSearchInput').value || '').trim();
+    const q = normSearch(qRaw);
+    const catFilter = document.getElementById('ptCatSelect').value;
+    const activeOnly = document.getElementById('ptActiveOnly').checked;
+    const wrap = document.getElementById('ptList');
+    const meta = document.getElementById('ptListMeta');
+
+    let items = _ptAllProducts;
+    if (catFilter) items = items.filter(i => i.catId === catFilter);
+    if (activeOnly) items = items.filter(i => _ptAllPricing[i.id] && _ptAllPricing[i.id].paliersActifs);
+    if (q) items = items.filter(i => normSearch(i.name + ' ' + i.id).includes(q));
+
+    if (!q && !catFilter && !activeOnly) {
+      wrap.innerHTML = `<div style="background:#fff;border:1px solid var(--gray-100);border-radius:14px;padding:40px;text-align:center;color:var(--gray-400)">Recherchez un article ou choisissez une catégorie pour afficher ses réglages (${_ptAllProducts.length} articles au total dans le catalogue).</div>`;
+      meta.textContent = '';
+      return;
+    }
+
+    const LIMIT = 200;
+    const shown = items.slice(0, LIMIT);
+    meta.textContent = items.length > LIMIT
+      ? `${shown.length} affichés sur ${items.length} résultats — affinez la recherche pour voir le reste.`
+      : `${items.length} résultat${items.length > 1 ? 's' : ''}`;
+
+    if (!items.length) {
+      wrap.innerHTML = `<div style="background:#fff;border:1px solid var(--gray-100);border-radius:14px;padding:40px;text-align:center;color:var(--gray-400)">Aucun article trouvé.</div>`;
+      return;
+    }
+
+    wrap.innerHTML = shown.map(it => {
+      const pricing = _ptAllPricing[it.id];
+      const hasTiers = pricing && pricing.paliersActifs;
+      const safeId = it.id.replace(/'/g, "\\'");
+      return `<div style="background:#fff;border:1px solid var(--gray-100);border-radius:14px;padding:14px 18px;margin-bottom:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:46px;height:46px;border-radius:10px;background:var(--gray-50);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
+          ${it.img ? `<img src="${it.img}" style="width:100%;height:100%;object-fit:contain">` : '📦'}
+        </div>
+        <div style="flex:1;min-width:140px">
+          <div style="font-size:.85rem;font-weight:700;color:var(--navy-dark)">${it.name}</div>
+          <div style="font-size:.72rem;color:var(--gray-400)">${it.catLabel} · ${it.id}${it.basePrice ? ' · ' + PricingShared.formatDT(it.basePrice) : ''}</div>
+        </div>
+        ${pricing && pricing.colisage && pricing.colisage.parColis > 1 ? `<span style="font-size:.68rem;font-weight:700;color:#475569;background:#f1f5f9;padding:3px 9px;border-radius:50px">Lot de ${pricing.colisage.parColis}</span>` : ''}
+        <span style="font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:50px;${hasTiers ? 'background:#e6f4ec;color:#2e7d32' : 'background:#f1f5f9;color:#64748b'}">${hasTiers ? 'Paliers actifs' : 'Aucun palier'}</span>
+        <button onclick="openPtEditModal('${safeId}')" style="background:rgba(43,190,200,.1);border:none;color:var(--teal-dark);font-size:.78rem;padding:7px 14px;border-radius:8px;cursor:pointer;white-space:nowrap">Modifier</button>
+      </div>`;
+    }).join('');
+  }
+
+  function openPtEditModal(id) {
+    const it = _ptAllProducts.find(p => p.id === id);
+    if (!it) return;
+    _ptEditing = it;
+    const pricing = _ptAllPricing[id] || null;
+    document.getElementById('ptEditProductLabel').textContent = it.catLabel + ' · ' + it.id + (it.basePrice ? ' · ' + PricingShared.formatDT(it.basePrice) : '');
+    document.getElementById('ptUnite').value = (pricing && pricing.colisage && pricing.colisage.unite) || 'pièce';
+    document.getElementById('ptParColis').value = (pricing && pricing.colisage && pricing.colisage.parColis) || 1;
+    document.getElementById('ptMinimum').value = (pricing && pricing.colisage && pricing.colisage.minimum) || 1;
+    document.getElementById('ptMultiple').checked = !!(pricing && pricing.colisage && pricing.colisage.multipleObligatoire);
+    const active = !!(pricing && pricing.paliersActifs);
+    document.getElementById('ptActive').checked = active;
+    document.getElementById('ptTiersBlock').style.display = active ? '' : 'none';
+    const mode = (pricing && pricing.mode) || 'pourcentage';
+    const modeInput = document.querySelector(`input[name="ptMode"][value="${mode}"]`);
+    if (modeInput) modeInput.checked = true;
+    _ptTiers = (pricing && pricing.paliers && pricing.paliers.length)
+      ? JSON.parse(JSON.stringify(pricing.paliers))
+      : [{ min: parseInt(document.getElementById('ptMinimum').value) || 1 }];
+    renderPtTiersTable();
+    document.getElementById('ptErrMsg').style.display = 'none';
+    document.getElementById('ptEditModal').style.display = 'flex';
+  }
+
+  function closePtEditModal() {
+    document.getElementById('ptEditModal').style.display = 'none';
+  }
+
+  function togglePtActive() {
+    const active = document.getElementById('ptActive').checked;
+    document.getElementById('ptTiersBlock').style.display = active ? '' : 'none';
+    if (active && !_ptTiers.length) _ptTiers = [{ min: parseInt(document.getElementById('ptMinimum').value) || 1 }];
+    renderPtTiersTable();
+  }
+
+  function changePtMode() { renderPtTiersTable(); }
+
+  function renderPtTiersTable() {
+    const modeInput = document.querySelector('input[name="ptMode"]:checked');
+    const mode = modeInput ? modeInput.value : 'pourcentage';
+    const minimum = parseInt(document.getElementById('ptMinimum').value) || 1;
+    if (_ptTiers[0]) _ptTiers[0].min = minimum;
+    const colors = (_ptEditing && _ptEditing.variantLabels && _ptEditing.variantLabels.length) ? _ptEditing.variantLabels : null;
+    const wrap = document.getElementById('ptTiersTable');
+    const colHead = (mode === 'prix' && colors)
+      ? colors.map(c => `<th style="padding:6px 8px;font-size:.7rem;text-align:left">${c}</th>`).join('')
+      : `<th style="padding:6px 8px;font-size:.7rem;text-align:left">Remise %</th>`;
+
+    wrap.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:.82rem">
+      <thead><tr style="background:var(--gray-50)"><th style="padding:6px 8px;text-align:left;font-size:.7rem">À partir de (qté)</th>${colHead}<th></th></tr></thead>
+      <tbody>
+        ${_ptTiers.map((t, i) => {
+          if (i === 0) {
+            return `<tr><td style="padding:6px 8px;font-weight:700">${t.min}</td><td colspan="${mode === 'prix' && colors ? colors.length : 1}" style="padding:6px 8px;color:var(--gray-400);font-style:italic">Prix normal</td><td></td></tr>`;
+          }
+          if (mode === 'prix' && colors) {
+            return `<tr>
+              <td style="padding:6px 8px"><input type="number" min="1" value="${t.min}" oninput="updatePtTier(${i},'min',this.value)" style="width:70px;padding:5px 7px;border:1px solid var(--gray-200);border-radius:6px"></td>
+              ${colors.map(c => `<td style="padding:6px 8px"><input type="number" step="0.001" min="0" value="${(t.prix && t.prix[c] != null) ? t.prix[c] : ''}" placeholder="—" oninput="updatePtTierColor(${i},'${c.replace(/'/g, "\\'")}',this.value)" style="width:85px;padding:5px 7px;border:1px solid var(--gray-200);border-radius:6px"></td>`).join('')}
+              <td><button onclick="removePtTier(${i})" style="background:none;border:none;color:#c62828;cursor:pointer;font-size:.9rem">✕</button></td>
+            </tr>`;
+          }
+          return `<tr>
+            <td style="padding:6px 8px"><input type="number" min="1" value="${t.min}" oninput="updatePtTier(${i},'min',this.value)" style="width:70px;padding:5px 7px;border:1px solid var(--gray-200);border-radius:6px"></td>
+            <td style="padding:6px 8px"><input type="number" min="0" max="50" value="${t.pct || 0}" oninput="updatePtTier(${i},'pct',this.value)" style="width:70px;padding:5px 7px;border:1px solid var(--gray-200);border-radius:6px"> %</td>
+            <td><button onclick="removePtTier(${i})" style="background:none;border:none;color:#c62828;cursor:pointer;font-size:.9rem">✕</button></td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+    refreshPtPreview();
+  }
+
+  function updatePtTier(i, field, val) {
+    _ptTiers[i][field] = field === 'min' ? (parseInt(val) || 0) : (parseFloat(val) || 0);
+    refreshPtPreview();
+  }
+  function updatePtTierColor(i, color, val) {
+    if (!_ptTiers[i].prix) _ptTiers[i].prix = {};
+    if (val === '') delete _ptTiers[i].prix[color];
+    else _ptTiers[i].prix[color] = parseFloat(val) || 0;
+    refreshPtPreview();
+  }
+  function addPtTier() {
+    const last = _ptTiers[_ptTiers.length - 1];
+    _ptTiers.push({ min: (last ? last.min : 0) + 10 });
+    renderPtTiersTable();
+  }
+  function removePtTier(i) {
+    if (i === 0) return;
+    _ptTiers.splice(i, 1);
+    renderPtTiersTable();
+  }
+
+  function refreshPtPreview() {
+    const box = document.getElementById('ptPreview');
+    if (!_ptEditing) return;
+    const active = document.getElementById('ptActive').checked;
+    if (!active) { box.innerHTML = `<div style="padding:16px;color:var(--gray-400);font-size:.82rem;text-align:center">Paliers désactivés — le tableau sera masqué côté client.</div>`; return; }
+    const modeInput = document.querySelector('input[name="ptMode"]:checked');
+    const mode = modeInput ? modeInput.value : 'pourcentage';
+    const sampleColor = (_ptEditing.variantLabels && _ptEditing.variantLabels[0]) || null;
+    const draft = { paliersActifs: true, mode, paliers: _ptTiers };
+    const minimum = parseInt(document.getElementById('ptMinimum').value) || 1;
+    const rows = PricingTiers.buildTierTable(_ptEditing.basePrice, draft, minimum, sampleColor);
+    if (!rows.length) { box.innerHTML = `<div style="padding:16px;color:var(--gray-400);font-size:.82rem;text-align:center">Ajoutez au moins un palier.</div>`; return; }
+    box.innerHTML = `
+      <div style="background:#E3F6F7;color:#0E7A82;padding:10px 14px;font-size:.78rem;font-weight:700">Prix professionnels dégressifs${mode === 'prix' && sampleColor ? ` — aperçu pour « ${sampleColor} »` : ''}</div>
+      ${rows.map(r => `<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-top:1px solid var(--gray-100);font-size:.82rem;${r.isActive ? 'background:#F3FBFC' : ''}">
+        <span>${r.label}${r.pct ? ` <em style="color:#2e7d32;font-style:normal;font-size:.7rem;background:#e6f4ec;border-radius:50px;padding:2px 7px;margin-left:4px">-${r.pct} %</em>` : ''}</span>
+        <b>${PricingShared.formatDT(r.unitPrice)}</b>
+      </div>`).join('')}
+    `;
+  }
+
+  function validatePtBeforeSave() {
+    const parColis = parseInt(document.getElementById('ptParColis').value);
+    const minimum  = parseInt(document.getElementById('ptMinimum').value);
+    if (!parColis || parColis < 1) return 'Quantité par colis invalide.';
+    if (!minimum || minimum < 1) return 'Quantité minimum invalide.';
+    const active = document.getElementById('ptActive').checked;
+    if (!active) return null;
+    if (_ptTiers.length < 2) return 'Ajoutez au moins un palier de remise (en plus du prix normal).';
+    const modeInput = document.querySelector('input[name="ptMode"]:checked');
+    const mode = modeInput ? modeInput.value : 'pourcentage';
+
+    let prevMin = -Infinity;
+    for (let i = 0; i < _ptTiers.length; i++) {
+      const t = _ptTiers[i];
+      if (t.min == null || isNaN(t.min) || t.min <= prevMin) return `Palier n°${i + 1} : la quantité doit être supérieure à celle du palier précédent.`;
+      prevMin = t.min;
+    }
+
+    if (mode === 'pourcentage') {
+      let prevPct = 0;
+      for (let i = 1; i < _ptTiers.length; i++) {
+        const pct = _ptTiers[i].pct;
+        if (pct == null || isNaN(pct) || pct <= 0) return `Palier n°${i + 1} : indiquez un pourcentage de remise.`;
+        if (pct > 50) return `Palier n°${i + 1} : la remise ne peut pas dépasser 50 %.`;
+        if (pct <= prevPct) return `Palier n°${i + 1} : la remise doit être supérieure à celle du palier précédent.`;
+        prevPct = pct;
+      }
+    } else {
+      const colors = (_ptEditing.variantLabels && _ptEditing.variantLabels.length) ? _ptEditing.variantLabels : ['__default__'];
+      for (const c of colors) {
+        let prevPrice = _ptEditing.basePrice;
+        for (let i = 1; i < _ptTiers.length; i++) {
+          const val = _ptTiers[i].prix ? _ptTiers[i].prix[c] : null;
+          if (val == null || isNaN(val)) return `Palier n°${i + 1} : indiquez un prix pour « ${c} ».`;
+          if (prevPrice && val >= prevPrice) return `Palier n°${i + 1} (« ${c} ») : le prix doit être inférieur à celui du palier précédent.`;
+          prevPrice = val;
+        }
+      }
+    }
+    return null;
+  }
+
+  function collectPtFormData() {
+    const active = document.getElementById('ptActive').checked;
+    const colisage = {
+      unite: document.getElementById('ptUnite').value,
+      parColis: parseInt(document.getElementById('ptParColis').value) || 1,
+      minimum: parseInt(document.getElementById('ptMinimum').value) || 1,
+      multipleObligatoire: document.getElementById('ptMultiple').checked,
+    };
+    const modeInput = document.querySelector('input[name="ptMode"]:checked');
+    const mode = modeInput ? modeInput.value : 'pourcentage';
+    return {
+      colisage: (colisage.parColis > 1 || colisage.minimum > 1) ? colisage : null,
+      paliersActifs: active,
+      mode: mode,
+      paliers: active ? _ptTiers : [],
+    };
+  }
+
+  function savePtPricing() {
+    const err = validatePtBeforeSave();
+    const errEl = document.getElementById('ptErrMsg');
+    if (err) { errEl.textContent = err; errEl.style.display = ''; return; }
+    errEl.style.display = 'none';
+    const data = collectPtFormData();
+    PricingTiers.saveProductPricing(db, _ptEditing.id, data).then(() => {
+      _ptAllPricing[_ptEditing.id] = data;
+      showToast('success', 'Enregistré', _ptEditing.name);
+      closePtEditModal();
+      renderPtList();
+    }).catch(e => showToast('error', 'Erreur', e.message));
+  }
+
+  function applyPtToCategory() {
+    const err = validatePtBeforeSave();
+    const errEl = document.getElementById('ptErrMsg');
+    if (err) { errEl.textContent = err; errEl.style.display = ''; return; }
+    errEl.style.display = 'none';
+    const modeInput = document.querySelector('input[name="ptMode"]:checked');
+    const mode = modeInput ? modeInput.value : 'pourcentage';
+    if (mode === 'prix') { showToast('error', 'Non disponible', 'L\'application en masse n\'est possible qu\'en mode "Remise en %" — les prix fixes dépendent des coloris propres à chaque article.'); return; }
+
+    const targets = _ptAllProducts.filter(p => p.catId === _ptEditing.catId && p.id !== _ptEditing.id);
+    if (!targets.length) { showToast('info', 'Aucun autre article', 'Cette catégorie ne contient pas d\'autre article.'); return; }
+    if (!confirm(`Appliquer ces réglages de prix pro aux ${targets.length} autres articles de « ${_ptEditing.catLabel} » ? Cette action remplace leurs réglages actuels.`)) return;
+
+    const data = collectPtFormData();
+    Promise.all([_ptEditing, ...targets].map(p =>
+      PricingTiers.saveProductPricing(db, p.id, data).then(() => { _ptAllPricing[p.id] = data; })
+    )).then(() => {
+      showToast('success', 'Appliqué', `${targets.length + 1} articles mis à jour.`);
+      closePtEditModal();
+      renderPtList();
+    }).catch(e => showToast('error', 'Erreur', e.message));
+  }
 
   /* ══════════════════════════════════════════
      VITRINE ACCUEIL (bannière promo de la page d'accueil)
