@@ -431,15 +431,15 @@
     .pm__lbl { display:flex; justify-content:space-between; font:600 13px/18px var(--font-sans); margin-bottom:var(--space-2); }
     .pm__lbl span { font-weight:500; color:var(--ink-muted); font-size:12px; }
     .pm__vars { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:var(--space-4); }
-    .pv { display:grid; grid-template-columns:26px 1fr auto; grid-template-areas:"sw txt price" "sw st st"; column-gap:8px; row-gap:3px; align-items:center; text-align:left; padding:9px 11px; border:1.5px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); font-family:var(--font-sans); color:var(--navy-900); transition:border-color .15s, box-shadow .15s; cursor:pointer; }
+    .pv { display:grid; grid-template-columns:26px minmax(0,1fr) auto; grid-template-areas:"sw txt price" "sw st st"; column-gap:8px; row-gap:3px; align-items:center; text-align:left; padding:9px 11px; border:1.5px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); font-family:var(--font-sans); color:var(--navy-900); transition:border-color .15s, box-shadow .15s; cursor:pointer; }
     .pv:hover:not([disabled]) { border-color:var(--teal-500); }
     .pv.is-on { border-color:var(--navy-700); box-shadow:0 0 0 3px var(--teal-100); background:#FAFDFE; }
     .pv[disabled] { opacity:.55; cursor:not-allowed; background:var(--surface-alt); }
     .pv[disabled] .pv__txt b { text-decoration:line-through; }
     .pv__sw { grid-area:sw; width:24px; height:24px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12), 0 0 0 2px #fff, 0 0 0 3px var(--border); }
-    .pv__txt { grid-area:txt; display:flex; align-items:baseline; gap:5px; }
-    .pv__txt b { font:600 13px/18px var(--font-sans); }
-    .pv__txt small { font:400 11px/14px var(--font-sans); color:var(--ink-muted); }
+    .pv__txt { grid-area:txt; display:flex; align-items:baseline; gap:5px; min-width:0; }
+    .pv__txt b { font:600 13px/18px var(--font-sans); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+    .pv__txt small { font:400 11px/14px var(--font-sans); color:var(--ink-muted); flex:none; white-space:nowrap; }
     .pv__price { grid-area:price; font:700 13px/18px var(--font-sans); white-space:nowrap; }
     .pv__price small { font-size:10px; }
     .pv__st { grid-area:st; display:inline-flex; align-items:center; gap:5px; font:600 11px/1 var(--font-sans); }
@@ -2752,7 +2752,7 @@ function renderModalBody() {
         return `
         <button type="button" class="pv${i === _pm.selectedIdx ? ' is-on' : ''}" ${disabled ? 'disabled' : ''} onclick="${disabled ? '' : `selectModalVariant(${i})`}">
           <span class="pv__sw" style="background:${_pvSwatchColor(parts.color)}"></span>
-          <span class="pv__txt"><b>${parts.color}</b>${parts.dim ? `<small>${parts.dim}</small>` : ''}</span>
+          <span class="pv__txt"><b title="${parts.color}">${parts.color}</b>${parts.dim ? `<small>${parts.dim}</small>` : ''}</span>
           <span class="pv__price">${vPrice || 'Sur devis'}</span>
           ${vSt ? `<span class="pv__st pv__st--${vSt.cls}"><i></i>${vSt.label}</span>` : ''}
         </button>`;
