@@ -1,14 +1,21 @@
 /* ================================================================
    SYSTÈME PANIER GLOBAL — Les Cinq Frères
-   Fonctionne sur toutes les pages du site
+   Fonctionne sur toutes les pages du site.
+   Panneau latéral (drawer) : maquette/panneau-panier.html (v11),
+   classes .cdo/.cd/.cd__… définies dans styles.css.
    ================================================================ */
 
 function _cartSvg(inner, size) {
   return `<svg class="lcf-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 }
-const CART_ICON_SVG  = (size=18) => _cartSvg('<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>', size);
-const TRUCK_ICON_SVG = (size=18) => _cartSvg('<path d="M14 18V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/><path d="M14 9h4l4 4v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>', size);
-const TRASH_ICON_SVG = (size=18) => _cartSvg('<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>', size);
+const CART_ICON_SVG   = (size=18) => _cartSvg('<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>', size);
+const TRUCK_ICON_SVG  = (size=18) => _cartSvg('<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>', size);
+const CLOSE_ICON_SVG  = (size=18) => _cartSvg('<path d="M18 6 6 18M6 6l12 12"/>', size);
+const DEL_ICON_SVG    = (size=16) => `<svg class="lcf-icon" style="transform:rotate(45deg)" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>`;
+const ARROW_ICON_SVG  = (size=18) => _cartSvg('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', size);
+const BACK_ICON_SVG   = (size=16) => `<svg class="lcf-icon" style="transform:rotate(180deg)" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+const CASH_ICON_SVG   = (size=16) => _cartSvg('<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>', size);
+const SAVE_ICON_SVG   = (size=16) => _cartSvg('<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>', size);
 
 /* Recalcule price/priceNum/tierLabel d'une ligne panier à partir de sa quantité,
    en utilisant les infos de prix pro mises en cache sur la ligne à l'ajout
@@ -47,16 +54,18 @@ const Cart = {
 
   /* ---------- Actions ---------- */
   add(product) {
-    // product = { productId, catId, name, variant, price, priceNum, qty, note, icon,
-    //             basePriceNum, tiers, colisage, tierLabel }
+    // product = { productId, catId, name, variant, price, priceNum, qty, note, icon, img,
+    //             basePriceNum, oldPriceNum, tiers, colisage, tierLabel }
     const items = Cart.get();
     // Si même produit + même variante → incrémenter
     const existing = items.find(i => i.productId === product.productId && i.variant === product.variant);
     if (existing) {
       existing.qty += (product.qty || 1);
-      if (product.tiers)        existing.tiers        = product.tiers;
-      if (product.colisage)     existing.colisage      = product.colisage;
-      if (product.basePriceNum) existing.basePriceNum  = product.basePriceNum;
+      if (product.tiers)            existing.tiers        = product.tiers;
+      if (product.colisage)         existing.colisage      = product.colisage;
+      if (product.basePriceNum)     existing.basePriceNum  = product.basePriceNum;
+      if (product.img)              existing.img           = product.img;
+      if (product.oldPriceNum != null) existing.oldPriceNum = product.oldPriceNum;
       _recomputeCartItemPrice(existing);
     } else {
       const item = {
@@ -69,12 +78,14 @@ const Cart = {
         price:         product.price        || 'Sur devis',
         priceNum:      product.priceNum     || 0,
         basePriceNum:  product.basePriceNum != null ? product.basePriceNum : (product.priceNum || 0),
+        oldPriceNum:   product.oldPriceNum  || 0,
         tiers:         product.tiers        || null,
         colisage:      product.colisage     || null,
         tierLabel:     product.tierLabel    || '',
         qty:           product.qty          || 1,
         note:          product.note         || '',
         icon:          product.icon         || '📦',
+        img:           product.img          || '',
         addedAt:       new Date().toLocaleDateString('fr-FR'),
       };
       _recomputeCartItemPrice(item);
@@ -106,10 +117,21 @@ const Cart = {
     return (typeof PricingTiers !== 'undefined') ? PricingTiers.colisageStep(item.colisage) : 1;
   },
 
+  /* Quantité minimale autorisée pour une ligne (colisage ou 1 par défaut). */
+  qtyMin(item) {
+    return (item.colisage && item.colisage.minimum) ? item.colisage.minimum : 1;
+  },
+
   clear() {
     localStorage.removeItem('5f_cart');
     Cart.updateBadges();
     Cart.renderDrawerItems();
+  },
+
+  /* Vider le panier depuis le panneau, avec confirmation. */
+  confirmClear() {
+    if (!Cart.get().length) return;
+    if (confirm('Vider le panier ? Tous les articles seront retirés.')) Cart.clear();
   },
 
   count() {
@@ -118,13 +140,18 @@ const Cart = {
 
   /* ---------- Badge counter sur tous les boutons panier ---------- */
   updateBadges() {
-    const n = Cart.count();
+    const items = Cart.get();
+    const n = items.reduce((sum, i) => sum + i.qty, 0);
     document.querySelectorAll('.cart-badge').forEach(el => {
       el.textContent = n;
       el.style.display = n > 0 ? 'flex' : 'none';
     });
+    const lines = items.length;
+    const label = lines === 0
+      ? '0 article'
+      : `${lines} article${lines > 1 ? 's' : ''} · ${n} pièce${n > 1 ? 's' : ''}`;
     document.querySelectorAll('.cart-count-text').forEach(el => {
-      el.textContent = n + ' article' + (n > 1 ? 's' : '');
+      el.textContent = label;
     });
   },
 
@@ -144,131 +171,131 @@ const Cart = {
   },
 
   /* ================================================================
-     DRAWER (panneau latéral)
+     DRAWER (panneau latéral) — maquette/panneau-panier.html
      ================================================================ */
   injectDrawer() {
     if (document.getElementById('cartDrawer')) return;
     const div = document.createElement('div');
     div.innerHTML = `
-      <!-- Overlay -->
-      <div id="cartOverlay" onclick="Cart.closeDrawer()" style="display:none;position:fixed;inset:0;background:rgba(18,47,75,.45);z-index:900;backdrop-filter:blur(3px)"></div>
-
-      <!-- Drawer -->
-      <aside id="cartDrawer" style="position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100vw;background:var(--white);z-index:901;display:flex;flex-direction:column;transform:translateX(100%);transition:.35s cubic-bezier(.4,0,.2,1);box-shadow:-8px 0 40px rgba(18,47,75,.18)">
-
-        <!-- Header -->
-        <div style="background:linear-gradient(135deg,var(--navy-dark),var(--teal-dark));padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
-          <div style="display:flex;align-items:center;gap:12px">
-            <span style="display:inline-flex;color:#fff">${CART_ICON_SVG(22)}</span>
-            <div>
-              <div style="font-family:'Raleway',sans-serif;font-weight:800;font-size:1rem;color:var(--white)">Mon Panier</div>
-              <div class="cart-count-text" style="font-size:.75rem;color:rgba(255,255,255,.7)">0 article</div>
-            </div>
-          </div>
-          <button onclick="Cart.closeDrawer()" style="background:rgba(255,255,255,.15);border:none;color:var(--white);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center">✕</button>
-        </div>
-
-        <!-- Items list -->
-        <div id="drawerItems" style="flex:1;overflow-y:auto;padding:16px 20px"></div>
-
-        <!-- Footer -->
-        <div id="drawerFooter" style="padding:16px 20px;border-top:1px solid var(--gray-100);flex-shrink:0;background:var(--white)"></div>
+      <div class="cdo" id="cartOverlay" onclick="Cart.closeDrawer()"></div>
+      <aside class="cd" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cdTitle">
+        <header class="cd__head">
+          <span class="cd__hic">${CART_ICON_SVG(20)}</span>
+          <div><h2 id="cdTitle">Mon panier</h2><span class="cart-count-text">0 article</span></div>
+          <button class="cd__close" aria-label="Fermer" onclick="Cart.closeDrawer()">${CLOSE_ICON_SVG(20)}</button>
+        </header>
+        <div id="cdBody" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
       </aside>`;
     document.body.appendChild(div);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') Cart.closeDrawer();
+    });
     Cart.renderDrawerItems();
   },
 
   openDrawer() {
-    document.getElementById('cartDrawer').style.transform  = 'translateX(0)';
-    document.getElementById('cartOverlay').style.display   = 'block';
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
     Cart.renderDrawerItems();
   },
 
   closeDrawer() {
-    document.getElementById('cartDrawer').style.transform  = 'translateX(100%)';
-    document.getElementById('cartOverlay').style.display   = 'none';
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
   },
 
   renderDrawerItems() {
     const items = Cart.get();
-    const container = document.getElementById('drawerItems');
-    const footer    = document.getElementById('drawerFooter');
-    if (!container) return;
+    const body  = document.getElementById('cdBody');
+    if (!body) return;
+
+    Cart.updateBadges();
 
     if (!items.length) {
-      container.innerHTML = `
-        <div style="text-align:center;padding:60px 20px;color:var(--gray-400)">
-          <div style="display:flex;justify-content:center;margin-bottom:16px;opacity:.4">${CART_ICON_SVG(56)}</div>
-          <div style="font-size:.95rem;font-weight:600;color:var(--gray-600);margin-bottom:6px">Votre panier est vide</div>
-          <div style="font-size:.82rem">Explorez notre catalogue pour ajouter des articles.</div>
-          <a href="catalogue.html" style="display:inline-block;margin-top:16px;padding:10px 22px;background:linear-gradient(135deg,var(--teal),var(--navy-light));color:var(--white);border-radius:50px;font-size:.85rem;font-weight:600;text-decoration:none">Voir le catalogue</a>
+      body.innerHTML = `
+        <div class="cd__emptybox">
+          <span class="cd__emptyic">${CART_ICON_SVG(34)}</span>
+          <b>Votre panier est vide</b>
+          <p>Parcourez le catalogue et ajoutez vos articles en un clic.</p>
+          <a class="lcf-btn lcf-btn--primary" href="catalogue.html">Voir le catalogue</a>
         </div>`;
-      footer.innerHTML = '';
       return;
     }
 
-    container.innerHTML = items.map(item => {
-      const lineTotal = item.priceNum > 0
-        ? formatDT(item.priceNum * item.qty)
-        : item.price || 'Sur devis';
-      const unitLabel = item.priceNum > 0 && item.qty > 1
-        ? `<span style="font-size:.72rem;color:var(--gray-400);font-weight:400">${item.price} × ${item.qty}</span>`
-        : '';
-      const tierBadge = item.tierLabel
-        ? `<span style="display:inline-block;margin-top:2px;background:rgba(43,190,200,.14);color:var(--teal-dark);font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:50px">${item.tierLabel}</span>`
-        : '';
-      const step = Cart.qtyStep(item);
-      return `
-      <div style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--gray-100)" id="drawer-item-${item.cartId}">
-        <div style="width:46px;height:46px;background:linear-gradient(135deg,rgba(43,190,200,.12),rgba(27,78,122,.08));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">${item.icon}</div>
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:1px">
-            <div style="font-size:.85rem;font-weight:700;color:var(--navy-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.name}</div>
-            ${item.code ? `<span style="font-size:.6rem;font-weight:700;color:#94a3b8;background:#f1f5f9;border-radius:4px;padding:1px 5px;white-space:nowrap;flex-shrink:0">${item.code}</span>` : ''}
-          </div>
-          ${item.variant ? `<div style="font-size:.75rem;color:var(--gray-600);margin-bottom:4px">${item.variant}</div>` : ''}
-          ${tierBadge}
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:4px">
-            <div style="display:flex;flex-direction:column;gap:1px">
-              <div style="font-size:.85rem;font-weight:700;color:var(--teal-dark)">${lineTotal}</div>
-              ${unitLabel}
-            </div>
-            <div style="display:flex;align-items:center;gap:6px">
-              <button onclick="Cart.updateQty('${item.cartId}', ${item.qty - step})" style="width:24px;height:24px;border:1px solid var(--gray-200);border-radius:6px;background:var(--gray-50);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--gray-800)">−</button>
-              <span style="font-size:.85rem;font-weight:700;color:var(--navy-dark);min-width:20px;text-align:center">${item.qty}</span>
-              <button onclick="Cart.updateQty('${item.cartId}', ${item.qty + step})" style="width:24px;height:24px;border:1px solid var(--gray-200);border-radius:6px;background:var(--gray-50);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--gray-800)">+</button>
-              <button onclick="Cart.remove('${item.cartId}')" style="width:24px;height:24px;border:none;background:rgba(229,62,62,.08);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--error)" title="Supprimer">${TRASH_ICON_SVG(14)}</button>
-            </div>
-          </div>
-        </div>
-      </div>`;
+    let totalSavings = 0;
+
+    const linesHTML = items.map(item => {
+      const step    = Cart.qtyStep(item);
+      const minQty  = Cart.qtyMin(item);
+      const hasPromo = item.oldPriceNum > 0 && item.oldPriceNum > item.priceNum;
+      const refPrice = hasPromo ? item.oldPriceNum : (item.tierLabel ? item.basePriceNum : 0);
+      if (refPrice > item.priceNum) totalSavings += (refPrice - item.priceNum) * item.qty;
+
+      let unitHTML;
+      if (hasPromo) {
+        const pct = Math.round((1 - item.priceNum / item.oldPriceNum) * 100);
+        unitHTML = `<s>${formatDT(item.oldPriceNum)}</s>${formatDT(item.priceNum)} / pièce <span class="cd__tag cd__tag--promo">Promo -${pct} %</span>`;
+      } else if (item.tierLabel) {
+        unitHTML = `${formatDT(item.priceNum)} / pièce <span class="cd__tag cd__tag--pro">${item.tierLabel}</span>`;
+      } else {
+        unitHTML = item.priceNum > 0 ? `${formatDT(item.priceNum)} / pièce` : (item.price || 'Sur devis');
+      }
+
+      const lineTotalNum = item.priceNum * item.qty;
+      const totalHTML = item.priceNum > 0
+        ? `${formatNum(lineTotalNum)} <small>DT</small>`
+        : (item.price || 'Sur devis');
+
+      const imgHTML = item.img
+        ? `<img src="${item.img}" alt="">`
+        : `<span style="font-size:1.5rem;line-height:1">${item.icon}</span>`;
+
+      return `<div class="cd__line" id="drawer-item-${item.cartId}">
+  <div class="cd__img">${imgHTML}</div>
+  <div class="cd__info">
+    <div class="cd__top"><b class="cd__name">${item.name}</b>${item.code ? `<span class="cd__code">${item.code}</span>` : ''}</div>
+    ${item.variant ? `<span class="cd__var">${item.variant}</span>` : ''}
+    <span class="cd__unit">${unitHTML}</span>
+    <div class="cd__row">
+      <div class="cd__qty">
+        <button aria-label="Moins" ${item.qty <= minQty ? 'disabled' : ''} onclick="Cart.updateQty('${item.cartId}', ${item.qty - step})">−</button>
+        <input value="${item.qty}" aria-label="Quantité" inputmode="numeric" onchange="Cart.updateQty('${item.cartId}', parseInt(this.value)||${minQty})">
+        <button aria-label="Plus" onclick="Cart.updateQty('${item.cartId}', ${item.qty + step})">+</button>
+      </div>
+      <b class="cd__total">${totalHTML}</b>
+    </div>
+  </div>
+  <button class="cd__del" aria-label="Retirer ${item.name}" onclick="Cart.remove('${item.cartId}')">${DEL_ICON_SVG(16)}</button>
+</div>`;
     }).join('');
 
     const GROS_CATS = ['mousse-matelas', 'mousse-tabka', 'ressort'];
-    const grosArticle = items.some(i => GROS_CATS.includes(i.catId));
-    const LIVRAISON = grosArticle ? 0 : parseFloat(localStorage.getItem('5f_livraison_fee') || '9');
-    const subTotal  = items.reduce((s, i) => s + (i.priceNum * i.qty), 0);
-    const total     = (!grosArticle && subTotal > 0) ? subTotal + LIVRAISON : 0;
+    const grosArticle  = items.some(i => GROS_CATS.includes(i.catId));
+    const LIVRAISON    = grosArticle ? 0 : parseFloat(localStorage.getItem('5f_livraison_fee') || '9');
+    const subTotal     = items.reduce((s, i) => s + (i.priceNum * i.qty), 0);
+    const total        = (!grosArticle && subTotal > 0) ? subTotal + LIVRAISON : 0;
     const livraisonStr = grosArticle ? 'Sur devis' : formatDT(LIVRAISON);
-    footer.innerHTML = `
-      <div style="background:var(--gray-50);border-radius:var(--radius);padding:10px 14px;margin-bottom:10px">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:.83rem;margin-bottom:6px">
-          <span style="color:var(--gray-600)">Sous-total</span>
-          <span style="font-weight:600;color:var(--gray-800)">${subTotal > 0 ? formatDT(subTotal) : 'Sur devis'}</span>
+
+    const saveBannerHTML = totalSavings > 0
+      ? `<div class="cd__save">${SAVE_ICON_SVG(16)}<span>Vous économisez <b>${formatDT(totalSavings)}</b> grâce aux prix pro et aux promos</span></div>`
+      : '';
+
+    body.innerHTML = `
+      ${saveBannerHTML}
+      <div class="cd__list">${linesHTML}</div>
+      <footer class="cd__foot">
+        <div class="cd__sum">
+          <div><span>Sous-total</span><b>${subTotal > 0 ? formatDT(subTotal) : 'Sur devis'}</b></div>
+          <div><span>${TRUCK_ICON_SVG(16)} Livraison</span><b class="cd__ship">${livraisonStr}</b></div>
+          <div class="cd__grand"><span>Total TTC</span><b>${(!grosArticle && total > 0) ? `${formatNum(total)} <small>DT</small>` : 'Sur devis'}</b></div>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:.83rem;margin-bottom:8px">
-          <span style="color:var(--gray-600);display:inline-flex;align-items:center;gap:5px">${TRUCK_ICON_SVG(14)} Livraison</span>
-          <span style="font-weight:600;color:var(--teal-dark)">${livraisonStr}</span>
+        <a class="lcf-btn lcf-btn--primary cd__go" href="panier.html">Commander ${ARROW_ICON_SVG(18)}</a>
+        <div class="cd__links">
+          <button class="cd__cont" onclick="Cart.closeDrawer()">${BACK_ICON_SVG(16)} Continuer mes achats</button>
+          <button class="cd__empty" onclick="Cart.confirmClear()">Vider le panier</button>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--gray-200);padding-top:8px">
-          <span style="font-size:.88rem;font-weight:700;color:var(--navy-dark)">Total TTC</span>
-          <span style="font-family:'Raleway',sans-serif;font-size:1.15rem;font-weight:800;color:var(--navy-dark)">${(!grosArticle && total > 0) ? formatDT(total) : 'Sur devis'}</span>
-        </div>
-      </div>
-      <a href="panier.html" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:linear-gradient(135deg,var(--teal),var(--navy-light));color:var(--white);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;text-decoration:none;margin-bottom:8px;box-shadow:0 4px 16px rgba(43,190,200,.3)">
-        ${CART_ICON_SVG(16)} Voir mon panier & Commander
-      </a>
-      <button onclick="Cart.clear()" style="width:100%;padding:10px;background:transparent;border:1px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.82rem;color:var(--gray-600);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">${TRASH_ICON_SVG(13)} Vider le panier</button>`;
+        <p class="cd__pay">${CASH_ICON_SVG(16)} Paiement en espèces à la livraison</p>
+      </footer>`;
   },
 
   /* ================================================================

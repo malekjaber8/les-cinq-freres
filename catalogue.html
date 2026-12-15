@@ -1496,8 +1496,9 @@ function productCard(p, catId) {
   const isNouveaute = !isPromo && showcaseEntry && showcaseEntry.type === 'nouveaute';
   const hasFlatOldPrice = isPromo && p.oldPrice;
   let pct = null;
+  let oldNum = 0;
   if (hasFlatOldPrice) {
-    const oldNum = parseFloat((p.oldPrice||'').replace(/[^\d,]/g,'').replace(',','.')) || 0;
+    oldNum = parseFloat((p.oldPrice||'').replace(/[^\d,]/g,'').replace(',','.')) || 0;
     if (oldNum > 0) pct = Math.round((1 - priceNum / oldNum) * 100);
   }
   const promoBadge = isPromo
@@ -1537,7 +1538,7 @@ function productCard(p, catId) {
     : isOut
     ? `<button class="cc__add" disabled title="Rupture de stock" onclick="event.stopPropagation()">${SVG.cart} Ajouter</button>`
     : `<button class="cc__add" title="Ajouter au panier"
-        onclick="event.stopPropagation();if(!blockIfOutOfStock('${p.id}'))Cart.add({productId:'${p.id}',code:'${p.id}',catId:'${catId}',name:'${p.name.replace(/'/g,"\\'")}',variant:'${firstVariant}',price:'${p.price}',priceNum:${priceNum},qty:1,icon:'${icon}'})">${SVG.cart} Ajouter</button>`;
+        onclick="event.stopPropagation();if(!blockIfOutOfStock('${p.id}'))Cart.add({productId:'${p.id}',code:'${p.id}',catId:'${catId}',name:'${p.name.replace(/'/g,"\\'")}',variant:'${firstVariant}',price:'${p.price}',priceNum:${priceNum},oldPriceNum:${oldNum},qty:1,icon:'${icon}',img:'${(p.img||'').replace(/'/g,"\\'")}'})">${SVG.cart} Ajouter</button>`;
 
   return `<article class="cc${isOut?' cc--out':''}" onclick="openModal('${p.id}','${catId}')">
     <div class="cc__media"${imgMix}>
@@ -2679,10 +2680,12 @@ function renderModalBody() {
   const isPromo = !!p.promo;
   const vOldPrice = isPromo ? (p.oldPrices ? p.oldPrices[vParts.color] : p.oldPrice) : null;
   let promoPct = 0;
+  let modalOldNum = 0;
   if (vOldPrice) {
-    const oldNum = parsePriceStr(vOldPrice) || parseFloat(String(vOldPrice).replace(/[^\d.,]/g, '').replace(',', '.'));
-    if (oldNum > 0) promoPct = Math.round((1 - baseVariantPriceNum / oldNum) * 100);
+    modalOldNum = parsePriceStr(vOldPrice) || parseFloat(String(vOldPrice).replace(/[^\d.,]/g, '').replace(',', '.'));
+    if (modalOldNum > 0) promoPct = Math.round((1 - baseVariantPriceNum / modalOldNum) * 100);
   }
+  _pm.oldPriceNum = modalOldNum > 0 ? modalOldNum : 0;
 
   const pricing  = _pm.pricing;
   const colisage = pricing ? pricing.colisage : null;
@@ -2790,7 +2793,6 @@ function renderModalBody() {
       <div class="pm__trust">
         <span>${SVG.truck.replace('width="18" height="18"', 'width="15" height="15"')} Livraison rapide</span>
         <span>${SVG.check.replace('width="18" height="18"', 'width="15" height="15"')} Paiement à la livraison</span>
-        <span>${SVG.check.replace('width="18" height="18"', 'width="15" height="15"')} Retour sous 7 jours</span>
       </div>
     </div>`;
 
@@ -2962,7 +2964,8 @@ function addToCartFromModal() {
   Cart.add({
     productId: p.id, code: p.id, catId, name: p.name, variant,
     price: vPrice || p.price, priceNum: basePriceNum, basePriceNum,
-    tiers: pricing, colisage, qty, icon,
+    oldPriceNum: _pm.oldPriceNum || 0,
+    tiers: pricing, colisage, qty, icon, img: p.img || '',
   });
   closeModalBtn();
 }

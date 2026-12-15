@@ -150,7 +150,7 @@ body{margin:0}
 .open-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 4px #E6F4EC; flex: none; }
 
 .trustbar { border-bottom: 1px solid var(--border); }
-.trustbar .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.trustbar .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); padding-top: var(--space-6); padding-bottom: var(--space-6); }
 
 .sec { padding: var(--space-8) 0; }
 .sec--alt { background: var(--surface-alt); }
