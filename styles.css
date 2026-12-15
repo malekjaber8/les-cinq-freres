@@ -153,6 +153,8 @@ ul { list-style: none; }
   border: 2px solid var(--navy);
 }
 .btn-outline-navy:hover { background: var(--navy); color: var(--white); }
+.show-more-btn { background: transparent; color: var(--navy); border: 2px solid var(--navy); border-radius: var(--radius); padding: 10px 24px; font: 600 .85rem/1 var(--font-sans, inherit); cursor: pointer; transition: var(--transition); }
+.show-more-btn:hover { background: var(--navy); color: var(--white); }
 .btn-lg { padding: 16px 36px; font-size: 1.05rem; }
 
 /* ============================== NAVBAR ============================== */
@@ -830,10 +832,14 @@ footer {
 }
 .toast.error { border-color: var(--error); }
 .toast.success { border-color: var(--success); }
-.toast .t-icon { font-size: 1.2rem; }
+.toast.warning { border-color: #D69E2E; }
+.toast .t-icon { display: flex; flex: none; color: var(--teal); }
+.toast.success .t-icon { color: var(--success); }
+.toast.error .t-icon { color: var(--error); }
+.toast.warning .t-icon { color: #D69E2E; }
 .toast .t-text strong { display: block; font-size: .88rem; font-weight: 600; color: var(--gray-800); }
 .toast .t-text span   { font-size: .8rem; color: var(--gray-600); }
-.toast .t-close { margin-left: auto; cursor: pointer; color: var(--gray-400); font-size: 1rem; }
+.toast .t-close { margin-left: auto; cursor: pointer; color: var(--gray-400); display: flex; flex: none; }
 @keyframes slideIn { from { transform: translateX(110%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
 /* ============================== RESPONSIVE ============================== */

@@ -50,15 +50,21 @@ document.addEventListener('DOMContentLoaded', function() {
   }, { passive: true });
 });
 
+function _svgIcon(inner, size = 18) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+}
+const EYE_SVG     = _svgIcon('<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>');
+const EYE_OFF_SVG = _svgIcon('<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>');
+
 // Toggle password visibility
 function togglePass(inputId, btn) {
   const input = document.getElementById(inputId);
   if (input.type === 'password') {
     input.type = 'text';
-    btn.textContent = '🙈';
+    btn.innerHTML = EYE_OFF_SVG;
   } else {
     input.type = 'password';
-    btn.textContent = '👁️';
+    btn.innerHTML = EYE_SVG;
   }
 }
 
@@ -70,7 +76,7 @@ function checkStrength(val) {
   if (!bars[0]) return;
 
   const colors = { 1: '#E53E3E', 2: '#DD6B20', 3: '#D69E2E', 4: '#38A169' };
-  const labels = { 0: 'Entrez un mot de passe', 1: 'Très faible', 2: 'Faible', 3: 'Moyen', 4: 'Fort ✅' };
+  const labels = { 0: 'Entrez un mot de passe', 1: 'Très faible', 2: 'Faible', 3: 'Moyen', 4: 'Fort' };
 
   let score = 0;
   if (val.length >= 8)  score++;
@@ -90,16 +96,21 @@ function showToast(type, title, message, duration = 4000) {
   const container = document.getElementById('toastContainer');
   if (!container) return;
 
-  const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
+  const icons = {
+    success: _svgIcon('<path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>'),
+    error:   _svgIcon('<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>'),
+    info:    _svgIcon('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),
+    warning: _svgIcon('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>'),
+  };
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
   toast.innerHTML = `
-    <span class="t-icon">${icons[type] || 'ℹ️'}</span>
+    <span class="t-icon">${icons[type] || icons.info}</span>
     <div class="t-text">
       <strong>${title}</strong>
       ${message ? `<span>${message}</span>` : ''}
     </div>
-    <span class="t-close" onclick="this.closest('.toast').remove()">✕</span>
+    <span class="t-close" onclick="this.closest('.toast').remove()">${_svgIcon('<path d="M18 6 6 18M6 6l12 12"/>', 14)}</span>
   `;
   container.appendChild(toast);
   setTimeout(() => { if (toast.parentNode) toast.remove(); }, duration);

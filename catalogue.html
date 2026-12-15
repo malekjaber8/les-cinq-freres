@@ -1243,6 +1243,26 @@ function _sep(icon, title, color) {
   </div>`;
 }
 
+/* ── Grille plafonnée à `limit` cartes avec bouton "Afficher plus (X restants)" (vue "Tous les Articles") ──
+   Retourne { cards, more } : `cards` va DANS le conteneur .prod-grid, `more` (le bouton) va APRÈS, en dehors de la grille. */
+function _capGrid(products, cid, limit) {
+  limit = limit || 20;
+  if (products.length <= limit) return { cards: products.map(p => productCard(p, cid)).join(''), more: '' };
+  const shown = products.slice(0, limit).map(p => productCard(p, cid)).join('');
+  const rest  = products.slice(limit);
+  const restId = 'more-' + cid + '-' + Math.random().toString(36).slice(2, 7);
+  const restHtml = rest.map(p => productCard(p, cid)).join('');
+  return {
+    cards: shown + `<div class="more-items" id="${restId}" style="display:none">${restHtml}</div>`,
+    more: `<div style="text-align:center;margin-top:16px"><button class="show-more-btn" type="button" data-target="${restId}" onclick="showMoreGrid(this)">Afficher plus (${rest.length} restant${rest.length > 1 ? 's' : ''})</button></div>`,
+  };
+}
+function showMoreGrid(btn) {
+  const target = document.getElementById(btn.dataset.target);
+  if (target) target.style.display = 'contents';
+  btn.closest('div').remove();
+}
+
 function renderAll(content) {
   let html = `<div class="sec-header"><div><h2>${SVG.home.replace('width="18" height="18"','width="20" height="20"')} Tous les Articles</h2><p>Explorez notre catalogue complet</p></div></div>`;
 
@@ -1283,9 +1303,10 @@ function renderAll(content) {
   ['pietement','chaise','socle'].forEach(cid => {
     const cat = catalogue[cid];
     if (!cat || !cat.products) return;
+    const g = _capGrid(cat.products, cid);
     html += `<div style="margin-bottom:32px">
       <div class="sec-header"><div><h2><span style="display:inline-flex;vertical-align:-3px;margin-right:4px">${catIconSvg(cid)}</span>${cat.label}</h2><p>${cat.desc||''}</p></div><span class="item-count">${cat.products.length} articles</span></div>
-      <div class="prod-grid cgrid">${cat.products.map(p => productCard(p, cid)).join('')}</div>
+      <div class="prod-grid cgrid">${g.cards}</div>${g.more}
     </div>`;
   });
 
@@ -1368,9 +1389,10 @@ function renderAll(content) {
   html += _sep(SVG.mirror, 'Décoration & Finition', '#C2185B');
   const mir = catalogue['miroirs'];
   if (mir && mir.products) {
+    const gMir = _capGrid(mir.products, 'miroirs');
     html += `<div style="margin-bottom:32px">
       <div class="sec-header"><div><h2><span style="display:inline-flex;vertical-align:-3px;margin-right:4px">${catIconSvg('miroirs')}</span>${mir.label}</h2><p>${mir.desc||''}</p></div><span class="item-count">${mir.products.length} articles</span></div>
-      <div class="prod-grid cgrid">${mir.products.map(p => productCard(p, 'miroirs')).join('')}</div>
+      <div class="prod-grid cgrid">${gMir.cards}</div>${gMir.more}
     </div>`;
   }
 

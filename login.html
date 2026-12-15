@@ -11,88 +11,198 @@
   <meta property="og:image"       content="https://magasinlescinqfreres.com/logo.png">
   <meta name="robots"             content="noindex,nofollow">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/design.css">
   <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    .authwrap { background: linear-gradient(180deg, #EAF2F9, var(--surface-alt)); padding: var(--space-8) 0; }
+    .auth { display: grid; grid-template-columns: 1fr 1fr; max-width: 1080px; margin: 0 auto; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(18,47,75,.18); background: var(--surface); }
+    .auth__side, .auth__main { min-width: 0; }
+    .auth__side { position: relative; padding: var(--space-7); color: var(--surface); background: linear-gradient(160deg, var(--navy-900), var(--navy-700)); overflow: hidden; display: flex; flex-direction: column; }
+    .auth__side::before { content: ""; position: absolute; right: -140px; top: -140px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(43,190,200,.3), transparent 70%); }
+    .auth__side::after { content: ""; position: absolute; left: -60px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; border: 36px solid rgba(43,190,200,.12); }
+    .auth__side > * { position: relative; z-index: 1; }
+    .auth__logo { display: inline-flex; align-items: center; gap: var(--space-3); font: 700 17px/20px var(--font-sans); }
+    .auth__logo img { height: 48px; background: var(--surface); border-radius: var(--radius-sm); padding: 3px; }
+    .auth__side h2 { font: 700 32px/40px var(--font-sans); letter-spacing: -.01em; margin: var(--space-7) 0 var(--space-3); }
+    .auth__side h2 span { color: var(--teal-300); }
+    .auth__side p { color: var(--on-dark-muted); margin: 0 0 var(--space-6); }
+    .perks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+    .perks li { display: flex; gap: var(--space-3); align-items: center; }
+    .perks .gi { width: 40px; height: 40px; flex: none; }
+    .perks b { display: block; font: 600 15px/20px var(--font-sans); }
+    .perks span { font: 400 13px/18px var(--font-sans); color: var(--on-dark-muted); }
+    .auth__proof { margin-top: auto; padding-top: var(--space-6); display: flex; align-items: center; gap: var(--space-3); }
+    .auth__proof .avs { display: flex; }
+    .auth__proof .avs i { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 700 13px/1 var(--font-sans); color: var(--navy-900); border: 2px solid var(--navy-700); margin-left: -8px; font-style: normal; }
+    .auth__proof .avs i:first-child { margin-left: 0; }
+    .auth__proof b { display: block; font: 700 15px/20px var(--font-sans); } .auth__proof span { font: 400 12px/16px var(--font-sans); color: var(--on-dark-muted); }
+    .auth__main { padding: var(--space-7); display: flex; flex-direction: column; justify-content: center; }
+    .auth__main h1 { font: 700 28px/36px var(--font-sans); margin: 0 0 4px; color: var(--navy-900); }
+    .auth__main .sub { margin: 0 0 var(--space-5); color: var(--ink-muted); }
+    .aform { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-4); }
+    .pw { position: relative; } .pw .lcf-input, .pw input { padding-right: 44px; }
+    .pw button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; background: none; color: var(--ink-muted); cursor: pointer; border-radius: 50%; display: grid; place-items: center; }
+    .icoinput { position: relative; } .icoinput > svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); } .icoinput .lcf-input, .icoinput input { padding-left: 40px; }
+    .arow { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); font: 400 14px/20px var(--font-sans); }
+    .arow .check { display: flex; align-items: center; gap: 8px; color: var(--ink-muted); cursor: pointer; }
+    .arow a { color: var(--navy-700); font-weight: 600; text-decoration: none; }
+    .aform .btn-submit { width: 100%; }
+    .aform .lcf-btn--whatsapp { white-space: normal; height: auto; min-height: 48px; padding: 10px var(--space-4); text-align: center; line-height: 1.3; }
+    .or { display: flex; align-items: center; gap: var(--space-3); color: var(--ink-subtle); font: 500 13px/1 var(--font-sans); margin: var(--space-2) 0; }
+    .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .legal2 { font: 400 12px/18px var(--font-sans); color: var(--ink-muted); text-align: center; margin: var(--space-4) 0 0; }
+    .req { color: var(--promo); }
+    .lcf-input.error, .lcf-select.error { border-color: var(--error); }
+    @media (max-width: 900px) {
+      .auth { grid-template-columns: 1fr; }
+      .auth__side { padding: var(--space-6); }
+      .auth__side h2 { margin-top: var(--space-5); font-size: 26px; line-height: 32px; }
+      .perks { grid-template-columns: 1fr 1fr; }
+      .auth__proof { display: none; }
+    }
+    @media (max-width: 720px) {
+      .authwrap { padding: var(--space-4) 0 var(--space-7); }
+      .auth { border-radius: var(--radius-lg); }
+      .auth__main { padding: var(--space-5) var(--space-4); }
+      .perks { grid-template-columns: 1fr; }
+      .auth__side p { margin-bottom: var(--space-4); }
+    }
+  </style>
 </head>
 <body>
-<div class="auth-page">
 
-  <!-- LEFT PANEL -->
-  <div class="auth-left">
-    <img src="magasin.jpg" alt="Notre Magasin" class="store-bg">
-    <a href="index.html" class="auth-left-logo">
-      <img src="logo.png" alt="Logo">
-      <div>
-        <div class="brand">Les Cinq Frères</div>
-        <div class="sub">Société Magasin • Tunisie</div>
-      </div>
-    </a>
-    <div class="auth-left-content">
-      <h2>Bienvenue sur votre <span>Espace Client</span> Professionnel</h2>
-      <p>Accédez à votre catalogue personnalisé, suivez vos commandes et bénéficiez de vos tarifs professionnels.</p>
-      <div class="auth-features">
-        <div class="auth-feature"><div class="icon-wrap">📦</div><div class="text"><strong>Catalogue complet</strong><span>100+ références produits</span></div></div>
-        <div class="auth-feature"><div class="icon-wrap">💰</div><div class="text"><strong>Prix professionnels</strong><span>Tarifs dégressifs</span></div></div>
-        <div class="auth-feature"><div class="icon-wrap">📋</div><div class="text"><strong>Suivi commandes</strong><span>Statut en temps réel</span></div></div>
-        <div class="auth-feature"><div class="icon-wrap">🎁</div><div class="text"><strong>Programme fidélité</strong><span>Points et récompenses</span></div></div>
+<div class="lcf hp">
+
+<div class="topbar"><div class="wrap">
+  <div class="tb-left"><span><svg class="lcf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> Livraison partout en Tunisie</span><span class="sep"></span><span><svg class="lcf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Paiement à la livraison</span></div>
+  <div class="tb-right"><a href="tel:+21626068664"><svg class="lcf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 26 068 664</a><span class="sep"></span><span class="lang"><svg class="lcf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> <b>FR</b>&nbsp;·&nbsp;عربي</span></div>
+</div></div>
+
+<header class="hdr hdr--dark"><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.png" alt="Société Magasin Les Cinq Frères"><span><b>Les Cinq Frères</b><small>Fournitures pour tapissiers</small></span></a>
+  <nav class="nav" aria-label="Navigation principale"><a href="catalogue.html">Catalogue</a><a href="index.html#calc">Mousse sur mesure</a><a href="index.html#pro">Espace pro</a><a href="index.html#showrooms">Showrooms</a></nav>
+  <div class="hdr-actions">
+    <div class="lcf-acct" id="navAccount">
+      <button class="iconbtn" id="navAccountBtn" aria-label="Mon compte" aria-haspopup="true" aria-expanded="false"><svg class="lcf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="count" id="navCmdCount" style="display:none">0</span></button>
+      <div class="lcf-acct__menu" id="navAccountMenu">
+        <a href="login.html" id="navLoginBtn">Connexion</a>
+        <a href="register.html" id="navRegBtn">Créer un compte</a>
+        <a href="commandes.html" id="navCmdBtn" style="display:none">Mes commandes</a>
+        <a href="dashboard.html" id="navAdminBtn" style="display:none">Tableau de bord</a>
       </div>
     </div>
+    <a class="iconbtn" href="panier.html" aria-label="Mon panier"><svg class="lcf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="count cart-badge" style="display:none">0</span></a>
+    <button class="iconbtn burger" id="hamburger" aria-label="Menu"><svg class="lcf-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
+</div></header>
 
-  <!-- RIGHT PANEL -->
-  <div class="auth-right">
-    <div class="auth-form-wrap">
-      <a href="index.html" class="back-link">← Retour à l'accueil</a>
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-menu-close" id="menuClose">×</span>
+  <a href="catalogue.html">Catalogue</a>
+  <a href="index.html#calc">Mousse sur mesure</a>
+  <a href="index.html#pro">Espace pro</a>
+  <a href="index.html#showrooms">Showrooms</a>
+  <a href="panier.html">Mon panier</a>
+  <a href="commandes.html">Mes commandes</a>
+  <a href="login.html" id="navLoginBtnMob">Connexion</a>
+  <a href="register.html" class="btn btn-primary" id="navRegBtnMob">Créer un compte</a>
+</div>
 
-      <div class="form-header">
-        <h1 id="formTitle">Connexion</h1>
-        <p id="formSub">Entrez vos identifiants pour accéder à votre compte</p>
+<script>
+(function() {
+  const s = JSON.parse(localStorage.getItem('5f_session') || 'null');
+  if (s) {
+    document.getElementById('navLoginBtn').style.display = 'none';
+    document.getElementById('navRegBtn').style.display   = 'none';
+    const loginMob = document.getElementById('navLoginBtnMob'), regMob = document.getElementById('navRegBtnMob');
+    if (loginMob) loginMob.style.display = 'none';
+    if (regMob) regMob.style.display = 'none';
+    if (s.role === 'admin') {
+      document.getElementById('navAdminBtn').style.display = '';
+    } else {
+      const btnCmd = document.getElementById('navCmdBtn');
+      btnCmd.style.display = '';
+      const orders = JSON.parse(localStorage.getItem('5f_orders') || '[]');
+      const count  = orders.filter(o => o.clientId === s.id).length;
+      if (count > 0) {
+        const badge = document.getElementById('navCmdCount');
+        badge.textContent = count;
+        badge.style.display = '';
+      }
+    }
+  }
+  const btn  = document.getElementById('navAccountBtn');
+  const menu = document.getElementById('navAccountMenu');
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.classList.contains('open')) return;
+    if (!document.getElementById('navAccount').contains(e.target)) {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.getElementById('hamburger').onclick = () => document.getElementById('mobileMenu').classList.add('open');
+  document.getElementById('menuClose').onclick = () => document.getElementById('mobileMenu').classList.remove('open');
+})();
+</script>
+
+<div class="authwrap"><div class="wrap"><div class="auth">
+  <aside class="auth__side">
+    <span class="auth__logo"><img src="logo.png" alt="">Les Cinq Frères</span>
+    <h2>Votre <span>espace client</span> professionnel</h2>
+    <p>Connectez-vous pour commander plus vite et profiter de vos avantages.</p>
+    <ul class="perks">
+      <li><span class="gi"><svg class="lcf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span><div><b>Prix professionnels</b><span>Tarifs dégressifs selon les quantités</span></div></li>
+      <li><span class="gi"><svg class="lcf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><div><b>Suivi de commandes</b><span>Statut et historique en temps réel</span></div></li>
+      <li><span class="gi"><svg class="lcf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span><div><b>Factures et bons de livraison</b><span>Téléchargeables à tout moment</span></div></li>
+      <li><span class="gi"><svg class="lcf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><div><b>Conseiller dédié</b><span>Une réponse rapide sur WhatsApp</span></div></li>
+    </ul>
+    <div class="auth__proof"><div class="avs"><i style="background:#5DD4DC">M</i><i style="background:#E3F6F7">S</i><i style="background:#2BBEC8">K</i><i style="background:#B9C9DA">A</i></div><div><b>500+ professionnels</b><span>tapissiers et fabricants nous font confiance</span></div></div>
+  </aside>
+  <main class="auth__main">
+    <h1 id="formTitle">Connexion</h1>
+    <p class="sub" id="formSub">Entrez vos identifiants pour accéder à votre compte</p>
+
+    <div class="form-alert" id="formAlert"><span id="alertIcon"></span><span id="alertMsg"></span></div>
+
+    <form class="aform" id="loginForm" novalidate>
+      <div class="lcf-field">
+        <label for="email">Adresse e-mail</label>
+        <div class="icoinput"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><input type="email" id="email" class="lcf-input" placeholder="exemple@email.com" autocomplete="email"></div>
+        <div class="field-error" id="emailError">Adresse email invalide.</div>
       </div>
 
-      <!-- Role Selector supprimé : rôle détecté automatiquement -->
-
-      <div class="form-alert" id="formAlert"><span id="alertIcon"></span><span id="alertMsg"></span></div>
-
-      <form id="loginForm" novalidate>
-        <div class="form-group">
-          <label for="email">Adresse Email</label>
-          <div class="input-wrap">
-            <span class="input-icon">✉️</span>
-            <input type="email" id="email" placeholder="exemple@email.com" autocomplete="email">
-          </div>
-          <div class="field-error" id="emailError">Adresse email invalide.</div>
+      <div class="lcf-field">
+        <label for="password">Mot de passe</label>
+        <div class="pw">
+          <input type="password" id="password" class="lcf-input" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" aria-label="Afficher le mot de passe" onclick="togglePass('password',this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
+        <div class="field-error" id="passwordError">Mot de passe requis.</div>
+      </div>
 
-        <div class="form-group">
-          <label for="password">Mot de Passe</label>
-          <div class="input-wrap">
-            <span class="input-icon">🔒</span>
-            <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
-            <span class="toggle-pass" onclick="togglePass('password',this)">👁️</span>
-          </div>
-          <div class="field-error" id="passwordError">Mot de passe requis.</div>
-        </div>
+      <div class="arow">
+        <label class="check"><input type="checkbox" id="rememberMe"> Se souvenir de moi</label>
+        <a href="#" onclick="forgotPassword(event)">Mot de passe oublié ?</a>
+      </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px">
-          <label style="display:flex;align-items:center;gap:8px;font-size:.83rem;color:var(--gray-600);cursor:pointer">
-            <input type="checkbox" id="rememberMe" style="accent-color:var(--teal);width:15px;height:15px">
-            Se souvenir de moi
-          </label>
-          <a href="#" style="font-size:.83rem;color:var(--teal-dark);font-weight:500" onclick="forgotPassword(event)">Mot de passe oublié ?</a>
-        </div>
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <span class="btn-text">Se connecter</span>
+        <span class="spinner"></span>
+      </button>
 
-        <button type="submit" class="btn-submit" id="submitBtn">
-          <span class="btn-text">Se Connecter</span>
-          <span class="spinner"></span>
-        </button>
-      </form>
+      <div class="or">ou</div>
+      <a class="lcf-btn lcf-btn--whatsapp" href="https://wa.me/21626068664" target="_blank" rel="noopener"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Commander sans compte sur WhatsApp</a>
+    </form>
 
-      <div class="form-divider"><span>Pas encore de compte ?</span></div>
-      <a href="register.html" class="btn" style="width:100%;justify-content:center;background:var(--gray-50);border:1.5px solid var(--gray-200);color:var(--navy-dark);border-radius:var(--radius);padding:12px">
-        <span>🚀</span> Créer un compte gratuitement
-      </a>
+    <p class="legal2">Pas encore client ? <a href="register.html" style="color:var(--navy-700);font-weight:600">Créez votre compte gratuitement</a></p>
+  </main>
+</div></div></div>
 
-    </div>
-  </div>
 </div>
 
 <div class="toast-container" id="toastContainer"></div>
@@ -130,16 +240,6 @@
     }
   })();
 
-  function selectRole(btn) {
-    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentRole = btn.dataset.role;
-    document.getElementById('formTitle').textContent = currentRole === 'admin' ? 'Accès Administrateur' : 'Connexion';
-    document.getElementById('formSub').textContent   = currentRole === 'admin'
-      ? 'Connectez-vous au tableau de bord de gestion'
-      : 'Entrez vos identifiants pour accéder à votre compte';
-  }
-
   document.getElementById('loginForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const email    = document.getElementById('email').value.trim().toLowerCase();
@@ -172,7 +272,7 @@
       btn.classList.remove('loading');
       btn.disabled = false;
       localStorage.setItem('5f_session', JSON.stringify({ id: user.id, role: user.role }));
-      showAlert('success', '✅', `Bienvenue ${user.firstName} ! Redirection…`);
+      showAlert('success', 'Bienvenue ' + user.firstName + ' ! Redirection…');
       setTimeout(() => {
         if (user.role === 'admin') {
           window.location.href = 'dashboard.html';
@@ -186,7 +286,7 @@
     function onLoginFail() {
       btn.classList.remove('loading');
       btn.disabled = false;
-      showAlert('error', '❌', 'Email ou mot de passe incorrect. Vérifiez vos identifiants.');
+      showAlert('error', 'Email ou mot de passe incorrect. Vérifiez vos identifiants.');
     }
 
     function loginViaLocalStorage() {
@@ -225,11 +325,13 @@
     }
   });
 
-  function showAlert(type, icon, msg) {
+  function showAlert(type, msg) {
     const el = document.getElementById('formAlert');
     el.className = `form-alert ${type} show`;
-    document.getElementById('alertIcon').textContent = icon;
-    document.getElementById('alertMsg').textContent  = msg;
+    document.getElementById('alertIcon').innerHTML = type === 'success'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>';
+    document.getElementById('alertMsg').textContent = msg;
   }
 
   function forgotPassword(e) {

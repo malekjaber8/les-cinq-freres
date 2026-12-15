@@ -364,7 +364,7 @@ body{margin:0}
   .facts { gap: var(--space-4); justify-content: space-between; }
   .facts b { font-size: 22px; line-height: 28px; }
   .float--a { left: 12px; bottom: 12px; } .float--b { display: none; }
-  .trustbar .wrap { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .trustbar .wrap { grid-template-columns: 1fr; gap: var(--space-4); }
   .sec { padding: var(--space-7) 0; }
   .lcf-sechead { flex-direction: column; align-items: flex-start; }
   .lcf-sechead h2, .calc__text h2, .pro h2, .cta-band h2 { font-size: 24px; line-height: 32px; }
@@ -378,8 +378,9 @@ body{margin:0}
   .cta-band { flex-direction: column; align-items: flex-start; padding: var(--space-5); }
   .ftr .cols { grid-template-columns: 1fr; }
   .ftr .legal { flex-direction: column; }
-  .wa-fab { right: 16px; bottom: 16px; width: 56px; padding: 0; justify-content: center; }
+  .wa-fab { right: 14px; bottom: 14px; width: 44px; height: 44px; padding: 0; justify-content: center; }
   .wa-fab span { display: none; }
+  .wa-fab svg { width: 20px; height: 20px; }
   .tabs { overflow-x: auto; max-width: 100%; }
 }
 

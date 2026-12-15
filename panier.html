@@ -12,84 +12,88 @@
   <meta property="og:image"       content="https://magasinlescinqfreres.com/logo.png">
   <meta name="twitter:card"       content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/design.css">
   <link rel="icon" type="image/png" href="logo.png">
   <style>
-    body { background:var(--gray-50); }
-
-    .panier-nav {
-      background:linear-gradient(135deg, var(--navy-dark), var(--teal-dark)); border-bottom:none;
-      padding:0 28px; height:64px;
-      display:flex; align-items:center; justify-content:space-between;
-      position:sticky; top:0; z-index:200; box-shadow:0 2px 12px rgba(18,47,75,.3);
+    .cartbg { background: linear-gradient(180deg, #EAF2F9 0, var(--surface-alt) 260px); }
+    .crumbs { font: 400 13px/18px var(--font-sans); color: var(--ink-muted); padding: var(--space-4) 0; display: flex; gap: 6px; flex-wrap: wrap; }
+    .crumbs a { text-decoration: none; } .crumbs a:hover { color: var(--navy-700); }
+    .crumbs b { color: var(--navy-900); font-weight: 500; }
+    .pagehead { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0 var(--space-6); flex-wrap: wrap; }
+    .pagehead h1 { font: 700 36px/44px var(--font-sans); margin: 0; letter-spacing: -.01em; }
+    .pagehead h1 span { font-weight: 500; color: var(--ink-muted); font-size: 20px; }
+    .steps { display: flex; align-items: center; gap: var(--space-3); list-style: none; margin: 0; padding: 0; font: 600 14px/20px var(--font-sans); color: var(--ink-muted); }
+    .steps li { display: flex; align-items: center; gap: var(--space-2); }
+    .steps li b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-alt); border: 1px solid var(--border); font-size: 13px; }
+    .steps li.on { color: var(--navy-900); } .steps li.on b { background: linear-gradient(135deg, var(--teal-500), var(--navy-700)); color: var(--surface); border: 0; }
+    .steps .sep { width: 32px; height: 2px; background: var(--border); border-radius: 2px; }
+    .cartpage { display: grid; grid-template-columns: 1fr 380px; gap: var(--space-6); padding-bottom: var(--space-8); align-items: start; }
+    .cartpage > * { min-width: 0; }
+    .box { background: var(--surface); border-radius: var(--radius-lg); box-shadow: 0 8px 28px rgba(18,47,75,.08); padding: var(--space-5) var(--space-6); }
+    .box + .box { margin-top: var(--space-5); }
+    .box__head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+    .box__head h2 { display: flex; align-items: center; gap: var(--space-3); font: 700 20px/28px var(--font-sans); margin: 0; }
+    .box__head h2 .gi2 { width: 36px; height: 36px; border-radius: var(--radius-sm); display: grid; place-items: center; background: linear-gradient(135deg, var(--teal-500), var(--navy-700)); color: var(--surface); flex: none; }
+    .textbtn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; cursor: pointer; font: 600 14px/20px var(--font-sans); color: var(--ink-muted); padding: 6px; border-radius: var(--radius-sm); }
+    .textbtn:hover { color: var(--error); background: #FBE9E9; }
+    .line { display: grid; grid-template-columns: 88px 1fr auto auto auto; gap: var(--space-4); align-items: center; padding: var(--space-4) 0; border-top: 1px solid var(--border); }
+    .line__img { width: 88px; height: 88px; border-radius: var(--radius-md); background: radial-gradient(circle at 50% 45%, #fff 0 40%, #EEF4F9 75%); padding: 10px; flex: none; }
+    .line__img img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block; }
+    .line__img span { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--ink-subtle); }
+    .line__name { font: 600 16px/22px var(--font-sans); margin: 2px 0; }
+    .line__meta { font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+    .line__unit { font: 600 14px/20px var(--font-sans); color: var(--navy-900); margin-top: 4px; }
+    .line__unit s { color: var(--ink-muted); font-weight: 400; margin-left: 6px; }
+    .line__unit .lcf-badge { margin-left: 6px; height: 20px; }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: var(--radius-md); height: 48px; }
+    .qty button { width: 44px; height: 46px; border: 0; background: none; font: 600 18px/1 var(--font-sans); color: var(--navy-900); cursor: pointer; }
+    .qty input { width: 44px; border: 0; text-align: center; font: 600 16px/1 var(--font-sans); color: var(--navy-900); -moz-appearance: textfield; }
+    .qty--sm { height: 40px; } .qty--sm button { width: 36px; height: 38px; } .qty--sm input { width: 36px; }
+    .line__total { font: 700 18px/24px var(--font-sans); color: var(--navy-700); min-width: 110px; text-align: right; white-space: nowrap; }
+    .line__del { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--surface-alt); color: var(--ink-muted); display: grid; place-items: center; cursor: pointer; flex: none; }
+    .line__del:hover { background: #FBE9E9; color: var(--error); }
+    .box__foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .formgrid .full { grid-column: 1 / -1; }
+    .lcf-field textarea { min-height: 88px; padding: 10px var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); font: 400 15px/22px var(--font-sans); color: var(--navy-900); resize: vertical; width: 100%; box-sizing: border-box; }
+    .lcf-field textarea:focus { outline: none; border-color: var(--teal-500); box-shadow: 0 0 0 3px var(--teal-100); }
+    .req { color: var(--promo); }
+    .hint { font: 400 12px/16px var(--font-sans); color: var(--ink-muted); }
+    .client-info-card { display: flex; align-items: center; gap: 10px; background: var(--teal-100); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-5); font: 400 13px/18px var(--font-sans); color: var(--navy-900); }
+    .client-info-card.not-logged { background: var(--surface-alt); }
+    .client-badge { display: inline-flex; align-items: center; gap: 6px; font: 600 14px/20px var(--font-sans); }
+    .client-badge.ok  { color: var(--success); }
+    .summary { position: sticky; top: 96px; }
+    .summary .box { padding: var(--space-5); }
+    .sumrow { display: flex; justify-content: space-between; gap: var(--space-3); font: 400 15px/22px var(--font-sans); padding: 6px 0; color: var(--ink-muted); }
+    .sumrow b { color: var(--navy-900); font-weight: 600; }
+    .sumrow--save b { color: var(--success); }
+    .sumrow--total { border-top: 1px solid var(--border); margin-top: var(--space-2); padding-top: var(--space-4); align-items: baseline; }
+    .sumrow--total span { font: 600 16px/22px var(--font-sans); color: var(--navy-900); }
+    .sumrow--total b { font: 800 30px/34px var(--font-sans); color: var(--navy-700); }
+    .sumrow--total b small { font-size: 16px; }
+    .promo-in { display: flex; gap: var(--space-2); margin: var(--space-3) 0; }
+    .promo-in .lcf-input { text-transform: uppercase; letter-spacing: .06em; }
+    .summary .lcf-btn { width: 100%; height: 54px; font-size: 16px; }
+    .summary .lcf-btn + .lcf-btn { margin-top: var(--space-3); }
+    .paynote { display: flex; gap: var(--space-3); align-items: center; background: linear-gradient(135deg, var(--teal-100), #EEF4F9); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); margin: var(--space-4) 0; font: 500 14px/20px var(--font-sans); }
+    .paynote svg { color: var(--teal-700); flex: none; }
+    .mini2 { display: grid; gap: var(--space-2); margin-top: var(--space-4); font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+    .mini2 span { display: flex; gap: var(--space-2); align-items: center; } .mini2 svg { color: var(--teal-700); }
+    .docs { display: flex; gap: var(--space-3); align-items: flex-start; margin-top: var(--space-4); padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-alt); font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+    .docs b { display: block; color: var(--navy-900); font-size: 14px; margin-bottom: 2px; }
+    .docs svg { color: var(--navy-700); flex: none; }
+    .cart-empty { text-align: center; padding: var(--space-8) var(--space-4); }
+    .cart-empty p { font: 400 15px/24px var(--font-sans); color: var(--ink-muted); margin: 0 0 var(--space-5); }
+    @media (max-width: 1080px) { .cartpage { grid-template-columns: 1fr; } .summary { position: static; } }
+    @media (max-width: 720px) {
+      .pagehead h1 { font-size: 28px; line-height: 34px; } .steps { font-size: 12px; } .steps .sep { width: 14px; }
+      .box { padding: var(--space-4); }
+      .box__head { flex-wrap: wrap; } .box__head h2 { font-size: 18px; } .box__head .lcf-link { white-space: nowrap; }
+      .line { grid-template-columns: 72px 1fr auto; grid-template-areas: "img info del" "img qty total"; row-gap: var(--space-2); column-gap: var(--space-3); }
+      .line__img { width: 72px; height: 72px; grid-area: img; } .line > div:nth-child(2) { grid-area: info; } .line .qty { grid-area: qty; justify-self: start; } .line__total { grid-area: total; min-width: 0; font-size: 16px; } .line__del { grid-area: del; }
+      .formgrid { grid-template-columns: 1fr; }
     }
-    .panier-nav .logo { display:flex; align-items:center; gap:12px; }
-    .panier-nav .logo img { height:40px; border-radius:6px; background:rgba(255,255,255,.95); padding:3px; }
-    .panier-nav .logo .brand { font-family:'Poppins',sans-serif; font-weight:800; font-size:.95rem; color:#fff; }
-    .panier-nav .logo .sub   { font-size:.7rem; color:rgba(255,255,255,.75); }
-    .panier-nav .btn-outline-navy { color:#fff !important; border-color:rgba(255,255,255,.45) !important; background:rgba(255,255,255,.12) !important; }
-    .panier-nav .btn-outline-navy:hover { background:rgba(255,255,255,.25) !important; }
-
-    .panier-layout { max-width:780px; margin:32px auto; padding:0 24px; display:grid; grid-template-columns:1fr; gap:28px; align-items:start; }
-
-    /* --- Cart Table --- */
-    .cart-section { background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--gray-100); box-shadow:var(--shadow-sm); overflow:hidden; }
-    .cart-section-head { padding:20px 24px; border-bottom:1px solid var(--gray-100); display:flex; align-items:center; justify-content:space-between; }
-    .cart-section-head h2 { font-family:'Poppins',sans-serif; font-size:1.1rem; font-weight:800; color:var(--navy-dark); display:flex; align-items:center; gap:10px; }
-
-    .cart-table { width:100%; border-collapse:collapse; }
-    .cart-table th { text-align:left; font-size:.72rem; font-weight:700; color:var(--gray-600); text-transform:uppercase; letter-spacing:.06em; padding:12px 20px; background:var(--gray-50); }
-    .cart-table td { padding:16px 20px; border-top:1px solid var(--gray-100); vertical-align:middle; }
-    .cart-table tr:hover td { background:rgba(43,190,200,.03); }
-
-    .item-info { display:flex; align-items:center; gap:14px; }
-    .item-icon { width:50px; height:50px; background:linear-gradient(135deg,rgba(43,190,200,.12),rgba(27,78,122,.08)); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
-    .item-name { font-size:.88rem; font-weight:700; color:var(--navy-dark); margin-bottom:3px; }
-    .item-variant { font-size:.76rem; color:var(--gray-600); }
-    .item-note { font-size:.73rem; color:var(--teal-dark); margin-top:3px; font-style:italic; }
-
-    .qty-ctrl { display:flex; align-items:center; gap:6px; }
-    .qty-btn { width:28px; height:28px; border:1.5px solid var(--gray-200); border-radius:7px; background:var(--white); cursor:pointer; font-size:.95rem; display:flex; align-items:center; justify-content:center; color:var(--gray-800); transition:var(--transition); }
-    .qty-btn:hover { border-color:var(--teal); color:var(--teal); }
-    .qty-val { font-size:.88rem; font-weight:700; color:var(--navy-dark); min-width:28px; text-align:center; }
-
-    .price-cell { font-size:.9rem; font-weight:700; color:var(--navy-dark); }
-    .del-btn { background:rgba(229,62,62,.08); border:none; color:var(--error); width:32px; height:32px; border-radius:8px; cursor:pointer; font-size:.85rem; display:flex; align-items:center; justify-content:center; transition:var(--transition); }
-    .del-btn:hover { background:var(--error); color:var(--white); }
-
-    .cart-empty { text-align:center; padding:72px 20px; }
-    .cart-empty .e-icon { font-size:4rem; opacity:.3; margin-bottom:20px; }
-    .cart-empty h3 { font-size:1.1rem; font-weight:700; color:var(--gray-600); margin-bottom:8px; }
-    .cart-empty p  { font-size:.88rem; color:var(--gray-400); margin-bottom:24px; }
-
-    /* --- Order Summary --- */
-    .order-summary { background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--gray-100); box-shadow:var(--shadow-sm); }
-    .summary-head { background:linear-gradient(135deg,var(--navy-dark),var(--teal-dark)); padding:18px 22px; border-radius:var(--radius-lg) var(--radius-lg) 0 0; }
-    .summary-head h3 { font-family:'Poppins',sans-serif; font-size:1rem; font-weight:800; color:var(--white); margin-bottom:2px; }
-    .summary-head p  { font-size:.75rem; color:rgba(255,255,255,.7); }
-    .summary-body { padding:20px 22px; }
-    .summary-row { display:flex; justify-content:space-between; align-items:center; font-size:.85rem; margin-bottom:12px; }
-    .summary-row .lbl { color:var(--gray-600); }
-    .summary-row .val { font-weight:600; color:var(--gray-800); }
-    .summary-total { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-top:2px solid var(--gray-200); margin-top:8px; }
-    .summary-total .lbl { font-size:.95rem; font-weight:700; color:var(--navy-dark); }
-    .summary-total .val { font-family:'Poppins',sans-serif; font-size:1.3rem; font-weight:800; color:var(--teal-dark); }
-
-    /* --- Client Info --- */
-    .client-info-card { background:rgba(43,190,200,.06); border:1.5px solid rgba(43,190,200,.2); border-radius:var(--radius); padding:14px 16px; margin-bottom:16px; }
-    .client-info-card.not-logged { background:rgba(229,62,62,.05); border-color:rgba(229,62,62,.2); }
-    .client-badge { display:inline-flex; align-items:center; gap:6px; font-size:.78rem; font-weight:600; margin-bottom:8px; }
-    .client-badge.ok  { color:var(--success); }
-    .client-badge.err { color:var(--error); }
-
-    /* --- Checkout form --- */
-    .checkout-form { padding:0 22px 20px; }
-    .cf-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    .cf-group { margin-bottom:14px; }
-    @media(max-width:560px) { .cf-row { grid-template-columns:1fr; } }
-    .cf-group label { display:block; font-size:.78rem; font-weight:600; color:var(--gray-800); margin-bottom:5px; }
-    .cf-input { width:100%; padding:9px 12px; border:1.5px solid var(--gray-200); border-radius:var(--radius); font-family:'Poppins',sans-serif; font-size:.85rem; outline:none; transition:var(--transition); }
-    .cf-input:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(43,190,200,.1); }
-    .cf-select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%239BAFC5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; }
 
     .order-btn { width:100%; padding:14px; background:linear-gradient(135deg,var(--teal),var(--navy-light)); color:var(--white); border:none; border-radius:var(--radius); font-family:'Poppins',sans-serif; font-size:.95rem; font-weight:700; cursor:pointer; box-shadow:0 4px 16px rgba(43,190,200,.3); transition:var(--transition); display:flex; align-items:center; justify-content:center; gap:8px; }
     .order-btn:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(43,190,200,.4); }
@@ -162,307 +166,184 @@
       @page { margin:1.5cm; }
     }
 
-    @media(max-width:900px) {
-      .panier-layout { grid-template-columns:1fr; }
-      .order-summary { position:static; }
-    }
-
-    /* === Corrections mobile uniquement (n'affecte jamais le format bureau) === */
-    @media(max-width:768px) {
-      .panier-nav { flex-wrap:nowrap; height:auto; padding:10px 14px; justify-content:space-between; }
-      .panier-nav .logo img { height:42px; width:42px; object-fit:cover; object-position:top center; }
-      .panier-nav .logo .brand, .panier-nav .logo .sub { display:none; }
-      .panier-nav > div { width:auto; justify-content:flex-end; }
-      .panier-nav .btn { font-size:.74rem !important; padding:7px 10px !important; white-space:nowrap; }
-
-      .steps-inner { padding:12px 8px !important; }
-      .step-item { gap:5px !important; }
-      .step-circle { width:24px !important; height:24px !important; font-size:.65rem !important; }
-      .step-label { font-size:.62rem !important; }
-      .step-line { margin:0 4px !important; }
-
-      /* Tableau du panier -> liste empilée pour éviter le débordement horizontal */
-      .cart-table thead { display:none; }
-      .cart-table, .cart-table tbody, .cart-table tr { display:block; width:100%; }
-      .cart-table tr { padding:14px 16px; border-top:1px solid var(--gray-100); }
-      .cart-table td { display:block; padding:4px 0 !important; border-top:none !important; }
-      .cart-table td.price-cell::before { content:'Prix unit. : '; font-size:.68rem; color:var(--gray-600); font-weight:700; }
-      .cart-table td.price-cell ~ td.price-cell::before { content:'Sous-total : '; }
-      .cart-table td:has(.qty-ctrl) { margin:8px 0; }
-      .cart-table td:has(.del-btn) { text-align:right; margin-top:6px; }
-
-      .summary-row { font-size:.8rem; }
-      .summary-total .val { font-size:1.1rem; }
-
-      /* L'input code promo n'a pas de largeur min. par défaut -> forçait tout le récap à déborder */
-      #promoInput { min-width:0 !important; }
-      .order-summary, .summary-body, .summary-row, .panier-layout, .panier-layout > div { max-width:100%; min-width:0; }
-      .summary-row .lbl, .summary-row .val { min-width:0; word-break:break-word; }
-    }
-
-    /* ── Bloc Code Promo animé ── */
-    .promo-box {
-      position: relative;
-      border: 1.5px dashed #c1121f;
-      background: linear-gradient(135deg, rgba(255,82,82,.07), rgba(193,18,31,.03));
-      border-radius: 12px;
-      padding: 14px 14px 12px;
-      margin: 12px 0;
-      overflow: hidden;
-      animation: promoPulse 2.4s ease-in-out infinite;
-    }
-    .promo-box::before {
-      content: '';
-      position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
-      background: linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
-      animation: promoShine 3.4s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes promoPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(193,18,31,.16); }
-      50%      { box-shadow: 0 0 0 7px rgba(193,18,31,0); }
-    }
-    @keyframes promoShine {
-      0%   { left: -60%; }
-      45%  { left: 130%; }
-      100% { left: 130%; }
-    }
-    .promo-box-ribbon {
-      position: absolute; top: -1px; right: -1px;
-      background: linear-gradient(135deg, #ff5252, #c1121f);
-      color: #fff; font-size: .64rem; font-weight: 800;
-      padding: 4px 12px 4px 16px;
-      border-bottom-left-radius: 12px;
-      letter-spacing: .05em; text-transform: uppercase;
-      animation: promoWiggle 1.8s ease-in-out infinite;
-      z-index: 1;
-    }
-    @keyframes promoWiggle {
-      0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.08); }
-    }
-    .promo-box-label {
-      font-size: .78rem; font-weight: 700; color: var(--navy-dark);
-      margin-bottom: 9px; padding-right: 70px;
-    }
-    .promo-box-row { display: flex; gap: 8px; position: relative; z-index: 1; }
-    .promo-box-input {
-      flex: 1; min-width: 0; padding: 9px 12px;
-      border: 1.5px solid rgba(193,18,31,.3); border-radius: var(--radius);
-      font-family: 'Poppins', sans-serif; font-size: .85rem; font-weight: 700;
-      outline: none; text-transform: uppercase; letter-spacing: .03em; background: #fff;
-      transition: .2s;
-    }
-    .promo-box-input:focus { border-color: #c1121f; box-shadow: 0 0 0 3px rgba(193,18,31,.12); }
-    .promo-box-btn {
-      padding: 9px 18px; background: linear-gradient(135deg, #ff5252, #c1121f); color: #fff;
-      border: none; border-radius: var(--radius); font-family: 'Poppins', sans-serif;
-      font-size: .82rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(193,18,31,.3); transition: .2s;
-    }
-    .promo-box-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    @media (prefers-reduced-motion: reduce) {
-      .promo-box, .promo-box::before, .promo-box-ribbon { animation: none; }
-    }
   </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav class="panier-nav">
-  <a href="index.html" class="logo">
-    <img src="logo.png" alt="Logo">
-    <div><div class="brand">Les Cinq Frères</div><div class="sub">Mon Panier</div></div>
-  </a>
-  <div style="display:flex;align-items:center;gap:12px">
-    <a href="commandes.html" class="btn btn-outline-navy" style="padding:8px 14px;font-size:.83rem;position:relative">
-      📋 Mes Commandes
-      <span id="pnrCmdCount" style="display:none;position:absolute;top:-5px;right:-5px;background:#e53e3e;color:#fff;font-size:.6rem;font-weight:800;padding:2px 5px;border-radius:50px;min-width:16px;text-align:center"></span>
-    </a>
-    <a href="catalogue.html" class="btn btn-outline-navy" style="padding:8px 14px;font-size:.83rem">← Catalogue</a>
+<div class="lcf hp">
+
+<div class="topbar"><div class="wrap">
+  <div class="tb-left"><span><svg class="lcf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> Livraison partout en Tunisie</span><span class="sep"></span><span><svg class="lcf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Paiement à la livraison</span></div>
+  <div class="tb-right"><a href="tel:+21626068664"><svg class="lcf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 26 068 664</a><span class="sep"></span><span class="lang"><svg class="lcf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> <b>FR</b>&nbsp;·&nbsp;عربي</span></div>
+</div></div>
+
+<header class="hdr hdr--dark"><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.png" alt="Société Magasin Les Cinq Frères"><span><b>Les Cinq Frères</b><small>Fournitures pour tapissiers</small></span></a>
+  <nav class="nav" aria-label="Navigation principale"><a href="catalogue.html">Catalogue</a><a href="index.html#calc">Mousse sur mesure</a><a href="index.html#pro">Espace pro</a><a href="index.html#showrooms">Showrooms</a></nav>
+  <div class="hdr-actions">
+    <div class="lcf-acct" id="navAccount">
+      <button class="iconbtn" id="navAccountBtn" aria-label="Mon compte" aria-haspopup="true" aria-expanded="false"><svg class="lcf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="count" id="navCmdCount" style="display:none">0</span></button>
+      <div class="lcf-acct__menu" id="navAccountMenu">
+        <a href="login.html" id="navLoginBtn">Connexion</a>
+        <a href="register.html" id="navRegBtn">Créer un compte</a>
+        <a href="commandes.html" id="navCmdBtn" style="display:none">Mes commandes</a>
+        <a href="dashboard.html" id="navAdminBtn" style="display:none">Tableau de bord</a>
+      </div>
+    </div>
+    <a class="iconbtn" href="panier.html" aria-label="Mon panier"><svg class="lcf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="count cart-badge" style="display:none">0</span></a>
+    <a class="lcf-btn lcf-btn--primary lcf-btn--sm" href="catalogue.html"><svg class="lcf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> Continuer mes achats</a>
+    <button class="iconbtn burger" id="hamburger" aria-label="Menu"><svg class="lcf-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
-</nav>
+</div></header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-menu-close" id="menuClose">×</span>
+  <a href="catalogue.html">Catalogue</a>
+  <a href="index.html#calc">Mousse sur mesure</a>
+  <a href="index.html#pro">Espace pro</a>
+  <a href="index.html#showrooms">Showrooms</a>
+  <a href="panier.html">Mon panier</a>
+  <a href="commandes.html">Mes commandes</a>
+  <a href="login.html" id="navLoginBtnMob">Connexion</a>
+  <a href="register.html" class="btn btn-primary" id="navRegBtnMob">Créer un compte</a>
+</div>
 <script>
-(function(){
+(function() {
   const s = JSON.parse(localStorage.getItem('5f_session') || 'null');
-  if (!s || s.role === 'admin') return;
-  const orders = JSON.parse(localStorage.getItem('5f_orders') || '[]');
-  const count = orders.filter(o => o.clientId === s.id).length;
-  if (count > 0) {
-    const b = document.getElementById('pnrCmdCount');
-    b.textContent = count; b.style.display = '';
+  if (s) {
+    document.getElementById('navLoginBtn').style.display = 'none';
+    document.getElementById('navRegBtn').style.display   = 'none';
+    const loginMob = document.getElementById('navLoginBtnMob'), regMob = document.getElementById('navRegBtnMob');
+    if (loginMob) loginMob.style.display = 'none';
+    if (regMob) regMob.style.display = 'none';
+    if (s.role === 'admin') {
+      document.getElementById('navAdminBtn').style.display = '';
+    } else {
+      const btnCmd = document.getElementById('navCmdBtn');
+      btnCmd.style.display = '';
+      const orders = JSON.parse(localStorage.getItem('5f_orders') || '[]');
+      const count  = orders.filter(o => o.clientId === s.id).length;
+      if (count > 0) {
+        const badge = document.getElementById('navCmdCount');
+        badge.textContent = count;
+        badge.style.display = '';
+      }
+    }
   }
+  const btn  = document.getElementById('navAccountBtn');
+  const menu = document.getElementById('navAccountMenu');
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.classList.contains('open')) return;
+    if (!document.getElementById('navAccount').contains(e.target)) {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.getElementById('hamburger').onclick = () => document.getElementById('mobileMenu').classList.add('open');
+  document.getElementById('menuClose').onclick = () => document.getElementById('mobileMenu').classList.remove('open');
 })();
 </script>
 
-<!-- Breadcrumb -->
-<div style="max-width:1200px;margin:20px auto;padding:0 24px">
-  <div style="display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--gray-400)">
-    <a href="index.html" style="color:var(--teal-dark)">Accueil</a>
-    <span>›</span>
-    <a href="catalogue.html" style="color:var(--teal-dark)">Catalogue</a>
-    <span>›</span>
-    <span style="color:var(--gray-600);font-weight:600">Mon Panier</span>
-  </div>
-</div>
+<div class="cartbg"><main class="wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> / <a href="catalogue.html">Catalogue</a> / <b>Mon panier</b></nav>
+  <div class="pagehead"><h1>Mon panier <span id="cartCountLabel">0 article</span></h1>
+    <ol class="steps"><li class="on"><b>1</b>Panier</li><span class="sep"></span><li class="on"><b>2</b><span id="step2Label">Coordonnées</span></li><span class="sep"></span><li><b>3</b>Confirmation</li></ol></div>
 
-<!-- Steps -->
-<div class="checkout-steps" style="max-width:1200px;margin:0 auto 24px;padding:0 24px">
-  <div class="steps-inner" style="display:flex;align-items:center;gap:0;background:var(--white);border:1px solid var(--gray-100);border-radius:var(--radius-lg);padding:16px 24px;box-shadow:var(--shadow-sm)">
-    <div class="step-item" style="display:flex;align-items:center;gap:10px;flex:1">
-      <div class="step-circle" style="width:32px;height:32px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:.8rem;font-weight:700">1</div>
-      <span class="step-label" style="font-size:.85rem;font-weight:700;color:var(--teal-dark)">Panier</span>
-    </div>
-    <div class="step-line" style="flex:1;height:2px;background:var(--gray-200);margin:0 12px"></div>
-    <div class="step-item" style="display:flex;align-items:center;gap:10px;flex:1">
-      <div class="step-circle" style="width:32px;height:32px;background:var(--gray-200);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gray-600);font-size:.8rem;font-weight:700" id="step2Num">2</div>
-      <span class="step-label" style="font-size:.85rem;font-weight:600;color:var(--gray-600)" id="step2Label">Coordonnées</span>
-    </div>
-    <div class="step-line" style="flex:1;height:2px;background:var(--gray-200);margin:0 12px"></div>
-    <div class="step-item" style="display:flex;align-items:center;gap:10px;flex:1">
-      <div class="step-circle" style="width:32px;height:32px;background:var(--gray-200);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gray-600);font-size:.8rem;font-weight:700">3</div>
-      <span class="step-label" style="font-size:.85rem;font-weight:600;color:var(--gray-600)">Confirmation</span>
-    </div>
-  </div>
-</div>
+  <div class="cartpage">
+    <div>
+      <section class="box">
+        <div class="box__head"><h2><span class="gi2"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>Articles</h2><button type="button" class="textbtn" onclick="Cart.confirmClear()"><svg class="lcf-icon" style="transform:rotate(45deg)" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> Vider le panier</button></div>
+        <div id="cartTableWrap"><!-- Rendu par JS --></div>
+      </section>
 
-<!-- MAIN LAYOUT -->
-<div class="panier-layout">
-
-  <!-- CART TABLE -->
-  <div class="cart-section">
-    <div class="cart-section-head">
-      <h2>🛒 Articles <span id="cartCountLabel" style="background:var(--teal);color:var(--white);font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:50px;margin-left:4px">0</span></h2>
-      <button onclick="Cart.clear()" style="font-size:.8rem;color:var(--error);background:none;border:none;cursor:pointer;font-family:'Poppins',sans-serif">🗑️ Vider le panier</button>
-    </div>
-    <div id="cartTableWrap">
-      <!-- Rendered by JS -->
-    </div>
-  </div>
-
-  <!-- ORDER SUMMARY + CHECKOUT -->
-  <div>
-    <div class="order-summary">
-      <div class="summary-head">
-        <h3>📋 Récapitulatif</h3>
-        <p>Votre demande de devis / commande</p>
-      </div>
-      <div class="summary-body">
-        <!-- Client info -->
+      <section class="box">
+        <div class="box__head"><h2><span class="gi2"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>Vos coordonnées de livraison</h2></div>
         <div id="clientInfoCard"></div>
-
-        <div class="summary-row"><span class="lbl">Articles</span><span class="val" id="sum-count">0</span></div>
-        <div class="summary-row"><span class="lbl">Quantité totale</span><span class="val" id="sum-qty">0</span></div>
-        <div class="summary-row"><span class="lbl">Sous-total articles</span><span class="val" id="sum-subtotal">—</span></div>
-
-        <!-- Code promo -->
-        <div class="promo-box">
-          <div class="promo-box-ribbon">🎁 Promo</div>
-          <div class="promo-box-label">Vous avez un code promo ?</div>
-          <div class="promo-box-row">
-            <input id="promoInput" placeholder="CODE PROMO" class="promo-box-input" onkeydown="if(event.key==='Enter'){event.preventDefault();applyPromoCode();}">
-            <button onclick="applyPromoCode()" type="button" class="promo-box-btn">Appliquer</button>
-          </div>
-        </div>
-        <div id="promoFeedback" style="display:none;font-size:.76rem;font-weight:600;margin-bottom:8px"></div>
-        <div id="promoExcludedNote" style="display:none;font-size:.72rem;color:var(--gray-500);background:var(--gray-50);border-radius:8px;padding:8px 10px;margin-bottom:8px;line-height:1.4">ℹ️ Le code promo ne s'applique pas aux articles Mousse, TABKA, Fibre/OAT et Polystyrène de ce panier.</div>
-
-        <div class="summary-row" id="sum-discount-row" style="display:none;color:#166534">
-          <span class="lbl">🏷️ Réduction <span id="sum-discount-code"></span> <a href="#" onclick="removePromoCode();return false;" style="color:#c62828;font-weight:600;text-decoration:underline;font-size:.72rem">retirer</a></span>
-          <span class="val" id="sum-discount" style="font-weight:700">—</span>
-        </div>
-
-        <div class="summary-row" style="background:rgba(43,190,200,.06);margin:0 -4px;padding:6px 4px;border-radius:8px">
-          <span class="lbl" style="display:flex;align-items:center;gap:5px">🚚 Frais de livraison</span>
-          <span class="val" style="color:var(--teal-dark);font-weight:700" id="sum-livraison">9,000 DT</span>
-        </div>
-        <div id="livraison-note" style="display:none;font-size:.72rem;color:var(--gray-500);margin:2px 0 8px;line-height:1.4">📐 Article volumineux — frais de livraison calculés sur devis, notre équipe vous contactera.</div>
-        <div class="summary-total">
-          <span class="lbl">Total TTC</span>
-          <span class="val" id="sum-total">—</span>
-        </div>
-        <div style="font-size:.74rem;color:var(--gray-400);margin-top:6px;margin-bottom:16px;text-align:center">Paiement à la livraison • Livraison sur toute la Tunisie</div>
-      </div>
-
-      <!-- Checkout form -->
-      <div class="checkout-form">
-        <div style="font-size:.82rem;font-weight:700;color:var(--navy-dark);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--gray-100)">📦 Informations de livraison</div>
-
-        <div class="cf-row">
-          <div class="cf-group">
-            <label>Nom complet *</label>
-            <input class="cf-input" type="text" id="cf-name" placeholder="Mohamed Ben Ali">
-          </div>
-          <div class="cf-group">
-            <label>Téléphone *</label>
-            <input class="cf-input" type="tel" id="cf-phone" placeholder="12345678" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')">
-          </div>
-        </div>
-        <div class="cf-row">
-          <div class="cf-group">
-            <label>Activité / Profession *</label>
-            <input class="cf-input" type="text" id="cf-activite" placeholder="Ex : Tapissier, Menuisier, Particulier…">
-          </div>
-          <div class="cf-group">
-            <label>Email *</label>
-            <input class="cf-input" type="email" id="cf-email" placeholder="exemple@email.com">
-          </div>
-        </div>
-        <div class="cf-row">
-          <div class="cf-group">
-            <label>Ville *</label>
-            <select class="cf-input cf-select" id="cf-city">
-              <option value="">-- Votre ville --</option>
+        <div class="formgrid">
+          <div class="lcf-field"><label for="cf-name">Nom complet <span class="req">*</span></label><input class="lcf-input" type="text" id="cf-name" placeholder="Mohamed Ben Ali"></div>
+          <div class="lcf-field"><label for="cf-phone">Téléphone <span class="req">*</span></label><input class="lcf-input" type="tel" id="cf-phone" placeholder="12 345 678" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')"></div>
+          <div class="lcf-field"><label for="cf-activite">Activité / profession <span class="req">*</span></label><input class="lcf-input" type="text" id="cf-activite" placeholder="Tapissier, menuisier, particulier…"></div>
+          <div class="lcf-field"><label for="cf-email">E-mail <span class="req">*</span></label><input class="lcf-input" type="email" id="cf-email" placeholder="exemple@email.com"></div>
+          <div class="lcf-field"><label for="cf-city">Gouvernorat <span class="req">*</span></label><select class="lcf-select" id="cf-city">
+              <option value="">— Choisissez —</option>
               <option>Tunis</option><option>Sfax</option><option>Sousse</option>
               <option>Kairouan</option><option>Bizerte</option><option>Gabès</option>
               <option>Ariana</option><option>Ben Arous</option><option>Monastir</option>
               <option>Nabeul</option><option>Gafsa</option><option>Autre</option>
-            </select>
-          </div>
-          <div class="cf-group">
-            <label>Adresse de livraison</label>
-            <input class="cf-input" type="text" id="cf-address" placeholder="Rue, quartier, bâtiment…">
-          </div>
+            </select></div>
+          <div class="lcf-field"><label for="cf-address">Adresse de livraison</label><input class="lcf-input" type="text" id="cf-address" placeholder="Rue, quartier, bâtiment…"></div>
+          <div class="lcf-field full"><label for="cf-notes">Notes / instructions</label><textarea id="cf-notes" rows="2" placeholder="Instructions spéciales, délai souhaité…"></textarea></div>
         </div>
-        <div class="cf-group">
-          <label>Notes / Instructions</label>
-          <textarea class="cf-input" id="cf-notes" rows="2" placeholder="Instructions spéciales, délai souhaité…" style="resize:none"></textarea>
-        </div>
-
-        <button class="order-btn" id="orderBtn" onclick="placeOrder()">
-          ✅ Confirmer ma Commande
-        </button>
-        <div style="text-align:center;margin-top:10px;font-size:.75rem;color:var(--gray-400)">
-          Notre équipe vous contactera pour confirmer et livrer
-        </div>
-        <div style="text-align:center;margin-top:8px;font-size:.72rem;color:var(--gray-400)">
-          En commandant, vous acceptez nos <a href="conditions.html" target="_blank" style="color:var(--teal-dark);text-decoration:underline">conditions de vente & livraison</a>
-        </div>
-      </div>
+      </section>
     </div>
+
+    <aside class="summary"><section class="box">
+      <div class="box__head"><h2><span class="gi2"><svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span>Récapitulatif</h2></div>
+      <div class="sumrow"><span>Articles</span><b id="sum-count">0</b></div>
+      <div class="sumrow"><span>Quantité totale</span><b id="sum-qty">0</b></div>
+      <div class="sumrow"><span>Sous-total</span><b id="sum-subtotal">—</b></div>
+
+      <div class="lcf-field" style="margin-top:12px"><label for="promoInput">Code promo</label><div class="promo-in"><input id="promoInput" class="lcf-input" placeholder="CODE PROMO" onkeydown="if(event.key==='Enter'){event.preventDefault();applyPromoCode();}"><button class="lcf-btn lcf-btn--outline lcf-btn--sm" type="button" style="height:44px" onclick="applyPromoCode()">Appliquer</button></div></div>
+      <div id="promoFeedback" style="display:none;font-size:.78rem;font-weight:600;margin:-6px 0 8px"></div>
+      <div id="promoExcludedNote" style="display:none" class="hint">Le code promo ne s'applique pas aux articles Mousse, TABKA, Fibre/OAT et Polystyrène de ce panier.</div>
+
+      <div class="sumrow sumrow--save" id="sum-discount-row" style="display:none">
+        <span>Réduction <span id="sum-discount-code"></span> — <a href="#" onclick="removePromoCode();return false;" style="color:var(--promo);font-weight:600">retirer</a></span>
+        <b id="sum-discount">—</b>
+      </div>
+
+      <div class="sumrow"><span>Livraison</span><b id="sum-livraison">—</b></div>
+      <div id="livraison-note" style="display:none" class="hint">Article volumineux — frais de livraison calculés sur devis, notre équipe vous contactera.</div>
+
+      <div class="sumrow sumrow--total">
+        <span>Total</span>
+        <b id="sum-total">—</b>
+      </div>
+
+      <div class="paynote"><svg class="lcf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Paiement en espèces à la livraison</div>
+
+      <button class="order-btn" id="orderBtn" onclick="placeOrder()">
+        <svg class="lcf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Confirmer ma commande
+      </button>
+      <div class="hint" style="text-align:center;margin-top:10px">
+        Notre équipe vous contactera pour confirmer et livrer. En commandant, vous acceptez nos <a href="conditions.html" target="_blank" style="color:var(--navy-700)">conditions de vente &amp; livraison</a>.
+      </div>
+
+      <div class="mini2">
+        <span><svg class="lcf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> Préparation sous 24h, livraison partout en Tunisie</span>
+        <span><svg class="lcf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Retour sous 7 jours</span>
+      </div>
+      <div class="docs"><svg class="lcf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><div><b>Bon de livraison et facture</b>Disponibles juste après la commande. Pour une facture au nom de votre société, indiquez votre matricule fiscal à l'étape suivante.</div></div>
+    </section></aside>
   </div>
+</main></div>
 </div>
 
 <!-- SUCCESS OVERLAY — CHOIX DOCUMENT + REÇU CLIENT -->
 <div class="order-success" id="orderSuccess">
   <div class="success-modal" style="max-width:540px;max-height:92vh;overflow-y:auto;padding:28px 28px 24px">
 
-    <div class="s-icon" style="width:60px;height:60px;font-size:1.7rem;margin-bottom:14px">✅</div>
+    <div class="s-icon" style="width:60px;height:60px;margin-bottom:14px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg></div>
     <h2 style="font-size:1.25rem;margin-bottom:6px">Commande enregistrée !</h2>
     <p style="margin-bottom:20px;font-size:.84rem">Notre équipe vous contactera sous 24h pour confirmer.</p>
 
     <!-- ── ÉTAPE 1 : Choix du document ── -->
     <div id="stepChoice">
-      <div style="font-size:.82rem;font-weight:700;color:var(--navy-dark);margin-bottom:12px">📄 Choisissez votre type de document :</div>
+      <div style="font-size:.82rem;font-weight:700;color:var(--navy-dark);margin-bottom:12px">Choisissez votre type de document :</div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
         <button onclick="selectDoc('bon')" id="docBonBtn"
           style="padding:16px 10px;border:2px solid var(--teal);border-radius:12px;background:rgba(43,190,200,.08);cursor:pointer;font-family:'Poppins',sans-serif;font-size:.82rem;font-weight:700;color:var(--teal-dark);transition:.2s;line-height:1.6">
-          🚚<br>Bon de Livraison
+          Bon de Livraison
         </button>
         <button onclick="selectDoc('fac')" id="docFacBtn"
           style="padding:16px 10px;border:2px solid var(--gray-200);border-radius:12px;background:var(--white);cursor:pointer;font-family:'Poppins',sans-serif;font-size:.82rem;font-weight:700;color:var(--gray-600);transition:.2s;line-height:1.6">
-          🧾<br>Facture
+          Facture
         </button>
       </div>
 
@@ -471,38 +352,38 @@
         <div style="font-size:.76rem;font-weight:700;color:var(--navy-dark);margin-bottom:10px">Informations fiscales requises :</div>
         <div style="margin-bottom:10px">
           <label style="font-size:.74rem;font-weight:600;color:var(--gray-700);display:block;margin-bottom:4px">Nom de la Société *</label>
-          <input id="fac-societe" type="text" placeholder="Ex : SARL Ben Ali Meubles" class="cf-input" style="width:100%;box-sizing:border-box">
+          <input id="fac-societe" type="text" placeholder="Ex : SARL Ben Ali Meubles" class="lcf-input" style="width:100%;box-sizing:border-box">
         </div>
         <div>
           <label style="font-size:.74rem;font-weight:600;color:var(--gray-700);display:block;margin-bottom:4px">Matricule Fiscale *</label>
-          <input id="fac-matricule" type="text" placeholder="Ex : 1234567/A/M/000" class="cf-input" style="width:100%;box-sizing:border-box">
+          <input id="fac-matricule" type="text" placeholder="Ex : 1234567/A/M/000" class="lcf-input" style="width:100%;box-sizing:border-box">
         </div>
       </div>
 
       <button onclick="confirmerChoixDoc()" class="btn btn-primary" style="width:100%;padding:12px;font-size:.9rem">
-        📄 Voir mon reçu →
+        Voir mon reçu →
       </button>
     </div>
 
     <!-- ── ÉTAPE 1bis : Création de compte (société + facture, sans compte existant) ── -->
     <div id="stepAccount" style="display:none;text-align:left">
       <div style="background:rgba(43,190,200,.06);border:1px solid rgba(43,190,200,.2);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:.78rem;color:var(--teal-dark)">
-        🧾 Pour recevoir et retrouver vos factures, créez votre compte société en quelques secondes.
+        Pour recevoir et retrouver vos factures, créez votre compte société en quelques secondes.
       </div>
-      <div class="cf-group">
+      <div class="lcf-field">
         <label>Email</label>
-        <input class="cf-input" type="email" id="acc-email" disabled style="background:var(--gray-50)">
+        <input class="lcf-input" type="email" id="acc-email" disabled style="background:var(--gray-50)">
       </div>
-      <div class="cf-group">
+      <div class="lcf-field">
         <label>Mot de passe *</label>
-        <input class="cf-input" type="password" id="acc-pass" placeholder="Minimum 6 caractères">
+        <input class="lcf-input" type="password" id="acc-pass" placeholder="Minimum 6 caractères">
       </div>
-      <div class="cf-group">
+      <div class="lcf-field">
         <label>Confirmer le mot de passe *</label>
-        <input class="cf-input" type="password" id="acc-pass2" placeholder="Retapez le mot de passe">
+        <input class="lcf-input" type="password" id="acc-pass2" placeholder="Retapez le mot de passe">
       </div>
       <button onclick="createAccountForFacture()" class="btn btn-primary" style="width:100%;padding:12px;font-size:.9rem;margin-bottom:8px">
-        🔐 Créer mon compte et voir ma facture →
+        Créer mon compte et voir ma facture →
       </button>
       <button onclick="backToDocChoice()" class="btn btn-outline-navy" style="width:100%;padding:10px;font-size:.82rem">
         ← Retour
@@ -521,7 +402,7 @@
             <div id="receiptDate" style="font-size:.72rem;color:var(--gray-500);margin-top:2px">—</div>
           </div>
           <div style="text-align:right">
-            <div style="background:#e8f5e9;color:#2e7d32;font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:50px">🚚 À la livraison</div>
+            <div style="background:#e8f5e9;color:#2e7d32;font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:50px">À la livraison</div>
           </div>
         </div>
 
@@ -545,7 +426,7 @@
             <span id="receiptSubtotal" style="font-weight:600;color:var(--gray-800)">—</span>
           </div>
           <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:10px">
-            <span style="color:var(--teal-dark)">🚚 Livraison</span>
+            <span style="color:var(--teal-dark)">Livraison</span>
             <span id="receiptLivraison" style="font-weight:600;color:var(--teal-dark)">—</span>
           </div>
           <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:2px solid var(--gray-200)">
@@ -556,12 +437,12 @@
       </div>
 
       <div style="background:rgba(43,190,200,.06);border:1px solid rgba(43,190,200,.2);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.78rem;color:var(--teal-dark);display:flex;align-items:center;gap:8px">
-        <span>📞</span><span>Notre équipe vous contactera pour confirmer et planifier la livraison.</span>
+        <span>Notre équipe vous contactera pour confirmer et planifier la livraison.</span>
       </div>
 
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="commandes.html" class="btn btn-primary" style="flex:1;text-align:center;padding:11px;font-size:.85rem">📋 Mes commandes</a>
-        <a href="catalogue.html" class="btn btn-outline-navy" style="flex:1;text-align:center;padding:11px;font-size:.85rem">🛍️ Continuer</a>
+        <a href="commandes.html" class="btn btn-primary" style="flex:1;text-align:center;padding:11px;font-size:.85rem">Mes commandes</a>
+        <a href="catalogue.html" class="btn btn-outline-navy" style="flex:1;text-align:center;padding:11px;font-size:.85rem">Continuer</a>
       </div>
     </div>
 
@@ -632,7 +513,7 @@
       <div class="bon-footer">
         <div class="bon-payment">
           <div class="lbl">Mode de paiement</div>
-          <div class="val">🚚 À la livraison</div>
+          <div class="val">À la livraison</div>
         </div>
 
         <!-- Zone cachet & signature -->
@@ -711,7 +592,7 @@
       <div class="bon-footer">
         <div class="bon-payment" style="background:#fef9ee;border-color:#fde68a">
           <div class="lbl" style="color:#92400e">Mode de paiement</div>
-          <div class="val" style="color:#78350f">🚚 À la livraison</div>
+          <div class="val" style="color:#78350f">À la livraison</div>
         </div>
         <div style="border:1.5px solid #cbd5e1;border-radius:8px;width:240px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 12px;">
           <span style="font-size:.68rem;color:#94a3b8;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Cachet &amp; Signature</span>
@@ -736,7 +617,7 @@
   function sendOrderConfirmationEmail(order) {
     if (typeof emailjs === 'undefined') { console.warn('EmailJS: SDK non chargé (vérifiez la connexion internet ou un bloqueur de pub).'); return; }
     if (!order.email) { console.warn('EmailJS: aucun email client sur cette commande.'); return; }
-    const itemsList = (order.items || []).map(i => `${i.icon||'📦'} ${i.name}${i.variant?' — '+i.variant:''} ×${i.qty} — ${i.price}`).join('\n');
+    const itemsList = (order.items || []).map(i => `${i.name}${i.variant?' — '+i.variant:''} ×${i.qty} — ${i.price}`).join('\n');
     const totalStr  = (typeof order.total === 'number' ? formatNum(order.total) : order.total) + ' DT';
     emailjs.send('service_blfij4m', 'template_qjou7h9', {
       to_email:   order.email,
@@ -785,14 +666,15 @@
     }
 
     // Update count badge
-    document.getElementById('cartCountLabel').textContent = items.reduce((s,i)=>s+i.qty,0);
+    const totalQtyLabel = items.reduce((s,i)=>s+i.qty,0);
+    document.getElementById('cartCountLabel').textContent = totalQtyLabel + ' article' + (totalQtyLabel > 1 ? 's' : '');
 
     // Client info card
     const clientCard = document.getElementById('clientInfoCard');
     if (user) {
       clientCard.innerHTML = `<div class="client-info-card">
-        <div class="client-badge ok">✅ Connecté en tant que ${user.firstName} ${user.lastName}</div>
-        <div style="font-size:.78rem;color:var(--gray-600)">${user.email} • ${user.city||'—'}</div>
+        <div class="client-badge ok">${CART_ICON_SVG(16)} Connecté en tant que ${user.firstName} ${user.lastName}</div>
+        <div style="font-size:.78rem;color:var(--ink-muted)">${user.email} • ${user.city||'—'}</div>
       </div>`;
       // Pre-fill form
       document.getElementById('cf-name').value     = user.firstName + ' ' + user.lastName;
@@ -802,20 +684,17 @@
       document.getElementById('cf-city').value     = user.city  || '';
       document.getElementById('cf-address').value  = user.address || '';
     } else {
-      clientCard.innerHTML = `<div class="client-info-card">
-        <div class="client-badge" style="background:rgba(43,190,200,.1);color:var(--teal-dark);border-color:rgba(43,190,200,.3)">🛒 Commande sans compte</div>
-        <div style="font-size:.78rem;color:var(--gray-600);margin-bottom:8px">Remplissez le formulaire ci-dessous pour commander — aucun compte requis.</div>
-        <a href="commandes.html" style="display:block;text-align:center;padding:7px;background:var(--gray-50);color:var(--teal-dark);border:1px solid var(--gray-200);border-radius:8px;font-size:.76rem;font-weight:600;text-decoration:none">📋 Déjà commandé ? Retrouvez votre commande →</a>
+      clientCard.innerHTML = `<div class="client-info-card not-logged" style="flex-direction:column;align-items:flex-start;gap:6px">
+        <div class="client-badge">${CART_ICON_SVG(16)} Commande sans compte</div>
+        <a href="commandes.html" style="display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--teal-dark);text-decoration:none">Déjà commandé ? Retrouvez votre commande ${ARROW_ICON_SVG(14)}</a>
       </div>`;
     }
 
     // Empty state
     if (!items.length) {
       wrap.innerHTML = `<div class="cart-empty">
-        <div class="e-icon">🛒</div>
-        <h3>Votre panier est vide</h3>
-        <p>Explorez notre catalogue et ajoutez des articles à votre panier.</p>
-        <a href="catalogue.html" class="btn btn-primary">📦 Voir le Catalogue</a>
+        <p>Votre panier est vide.</p>
+        <a href="catalogue.html" class="lcf-btn lcf-btn--primary">Voir le catalogue</a>
       </div>`;
       document.getElementById('orderBtn').disabled = true;
       document.getElementById('sum-count').textContent = '0';
@@ -824,48 +703,31 @@
       return;
     }
 
-    // Table
-    wrap.innerHTML = `<table class="cart-table">
-      <thead><tr>
-        <th style="width:45%">Article</th>
-        <th>Prix unit.</th>
-        <th>Quantité</th>
-        <th>Sous-total</th>
-        <th></th>
-      </tr></thead>
-      <tbody id="cartTbody">
-        ${items.map(item => {
-          const step = Cart.qtyStep(item);
-          return `
-        <tr id="row-${item.cartId}">
-          <td>
-            <div class="item-info">
-              <div class="item-icon">${item.icon}</div>
-              <div>
-                <div style="display:flex;align-items:center;gap:6px">
-                  <div class="item-name">${item.name}</div>
-                  ${item.code ? `<span style="font-size:.62rem;font-weight:700;color:#94a3b8;background:#f1f5f9;border-radius:4px;padding:1px 5px;white-space:nowrap">${item.code}</span>` : ''}
-                </div>
-                ${item.variant ? `<div class="item-variant">📐 ${item.variant}</div>` : ''}
-                ${item.note    ? `<div class="item-note">💬 ${item.note}</div>` : ''}
-                ${item.tierLabel ? `<div style="display:inline-block;margin-top:3px;background:rgba(43,190,200,.14);color:var(--teal-dark);font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:50px">${item.tierLabel}</div>` : ''}
-                <div style="font-size:.7rem;color:var(--gray-400);margin-top:2px">Ajouté le ${item.addedAt}</div>
-              </div>
-            </div>
-          </td>
-          <td class="price-cell">${item.price}</td>
-          <td>
-            <div class="qty-ctrl">
-              <button class="qty-btn" onclick="pageUpdateQty('${item.cartId}', ${item.qty - step})">−</button>
-              <span class="qty-val">${item.qty}</span>
-              <button class="qty-btn" onclick="pageUpdateQty('${item.cartId}', ${item.qty + step})">+</button>
-            </div>
-          </td>
-          <td class="price-cell">${item.priceNum > 0 ? formatDT(item.priceNum * item.qty) : 'Sur devis'}</td>
-          <td><button class="del-btn" onclick="pageRemove('${item.cartId}')" title="Supprimer">🗑️</button></td>
-        </tr>`;}).join('')}
-      </tbody>
-    </table>`;
+    // Lignes d'articles (maquette/panier.html : .line)
+    wrap.innerHTML = items.map(item => {
+      const step = Cart.qtyStep(item);
+      const imgHTML = item.img
+        ? `<img src="${item.img}" alt="">`
+        : `<span>${IMGPH_ICON_SVG(28)}</span>`;
+      return `<div class="line" id="row-${item.cartId}">
+        <div class="line__img">${imgHTML}</div>
+        <div>
+          <span class="lcf-eyebrow">${item.code || ''}</span>
+          <p class="line__name">${item.name}</p>
+          ${item.variant ? `<span class="line__meta">${_variantLabel(item.variant)}</span>` : ''}
+          ${item.tierLabel ? `<div class="lcf-badge lcf-badge--stock" style="margin-top:4px">${item.tierLabel}</div>` : ''}
+          ${item.note ? `<div class="line__meta" style="font-style:italic">${item.note}</div>` : ''}
+          <div class="line__unit">${item.priceNum > 0 ? formatDT(item.priceNum) + ' / pièce' : (item.price || 'Sur devis')}</div>
+        </div>
+        <div class="qty qty--sm">
+          <button aria-label="Moins" onclick="pageUpdateQty('${item.cartId}', ${item.qty - step})">−</button>
+          <input value="${item.qty}" aria-label="Quantité" inputmode="numeric" onchange="pageUpdateQty('${item.cartId}', parseInt(this.value)||${Cart.qtyMin(item)})">
+          <button aria-label="Plus" onclick="pageUpdateQty('${item.cartId}', ${item.qty + step})">+</button>
+        </div>
+        <div class="line__total">${item.priceNum > 0 ? formatDT(item.priceNum * item.qty) : 'Sur devis'}</div>
+        <button class="line__del" aria-label="Retirer ${item.name}" onclick="pageRemove('${item.cartId}')">${DEL_ICON_SVG(18)}</button>
+      </div>`;
+    }).join('');
 
     // Summary
     const grosArticle = cartHasGrosArticle(items);
@@ -935,18 +797,18 @@
     if (typeof db === 'undefined') { showPromoFeedback('error', 'Service indisponible pour le moment.'); return; }
 
     db.collection('promo_codes').where('code','==',raw).limit(1).get().then(snap => {
-      if (snap.empty) { showPromoFeedback('error', '❌ Code invalide.'); _appliedPromo = null; sessionStorage.removeItem(PROMO_STORAGE_KEY); renderCartPage(); return; }
+      if (snap.empty) { showPromoFeedback('error', 'Code invalide.'); _appliedPromo = null; sessionStorage.removeItem(PROMO_STORAGE_KEY); renderCartPage(); return; }
       const data = snap.docs[0].data();
-      if (!data.active) { showPromoFeedback('error', '❌ Ce code n\'est plus actif.'); _appliedPromo = null; sessionStorage.removeItem(PROMO_STORAGE_KEY); renderCartPage(); return; }
+      if (!data.active) { showPromoFeedback('error', 'Ce code n\'est plus actif.'); _appliedPromo = null; sessionStorage.removeItem(PROMO_STORAGE_KEY); renderCartPage(); return; }
       const today = new Date().toISOString().slice(0,10);
-      if (data.expiresAt && data.expiresAt < today) { showPromoFeedback('error', '❌ Ce code a expiré.'); _appliedPromo = null; sessionStorage.removeItem(PROMO_STORAGE_KEY); renderCartPage(); return; }
+      if (data.expiresAt && data.expiresAt < today) { showPromoFeedback('error', 'Ce code a expiré.'); _appliedPromo = null; sessionStorage.removeItem(PROMO_STORAGE_KEY); renderCartPage(); return; }
       _appliedPromo = { code: data.code, type: data.type, value: data.value };
       sessionStorage.setItem(PROMO_STORAGE_KEY, data.code);
       document.getElementById('promoInput').value = data.code;
       const label = data.type === 'percent' ? data.value + '%' : data.value + ' DT';
-      showPromoFeedback('success', '✅ Code appliqué : -' + label + ' de réduction.');
+      showPromoFeedback('success', 'Code appliqué : -' + label + ' de réduction.');
       renderCartPage();
-    }).catch(() => showPromoFeedback('error', '❌ Erreur de vérification du code.'));
+    }).catch(() => showPromoFeedback('error', 'Erreur de vérification du code.'));
   }
 
   function removePromoCode() {
@@ -1216,7 +1078,7 @@
     const isFac = docType === 'fac';
     const code  = isFac ? 'FAC-5F-' + o.id.replace('ORD-5F-','') : o.id;
 
-    document.getElementById('receiptDocType').textContent = isFac ? '🧾 Facture' : '🚚 Bon de Livraison';
+    document.getElementById('receiptDocType').textContent = isFac ? 'Facture' : 'Bon de Livraison';
     document.getElementById('receiptCode').textContent    = 'N° ' + code;
     document.getElementById('receiptDate').textContent    = 'Date : ' + (o.date || new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'}));
 
@@ -1245,7 +1107,7 @@
       return `<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--gray-100)">
         <div style="flex:1;min-width:0">
           <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
-            <div style="font-size:.82rem;font-weight:600;color:var(--navy-dark)">${it.icon||'📦'} ${it.name||'—'}</div>
+            <div style="font-size:.82rem;font-weight:600;color:var(--navy-dark)">${it.name||'—'}</div>
             ${it.code ? `<span style="font-size:.6rem;font-weight:700;color:#94a3b8;background:#f1f5f9;border-radius:4px;padding:1px 5px">${it.code}</span>` : ''}
           </div>
           ${it.variant ? `<div style="font-size:.72rem;color:var(--gray-500)">${it.variant}</div>` : ''}
@@ -1298,7 +1160,7 @@
       const total = it.priceNum > 0 ? formatDT(it.priceNum * (it.qty||1)) : '—';
       return `<tr>
         <td style="font-size:.72rem;font-weight:700;color:#94a3b8">${it.code||it.productId||'—'}</td>
-        <td style="font-weight:600">${it.icon||'📦'} ${it.name||'—'}</td>
+        <td style="font-weight:600">${it.name||'—'}</td>
         <td style="color:#64748b;font-size:.78rem">${it.variant||'—'}${it.tierLabel ? `<br><span style="color:#0E7A82;font-weight:700;font-size:.68rem">${it.tierLabel}</span>` : ''}</td>
         <td style="text-align:center;font-weight:700">${it.qty||1}</td>
         <td>${pu}</td>
@@ -1307,7 +1169,7 @@
     }).join('') + `
       <tr style="background:#f0fdfe">
         <td></td>
-        <td style="font-weight:600;color:#1A99A3">🚚 Frais de livraison</td>
+        <td style="font-weight:600;color:#1A99A3">Frais de livraison</td>
         <td style="color:#64748b;font-size:.78rem">Livraison Tunisie</td>
         <td style="text-align:center;font-weight:700">1</td>
         <td style="color:#1A99A3;font-weight:700">${livraisonStr}</td>
@@ -1365,7 +1227,7 @@
       const total = it.priceNum > 0 ? formatDT(it.priceNum * (it.qty||1)) : '—';
       return `<tr>
         <td style="font-size:.72rem;font-weight:700;color:#94a3b8">${it.code||it.productId||'—'}</td>
-        <td style="font-weight:600">${it.icon||'📦'} ${it.name||'—'}</td>
+        <td style="font-weight:600">${it.name||'—'}</td>
         <td style="color:#64748b;font-size:.78rem">${it.variant||'—'}${it.tierLabel ? `<br><span style="color:#0E7A82;font-weight:700;font-size:.68rem">${it.tierLabel}</span>` : ''}</td>
         <td style="text-align:center;font-weight:700">${it.qty||1}</td>
         <td>${pu}</td>
@@ -1374,7 +1236,7 @@
     }).join('') + `
       <tr style="background:#fef9ee">
         <td></td>
-        <td style="font-weight:600;color:#92400e">🚚 Frais de livraison</td>
+        <td style="font-weight:600;color:#92400e">Frais de livraison</td>
         <td style="color:#64748b;font-size:.78rem">Livraison Tunisie</td>
         <td style="text-align:center;font-weight:700">1</td>
         <td style="color:#92400e;font-weight:700">${livraisonStr}</td>

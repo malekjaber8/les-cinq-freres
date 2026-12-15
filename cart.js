@@ -16,6 +16,13 @@ const ARROW_ICON_SVG  = (size=18) => _cartSvg('<path d="M5 12h14"/><path d="m12 
 const BACK_ICON_SVG   = (size=16) => `<svg class="lcf-icon" style="transform:rotate(180deg)" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
 const CASH_ICON_SVG   = (size=16) => _cartSvg('<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>', size);
 const SAVE_ICON_SVG   = (size=16) => _cartSvg('<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>', size);
+const IMGPH_ICON_SVG  = (size=28) => _cartSvg('<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>', size);
+
+/* Affiche la variante sans le prix (déjà affiché séparément sous forme de prix unitaire) :
+   "Gold — 12 cm — 45 DT" -> "Gold — 12 cm". */
+function _variantLabel(variant) {
+  return String(variant || '').replace(/\s*[-–—]\s*[\d.,]+(?:\s*[-–—]\s*[\d.,]+)?\s*(DT|TND)\s*$/i, '');
+}
 
 /* Recalcule price/priceNum/tierLabel d'une ligne panier à partir de sa quantité,
    en utilisant les infos de prix pro mises en cache sur la ligne à l'ajout
@@ -84,7 +91,7 @@ const Cart = {
         tierLabel:     product.tierLabel    || '',
         qty:           product.qty          || 1,
         note:          product.note         || '',
-        icon:          product.icon         || '📦',
+        icon:          product.icon         || '',
         img:           product.img          || '',
         addedAt:       new Date().toLocaleDateString('fr-FR'),
       };
@@ -159,7 +166,7 @@ const Cart = {
   showAddFeedback(name, variant) {
     // Toast
     if (typeof showToast === 'function') {
-      showToast('success', 'Ajouté au panier !', (variant ? variant + ' — ' : '') + name);
+      showToast('success', 'Ajouté au panier !', (variant ? _variantLabel(variant) + ' — ' : '') + name);
     }
     // Anime le bouton panier
     document.querySelectorAll('.cart-trigger-btn').forEach(btn => {
@@ -248,13 +255,13 @@ const Cart = {
 
       const imgHTML = item.img
         ? `<img src="${item.img}" alt="">`
-        : `<span style="font-size:1.5rem;line-height:1">${item.icon}</span>`;
+        : `<span style="color:var(--gray-300,#cbd5e0);display:flex">${IMGPH_ICON_SVG(28)}</span>`;
 
       return `<div class="cd__line" id="drawer-item-${item.cartId}">
   <div class="cd__img">${imgHTML}</div>
   <div class="cd__info">
     <div class="cd__top"><b class="cd__name">${item.name}</b>${item.code ? `<span class="cd__code">${item.code}</span>` : ''}</div>
-    ${item.variant ? `<span class="cd__var">${item.variant}</span>` : ''}
+    ${item.variant ? `<span class="cd__var">${_variantLabel(item.variant)}</span>` : ''}
     <span class="cd__unit">${unitHTML}</span>
     <div class="cd__row">
       <div class="cd__qty">
