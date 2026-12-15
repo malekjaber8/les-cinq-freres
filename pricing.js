@@ -178,6 +178,58 @@ function flattenPricingProducts(cat, tools) {
   return out;
 }
 
+/* Applique les éditions d'articles existants (collection "article_overrides") sur le
+   catalogue partagé — contrairement à applyPriceOverrides (un nombre), ceci remplace
+   nom/description/photo/variantes d'un produit STATIQUE déjà présent dans catalogue-data.js
+   (ex. ajouter des coloris avec leur propre photo à un article qui n'en avait pas).
+   `overrides` = {code: {catId, name?, desc?, img?, variants?, variantImg?}}. */
+function applyArticleOverrides(cat, tools, overrides) {
+  if (!overrides) return;
+  Object.entries(overrides).forEach(([code, o]) => {
+    if (!o) return;
+    if (o.kind === 'tool') {
+      if (!tools) return;
+      const tc = tools.find(t => t.name === o.toolSubcat);
+      const it = tc && (tc.items || []).find(x => x.code === code);
+      if (!it) return;
+      if (o.name != null) it.name = o.name;
+      if (o.ref != null) it.ref = o.ref;
+      if (o.price != null) it.price = o.price;
+      if (o.img !== undefined) it.img = o.img;
+      return;
+    }
+    const c = cat[o.catId];
+    if (!c || !Array.isArray(c.products)) return;
+    const p = c.products.find(pp => pp.id === code);
+    if (!p) return;
+    if (o.name != null) p.name = o.name;
+    if (o.desc != null) p.desc = o.desc;
+    if (o.img !== undefined) p.img = o.img;
+    if (o.variants && o.variants.length) {
+      p.variants = o.variants;
+      const prices = o.variants.map(v => parsePriceStr(v)).filter(n => n > 0);
+      p.price = prices.length ? formatDT(Math.min(...prices)) : o.variants[0];
+    }
+    if (o.variantImg !== undefined) p.variantImg = o.variantImg;
+  });
+}
+
+/* Charge la collection Firestore "article_overrides" -> {code: override} */
+function loadArticleOverrides(db) {
+  if (typeof db === 'undefined' || !db) return Promise.resolve({});
+  return db.collection('article_overrides').get().then(snap => {
+    const map = {};
+    snap.forEach(doc => { map[doc.id] = doc.data(); });
+    return map;
+  }).catch(() => ({}));
+}
+function saveArticleOverride(db, code, data) {
+  return db.collection('article_overrides').doc(code).set(Object.assign({}, data, { updatedAt: Date.now() }));
+}
+function deleteArticleOverride(db, code) {
+  return db.collection('article_overrides').doc(code).delete();
+}
+
 /* Charge la collection Firestore "price_overrides" -> {key: prix(number)} */
 function loadPriceOverrides(db) {
   if (typeof db === 'undefined' || !db) return Promise.resolve({});
@@ -206,5 +258,6 @@ if (typeof window !== 'undefined') {
     formatDT, formatNum, parsePriceStr, replaceVariantPrice,
     flattenPriceableItems, flattenPricingProducts, applyPriceOverrides,
     loadPriceOverrides, savePriceOverride, deletePriceOverride,
+    applyArticleOverrides, loadArticleOverrides, saveArticleOverride, deleteArticleOverride,
   };
 }

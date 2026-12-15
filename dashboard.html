@@ -544,11 +544,26 @@
           <p style="font-size:.82rem;color:var(--gray-600)">Ajoutez un nouvel article au catalogue — il apparaîtra avec les mêmes fonctionnalités que les autres (recherche, panier, code...).</p>
         </div>
 
+        <div style="background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);padding:22px 28px;max-width:640px;margin-bottom:20px">
+          <div style="font-size:.86rem;font-weight:800;color:var(--navy-dark);margin-bottom:4px">Modifier un article déjà au catalogue</div>
+          <p style="font-size:.78rem;color:var(--gray-500);margin:0 0 12px">Cherchez un article existant (même ceux qui n'ont pas été ajoutés depuis le dashboard) pour lui ajouter des sous-catégories, une photo par variante, ou changer son prix/sa description.</p>
+          <div style="position:relative">
+            <input id="editArtSearch" type="text" autocomplete="off" placeholder="Code (ex: CI008) ou nom d'article…"
+              oninput="showEditArtSuggestions(this.value)"
+              style="width:100%;box-sizing:border-box;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-family:'Poppins',sans-serif;font-size:.86rem;outline:none">
+            <div id="editArtSuggestDropdown"
+              style="display:none;position:absolute;top:calc(100% + 3px);left:0;right:0;background:#fff;border:1.5px solid var(--gray-200);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.14);z-index:2000;max-height:260px;overflow-y:auto"></div>
+          </div>
+        </div>
+
         <div style="background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);padding:28px;max-width:640px;margin-bottom:28px">
 
-          <div id="artEditBanner" style="display:none;margin-bottom:18px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 14px;align-items:center;justify-content:space-between;gap:10px">
-            <span style="font-size:.8rem;font-weight:700;color:#9a3412">✏️ Modification d'un article existant</span>
-            <button type="button" onclick="cancelEditArticle()" style="background:none;border:1px solid #fed7aa;color:#9a3412;font-size:.75rem;font-weight:700;padding:5px 10px;border-radius:7px;cursor:pointer">✕ Annuler</button>
+          <div id="artEditBanner" style="display:none;margin-bottom:18px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <span id="artEditBannerText" style="font-size:.8rem;font-weight:700;color:#9a3412">✏️ Modification d'un article existant</span>
+            <span style="display:flex;gap:8px">
+              <button type="button" id="artResetStaticBtn" onclick="resetStaticArticle()" style="display:none;background:none;border:1px solid #fed7aa;color:#9a3412;font-size:.75rem;font-weight:700;padding:5px 10px;border-radius:7px;cursor:pointer">↺ Réinitialiser à l'original</button>
+              <button type="button" onclick="cancelEditArticle()" style="background:none;border:1px solid #fed7aa;color:#9a3412;font-size:.75rem;font-weight:700;padding:5px 10px;border-radius:7px;cursor:pointer">✕ Annuler</button>
+            </span>
           </div>
 
           <div style="margin-bottom:18px">
@@ -938,17 +953,26 @@
     });
   }
 
-  // Applique aussi les overrides de prix (collection "price_overrides") sur le catalogue
-  // partagé, comme le fait catalogue.html — sinon "Prix pro & colisage" et "Vitrine Accueil"
-  // affichent encore le prix d'origine de catalogue-data.js au lieu du prix réellement en
-  // vigueur côté client.
+  // Applique aussi les overrides de prix ("price_overrides") et d'articles existants
+  // ("article_overrides" — ex. sous-catégories/photos ajoutées à un article qui n'en avait
+  // pas) sur le catalogue partagé, comme le fait catalogue.html — sinon "Prix pro &
+  // colisage", "Vitrine Accueil" et "Gestion des Articles" affichent encore les données
+  // d'origine de catalogue-data.js au lieu de ce qui est réellement en vigueur côté client.
+  let _articleOverridesMap = {};
   const _adminMergeReady = (typeof db === 'undefined')
     ? Promise.resolve()
     : db.collection('admin_products').get()
         .then(snap => mergeAdminProductsIntoDashboard(snap.docs.map(d => d.data())))
         .catch(() => {})
-        .then(() => PricingShared.loadPriceOverrides(db))
-        .then(overrides => PricingShared.applyPriceOverrides(catalogue, overrides, typeof toolCategories !== 'undefined' ? toolCategories : []))
+        .then(() => Promise.all([
+          PricingShared.loadPriceOverrides(db),
+          PricingShared.loadArticleOverrides(db),
+        ]))
+        .then(([priceOverrides, articleOverrides]) => {
+          PricingShared.applyPriceOverrides(catalogue, priceOverrides, typeof toolCategories !== 'undefined' ? toolCategories : []);
+          _articleOverridesMap = articleOverrides;
+          PricingShared.applyArticleOverrides(catalogue, typeof toolCategories !== 'undefined' ? toolCategories : [], articleOverrides);
+        })
         .catch(() => {});
 
   let currentUser = null;
@@ -1289,6 +1313,9 @@
             Cet article a plusieurs dimensions / variantes, chacune avec son prix
           </label>
           <div id="artVariantsBox" style="display:none;background:var(--gray-50);border-radius:10px;padding:14px;margin-top:10px">
+            <div style="display:flex;gap:8px;margin-bottom:6px;font-size:.68rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.03em">
+              <span style="flex:1">Coloris / dimension</span><span style="width:100px">Prix DT</span><span style="width:170px">Photo (optionnel)</span>
+            </div>
             <div id="artVariantsRows"></div>
             <button type="button" onclick="addArtVariantRow()" style="background:rgba(43,190,200,.12);border:none;color:var(--teal-dark);font-size:.78rem;font-weight:700;padding:8px 14px;border-radius:8px;cursor:pointer;margin-top:4px">+ Ajouter une dimension</button>
           </div>
@@ -1343,7 +1370,7 @@
 
   /* ── Variantes / dimensions multiples (catégories standard uniquement) ── */
   let _artVariantRowSeq = 0;
-  function addArtVariantRow(label, price) {
+  function addArtVariantRow(label, price, img) {
     const rows = document.getElementById('artVariantsRows');
     if (!rows) return;
     const rid = 'avr' + (_artVariantRowSeq++);
@@ -1352,9 +1379,11 @@
     row.id = rid;
     row.style.cssText = 'display:flex;gap:8px;align-items:center;margin-bottom:8px';
     const safeLabel = label ? String(label).replace(/"/g, '&quot;') : '';
+    const safeImg = img ? String(img).replace(/"/g, '&quot;') : '';
     row.innerHTML = `
       <input class="art-variant-label" placeholder="Dimension (ex: 15cm, Petit...)" value="${safeLabel}" style="${fS2};flex:1">
-      <input class="art-variant-price" type="number" step="0.001" placeholder="Prix DT" value="${price != null ? price : ''}" style="${fS2};width:110px">
+      <input class="art-variant-price" type="number" step="0.001" placeholder="Prix DT" value="${price != null ? price : ''}" style="${fS2};width:100px">
+      <input class="art-variant-img" placeholder="images/dossier/photo.jpg" value="${safeImg}" style="${fS2};width:170px">
       <button type="button" onclick="document.getElementById('${rid}').remove()" style="background:rgba(220,38,38,.08);border:none;color:#dc2626;padding:8px 10px;border-radius:8px;cursor:pointer">🗑️</button>
     `;
     rows.appendChild(row);
@@ -1373,9 +1402,11 @@
     rows.forEach(r => {
       const label = r.querySelector('.art-variant-label').value.trim();
       const priceVal = r.querySelector('.art-variant-price').value;
+      const imgEl = r.querySelector('.art-variant-img');
+      const img = imgEl ? imgEl.value.trim() : '';
       if (label && priceVal !== '') {
         const num = parseFloat(priceVal);
-        if (!isNaN(num)) out.push({ label, price: num });
+        if (!isNaN(num)) out.push({ label, price: num, img: img || null });
       }
     });
     return out;
@@ -1397,13 +1428,14 @@
   function resetArticleBtn() {
     const btn = document.getElementById('artSubmitBtn');
     btn.disabled = false;
-    btn.textContent = _editingArticle ? '💾 Enregistrer les modifications' : '✅ Créer cet article';
+    btn.textContent = (_editingArticle || _editingStaticArticle) ? '💾 Enregistrer les modifications' : '✅ Créer cet article';
   }
 
   async function submitNewArticle() {
     const cat = document.getElementById('artCatSelect').value;
     if (!cat) { showArtMsg('error','Veuillez choisir une catégorie.'); return; }
-    const isEdit = !!_editingArticle;
+    const isStaticEdit = !!_editingStaticArticle;
+    const isEdit = !!_editingArticle || isStaticEdit;
     const btn = document.getElementById('artSubmitBtn');
     btn.disabled = true;
     btn.textContent = isEdit ? '⏳ Enregistrement...' : '⏳ Création en cours…';
@@ -1417,10 +1449,18 @@
         let subcat  = document.getElementById('artToolSubcat').value;
         if (subcat === '__new__') subcat = document.getElementById('artToolSubcatNew').value.trim();
         if (!code || !name || !price || !subcat) { showArtMsg('error','Veuillez remplir tous les champs obligatoires (*).'); resetArticleBtn(); return; }
-        const img = getArticlePhotoPath() || (isEdit ? _editingArticle.img || null : null);
-        const payload = { kind:'tool', catId:'outils', toolSubcat: subcat, code, name, ref, price, img: img || null };
-        if (isEdit) await db.collection('admin_products').doc(_editingArticle._id).update(payload);
-        else await db.collection('admin_products').add({ ...payload, createdAt: Date.now() });
+        const existingImg = _editingArticle ? _editingArticle.img : (isStaticEdit ? _editingStaticArticle.img : null);
+        const img = getArticlePhotoPath() || (isEdit ? existingImg : null) || null;
+        if (isStaticEdit) {
+          const payload = { kind:'tool', toolSubcat: subcat, name, ref, price, img };
+          await PricingShared.saveArticleOverride(db, code, payload);
+          _articleOverridesMap[code] = payload;
+          PricingShared.applyArticleOverrides(catalogue, typeof toolCategories !== 'undefined' ? toolCategories : [], { [code]: payload });
+        } else {
+          const payload = { kind:'tool', catId:'outils', toolSubcat: subcat, code, name, ref, price, img };
+          if (_editingArticle) await db.collection('admin_products').doc(_editingArticle._id).update(payload);
+          else await db.collection('admin_products').add({ ...payload, createdAt: Date.now() });
+        }
         showArtMsg('success', isEdit ? '✅ Article "' + name + '" mis à jour !' : '✅ Article "' + name + '" ajouté avec succès au catalogue !');
 
       } else if (ART_STANDARD_LABELS[cat]) {
@@ -1430,21 +1470,33 @@
         const subcatEl = document.getElementById('artSubcat');
         const sub = subcatEl ? subcatEl.value : '';
         const hasVariants = document.getElementById('artHasVariants') && document.getElementById('artHasVariants').checked;
-        let price, variants = null;
+        let price, variants = null, variantImg = null;
         if (hasVariants) {
           const rows = collectArtVariants();
           if (rows.length < 2) { showArtMsg('error','Ajoutez au moins deux dimensions avec leur prix, ou décochez la case "plusieurs dimensions".'); resetArticleBtn(); return; }
           variants = rows.map(r => r.label + ' — ' + PricingShared.formatDT(r.price));
           price = variants[0];
+          if (rows.some(r => r.img)) {
+            variantImg = {};
+            rows.forEach(r => { if (r.img) variantImg[r.label] = r.img; });
+          }
         } else {
           price = document.getElementById('artPrice').value.trim();
         }
         if (!code || !name || !price) { showArtMsg('error','Veuillez remplir tous les champs obligatoires (*).'); resetArticleBtn(); return; }
         if (subcatEl && !sub) { showArtMsg('error','Veuillez choisir une sous-catégorie.'); resetArticleBtn(); return; }
-        const img = getArticlePhotoPath() || (isEdit ? _editingArticle.img || null : null);
-        const payload = { kind:'standard', catId: cat, code, name, desc, price, sub: sub || null, img: img || null, variants: variants || null };
-        if (isEdit) await db.collection('admin_products').doc(_editingArticle._id).update(payload);
-        else await db.collection('admin_products').add({ ...payload, createdAt: Date.now() });
+        const existingImg = _editingArticle ? _editingArticle.img : (isStaticEdit ? _editingStaticArticle.img : null);
+        const img = getArticlePhotoPath() || (isEdit ? existingImg : null) || null;
+        if (isStaticEdit) {
+          const payload = { catId: cat, name, desc, img, variants: variants || [price], variantImg };
+          await PricingShared.saveArticleOverride(db, code, payload);
+          _articleOverridesMap[code] = payload;
+          PricingShared.applyArticleOverrides(catalogue, typeof toolCategories !== 'undefined' ? toolCategories : [], { [code]: payload });
+        } else {
+          const payload = { kind:'standard', catId: cat, code, name, desc, price, sub: sub || null, img, variants: variants || null, variantImg: variantImg || null };
+          if (_editingArticle) await db.collection('admin_products').doc(_editingArticle._id).update(payload);
+          else await db.collection('admin_products').add({ ...payload, createdAt: Date.now() });
+        }
         showArtMsg('success', isEdit ? '✅ Article "' + name + '" mis à jour !' : '✅ Article "' + name + '" ajouté avec succès au catalogue !');
 
       } else if (cat === 'mousse-matelas' || cat === 'mousse-tabka') {
@@ -1491,7 +1543,9 @@
       }
 
       _editingArticle = null;
+      _editingStaticArticle = null;
       document.getElementById('artEditBanner').style.display = 'none';
+      document.getElementById('artResetStaticBtn').style.display = 'none';
       document.getElementById('artCatSelect').value = '';
       document.getElementById('articleDynamicFields').innerHTML = '';
       loadArticleList();
@@ -1502,12 +1556,21 @@
     resetArticleBtn();
   }
 
+  let _artAllProducts = [];
+  let _artMgmtInited = false;
   function initArticleMgmt() {
+    _adminMergeReady.then(() => {
+      if (!_artMgmtInited && typeof catalogue !== 'undefined' && typeof PricingShared !== 'undefined') {
+        _artMgmtInited = true;
+        _artAllProducts = PricingShared.flattenPricingProducts(catalogue, typeof toolCategories !== 'undefined' ? toolCategories : []);
+      }
+    });
     loadArticleList();
   }
 
   let _artListCache = [];
-  let _editingArticle = null; // article admin_products en cours de modification (null = creation)
+  let _editingArticle = null;       // article admin_products en cours de modification (null = creation)
+  let _editingStaticArticle = null; // article du catalogue statique en cours d'edition (override)
 
   /* Pre-remplit le formulaire avec un article existant (admin_products uniquement : standard ou outil). */
   function editArticle(col, id) {
@@ -1518,6 +1581,7 @@
     const a = _artListCache.find(x => x._col === col && x._id === id);
     if (!a) return;
     _editingArticle = a;
+    _editingStaticArticle = null;
 
     const catSelect = document.getElementById('artCatSelect');
     catSelect.value = a.kind === 'tool' ? 'outils' : a.catId;
@@ -1545,7 +1609,7 @@
           const label = parts.length > 1 ? parts.slice(0, -1).join(' — ') : v;
           const priceStr = parts[parts.length - 1];
           const num = parseFloat(String(priceStr).replace(/[^\d.,]/g, '').replace(',', '.'));
-          addArtVariantRow(label, isNaN(num) ? '' : num);
+          addArtVariantRow(label, isNaN(num) ? '' : num, a.variantImg ? a.variantImg[label] : '');
         });
       } else {
         setVal('artPrice', a.price);
@@ -1553,14 +1617,144 @@
     }
     setVal('artPhotoPath', a.img);
 
+    document.getElementById('artEditBannerText').textContent = '✏️ Modification d\'un article existant';
+    document.getElementById('artResetStaticBtn').style.display = 'none';
     document.getElementById('artEditBanner').style.display = 'flex';
     resetArticleBtn();
     document.getElementById('artEditBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
+  /* Trouve l'objet produit brut (dans le catalogue partagé) pour un catId+code donnés. */
+  function findCatalogueProduct(catId, code) {
+    if (typeof catalogue === 'undefined') return null;
+    const c = catalogue[catId];
+    if (!c || !Array.isArray(c.products)) return null;
+    return c.products.find(p => p.id === code) || null;
+  }
+
+  let _editArtSuggestions = [];
+  function getEditArtSuggestions(q) {
+    q = (q || '').trim();
+    if (!q) return [];
+    const nq = (typeof normSearch === 'function') ? normSearch(q) : q.toLowerCase();
+    const qLower = q.toLowerCase();
+    const exact = [], starts = [], contains = [];
+    for (const it of _artAllProducts) {
+      const codeL = (it.id || '').toLowerCase();
+      const nameN = (typeof normSearch === 'function') ? normSearch(it.name || '') : (it.name || '').toLowerCase();
+      if (codeL === qLower || nameN === nq) exact.push(it);
+      else if (codeL.startsWith(qLower) || nameN.startsWith(nq)) starts.push(it);
+      else if (codeL.includes(qLower) || nameN.includes(nq)) contains.push(it);
+    }
+    return [...exact, ...starts, ...contains].slice(0, 12);
+  }
+
+  function showEditArtSuggestions(val) {
+    const dd = document.getElementById('editArtSuggestDropdown');
+    if (!val || !val.trim()) { dd.style.display = 'none'; return; }
+    _editArtSuggestions = getEditArtSuggestions(val);
+    if (!_editArtSuggestions.length) {
+      dd.style.display = '';
+      dd.innerHTML = `<div style="padding:12px 14px;font-size:.8rem;color:var(--gray-400);text-align:center">Aucun article trouvé.</div>`;
+      return;
+    }
+    dd.style.display = '';
+    dd.innerHTML = _editArtSuggestions.map((it, i) => `
+      <div onclick="selectEditArtSugg(${i})" style="display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;border-bottom:1px solid var(--gray-50)"
+        onmouseover="this.style.background='var(--gray-50)'" onmouseout="this.style.background=''">
+        <div style="width:36px;height:36px;border-radius:8px;background:var(--gray-50);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
+          ${it.img ? `<img src="${it.img}" style="width:100%;height:100%;object-fit:cover">` : '📦'}
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:.84rem;font-weight:700;color:var(--navy-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${it.name}</div>
+          <div style="font-size:.72rem;color:var(--gray-400)">${it.catLabel} · ${it.id}</div>
+        </div>
+        ${it.basePrice ? `<span style="font-size:.8rem;font-weight:700;color:var(--teal-dark);white-space:nowrap">${PricingShared.formatDT(it.basePrice)}</span>` : ''}
+      </div>`).join('');
+  }
+
+  function selectEditArtSugg(i) {
+    const it = _editArtSuggestions[i];
+    if (!it) return;
+    document.getElementById('editArtSuggestDropdown').style.display = 'none';
+    document.getElementById('editArtSearch').value = '';
+    openStaticArticleEditor(it);
+  }
+
+  /* Ouvre le formulaire pour modifier un article déjà existant dans catalogue-data.js
+     (standard ou outil) — contrairement à editArticle(), celui-ci n'est PAS stocké dans
+     admin_products : l'enregistrement crée/maj un document dans "article_overrides". */
+  function openStaticArticleEditor(it) {
+    _editingArticle = null;
+    _editingStaticArticle = it;
+
+    const catSelect = document.getElementById('artCatSelect');
+    const isTool = it.catId === 'outils';
+    catSelect.value = isTool ? 'outils' : it.catId;
+    renderArticleFields();
+
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
+
+    if (isTool) {
+      const tc = (typeof toolCategories !== 'undefined' ? toolCategories : []).find(t => t.name === it.group);
+      const toolItem = tc && (tc.items || []).find(x => x.code === it.id);
+      const subSel = document.getElementById('artToolSubcat');
+      if (subSel && it.group && [...subSel.options].some(o => o.value === it.group)) subSel.value = it.group;
+      setVal('artCode', it.id);
+      setVal('artName', it.name);
+      setVal('artRef', toolItem ? toolItem.ref : '');
+      setVal('artPrice', toolItem ? toolItem.price : '');
+    } else {
+      const p = findCatalogueProduct(it.catId, it.id);
+      if (!p) return;
+      setVal('artCode', p.id);
+      setVal('artName', p.name);
+      setVal('artDesc', p.desc);
+      setVal('artSubcat', p.sub);
+      const variants = (p.variants && p.variants.length) ? p.variants : null;
+      if (variants && variants.length > 1) {
+        document.getElementById('artHasVariants').checked = true;
+        toggleArtVariants();
+        document.getElementById('artVariantsRows').innerHTML = '';
+        variants.forEach(v => {
+          const parts = String(v).split(' — ');
+          const label = parts.length > 1 ? parts.slice(0, -1).join(' — ') : v;
+          const priceStr = parts[parts.length - 1];
+          const num = parseFloat(String(priceStr).replace(/[^\d.,]/g, '').replace(',', '.'));
+          addArtVariantRow(label, isNaN(num) ? '' : num, (p.variantImg && p.variantImg[label]) || '');
+        });
+      } else {
+        setVal('artPrice', p.price);
+      }
+      setVal('artPhotoPath', p.img);
+    }
+
+    const codeEl = document.getElementById('artCode');
+    if (codeEl) codeEl.disabled = true; // le code sert de clé à l'override, non modifiable ici
+
+    document.getElementById('artEditBannerText').textContent = '✏️ Vous modifiez « ' + it.name + ' » (article déjà au catalogue)';
+    document.getElementById('artResetStaticBtn').style.display = _articleOverridesMap[it.id] ? '' : 'none';
+    document.getElementById('artEditBanner').style.display = 'flex';
+    resetArticleBtn();
+    document.getElementById('artEditBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetStaticArticle() {
+    if (!_editingStaticArticle) return;
+    const code = _editingStaticArticle.id;
+    if (!confirm('Réinitialiser « ' + _editingStaticArticle.name + ' » à ses valeurs d\'origine du catalogue ? Vos modifications (sous-catégories, photos, prix) seront perdues.')) return;
+    PricingShared.deleteArticleOverride(db, code).then(() => {
+      delete _articleOverridesMap[code];
+      showToast('success', 'Article réinitialisé', 'Rechargez la page pour voir les valeurs d\'origine partout.');
+      cancelEditArticle();
+    }).catch(e => showToast('error', 'Erreur', e.message));
+  }
+
   function cancelEditArticle() {
     _editingArticle = null;
+    _editingStaticArticle = null;
     document.getElementById('artEditBanner').style.display = 'none';
+    document.getElementById('artResetStaticBtn').style.display = 'none';
     document.getElementById('artCatSelect').value = '';
     document.getElementById('articleDynamicFields').innerHTML = '';
     resetArticleBtn();

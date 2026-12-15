@@ -2723,7 +2723,8 @@ function renderModalBody() {
   const tierRows  = window.PricingTiers ? PricingTiers.buildTierTable(baseVariantPriceNum, pricing, _pm.qty, curVariant) : [];
   const showTiers = !!(pricing && pricing.paliersActifs && tierRows.length > 1);
 
-  const galleryImgs = (p.gallery && p.gallery.length) ? p.gallery : (p.img ? [p.img] : []);
+  const variantImg = (p.variantImg && vParts.color && p.variantImg[vParts.color]) ? p.variantImg[vParts.color] : null;
+  const galleryImgs = variantImg ? [variantImg] : ((p.gallery && p.gallery.length) ? p.gallery : (p.img ? [p.img] : []));
   if (_pm.imgIdx >= galleryImgs.length) _pm.imgIdx = 0;
   const mainImg = galleryImgs[_pm.imgIdx] || p.img || '';
 
@@ -2838,7 +2839,7 @@ function renderModalBody() {
     </div>`;
 }
 
-function selectModalVariant(i) { if (!_pm) return; _pm.selectedIdx = i; renderModalBody(); }
+function selectModalVariant(i) { if (!_pm) return; _pm.selectedIdx = i; _pm.imgIdx = 0; renderModalBody(); }
 function selectModalImg(i)     { if (!_pm) return; _pm.imgIdx = i; renderModalBody(); }
 function changeModalQty(delta) { if (!_pm) return; setModalQty(_pm.qty + delta); }
 function setModalQty(val) {
@@ -2986,12 +2987,14 @@ function addToCartFromModal() {
     : (parseFloat((p.price || '').replace(/[^\d.]/g, '')) || 0);
   const colisage = pricing ? pricing.colisage : null;
   const qty = window.PricingTiers ? PricingTiers.clampQtyToColisage(_pm.qty, colisage) : Math.max(1, _pm.qty);
+  const vParts = _modalVariantParts(variant);
+  const vImg = (p.variantImg && vParts.color && p.variantImg[vParts.color]) ? p.variantImg[vParts.color] : (p.img || '');
 
   Cart.add({
     productId: p.id, code: p.id, catId, name: p.name, variant,
     price: vPrice || p.price, priceNum: basePriceNum, basePriceNum,
     oldPriceNum: _pm.oldPriceNum || 0,
-    tiers: pricing, colisage, qty, icon, img: p.img || '',
+    tiers: pricing, colisage, qty, icon, img: vImg,
   });
   closeModalBtn();
 }
@@ -3726,6 +3729,7 @@ function initCatalogue() {
   Promise.all([
     loadAdminArticles(),
     window.PricingShared ? window.PricingShared.loadPriceOverrides(db).then(ov => window.PricingShared.applyPriceOverrides(catalogue, ov, typeof toolCategories !== 'undefined' ? toolCategories : [])) : Promise.resolve(),
+    window.PricingShared ? window.PricingShared.loadArticleOverrides(db).then(ov => window.PricingShared.applyArticleOverrides(catalogue, typeof toolCategories !== 'undefined' ? toolCategories : [], ov)) : Promise.resolve(),
     (typeof db !== 'undefined' && window.ShowcaseShared) ? window.ShowcaseShared.loadShowcaseEntries(db).then(map => { showcaseTypeMap = map; }) : Promise.resolve(),
     window.PricingTiers ? window.PricingTiers.loadAllProductPricing(db).then(map => { _allProductPricing = map; }) : Promise.resolve(),
   ]).then(start).catch(start);
