@@ -609,6 +609,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="firebase-init.js"></script>
+<script src="stock.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
   (function(){ if (typeof emailjs !== 'undefined') emailjs.init({ publicKey: '89UGu12DceOzp3CCK' }); })();
@@ -830,6 +831,14 @@
   function placeOrder() {
     const items = Cart.get();
     if (!items.length) { showToast('error','Panier vide','Ajoutez des articles avant de commander.'); return; }
+
+    if (typeof Stock !== 'undefined') {
+      const outOfStock = items.filter(i => Stock.get(i.productId) === 0);
+      if (outOfStock.length) {
+        showToast('error', '✕ Rupture de stock', `Retirez du panier : ${outOfStock.map(i => i.name).join(', ')} — article(s) devenu(s) indisponible(s).`);
+        return;
+      }
+    }
 
     const name     = document.getElementById('cf-name').value.trim();
     const phone    = document.getElementById('cf-phone').value.trim();
