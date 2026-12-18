@@ -621,6 +621,7 @@ const catalogue = {
       { id:'MC026', name:'Plateau Pivotant pour Canapé 90°', desc:'Plateau pivotant 90° pour canapé modulable.', variants:['Sur devis'], price:'Sur devis', img:'images/mecanismes/plateau%20pivotant%20pour%20canapé%2090%201.jpg', gallery:['images/mecanismes/plateau%20pivotant%20pour%20canapé%2090%201.jpg','images/mecanismes/plateau%20pivotant%20pour%20canapé%2090%202.jpg'] },
       { id:'MC027', name:'Plateau Tournant Carré', desc:'Embase pivotante carrée pour meubles rotatifs (table, présentoir, support TV...) — 3 tailles disponibles.', variants:['7 cm — Sur devis','9.5 cm — Sur devis','16 cm — Sur devis'], price:'Sur devis', img:'images/mecanismes/support%20tv%201.jpg', gallery:['images/mecanismes/support%20tv%201.jpg','images/mecanismes/support%20tv%202.jpg'], video:'images/mecanismes/VIDEO%20SUPPORT%20TV%201.mp4' },
       { id:'MC028', name:'Socle à Ressort', desc:'Socle à ressort pour meubles tapissés.', variants:['28,000 DT'], price:'28,000 DT', img:'images/mecanismes/socle%20a%20ressort.png', video:'images/mecanismes/video%20socle%20a%20ressort.mp4' },
+      { id:'MC030', name:'Crochet de Canapé', desc:'Crochet pour attacher les éléments de canapé.', variants:['4,000 DT'], price:'4,000 DT', img:'images/mecanismes/crochet%20de%20canapé.avif' },
     ]
   },
 
