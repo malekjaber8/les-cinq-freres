@@ -418,6 +418,8 @@ const catalogue = {
       { id:'ACC020', name:'Porte Gobelet', desc:'Anneau porte-gobelet encastrable pour accoudoir de canapé.', variants:['Sur devis'], price:'Sur devis', img:'images/outil%20de%20tapissserie/porte%20goblet%201.jpg', gallery:['images/outil%20de%20tapissserie/porte%20goblet%201.jpg','images/outil%20de%20tapissserie/porte%20goblet%202.jpg'] },
       { id:'ACC021', name:'Bande à Clou', desc:'Bande à clou décorative — 1 mètre, disponible en 3 coloris.', variants:['Gold — Sur devis','Silver — Sur devis','Bronze — Sur devis'], price:'Sur devis', img:'images/outil%20de%20tapissserie/bande%20a%20clou%20.jpg' },
       { id:'OUT037', name:'Canage Rotin', desc:'Cannage en rotin tissé — couleur naturel beige, vendu au rouleau.', variants:['Sur devis / m'], price:'Sur devis / m', img:'images/outil%20de%20tapissserie/canage%201.jpg', gallery:['images/outil%20de%20tapissserie/canage%201.jpg','images/outil%20de%20tapissserie/canage%202.jpg'] },
+      { id:'ACC022', name:'Passe-Câble Rectangulaire', desc:'Passe-câble rectangulaire pour meuble — 160x80mm.', variants:['160x80mm — 8,500 DT'], price:'8,500 DT', img:'images/outil%20de%20tapissserie/passe%20cable%20rectongulaire.jpg', gallery:['images/outil%20de%20tapissserie/passe%20cable%20rectongulaire.jpg','images/outil%20de%20tapissserie/passe%20cable%20rectongulaire%20exemp.jpg'] },
+      { id:'ACC023', name:'Passe-Câble Carré', desc:'Passe-câble carré pour meuble — 80x80mm.', variants:['80x80mm — 7,000 DT'], price:'7,000 DT', img:'images/outil%20de%20tapissserie/passe%20cable.jpg', gallery:['images/outil%20de%20tapissserie/passe%20cable.jpg','images/outil%20de%20tapissserie/passe%20cable%20exemple.jpg'] },
     ]
   },
 
