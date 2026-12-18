@@ -1493,12 +1493,17 @@ function renderProductList(content, cat) {
   refreshAllStock();
 }
 
-/* ── Bloque l'ajout au panier si l'article est marqué "Rupture" (qty 0) ── */
-function isOutOfStock(stockId) {
-  return typeof Stock !== 'undefined' && Stock.get(stockId) === 0;
+/* ── Bloque l'ajout au panier si l'article est marqué "Rupture" (qty 0) ──
+   fallbackId = id produit entier, vérifié aussi quand stockId est un id de variante
+   (l'admin ne marque la rupture qu'au niveau produit, jamais par variante) ── */
+function isOutOfStock(stockId, fallbackId) {
+  if (typeof Stock === 'undefined') return false;
+  if (Stock.get(stockId) === 0) return true;
+  if (fallbackId && Stock.get(fallbackId) === 0) return true;
+  return false;
 }
-function blockIfOutOfStock(stockId) {
-  if (isOutOfStock(stockId)) {
+function blockIfOutOfStock(stockId, fallbackId) {
+  if (isOutOfStock(stockId, fallbackId)) {
     showToast('error', '✕ Rupture de stock', 'Cet article est actuellement indisponible. Il redeviendra "En stock" dès que nous serons réapprovisionnés.');
     return true;
   }
@@ -1551,17 +1556,17 @@ function productCard(p, catId) {
     : `<div class="${p.price==='À confirmer'||p.price==='Sur devis'?'cc__price na':'cc__price'}">${fromPrefix}${p.price}</div>`;
 
   const stockQty  = (typeof Stock !== 'undefined') ? Stock.get(p.id) : undefined;
-  const isOut     = !isRouleau && !hasMultipleVariants && stockQty === 0;
+  const isOut     = !isRouleau && stockQty === 0;
   const addBtn = p.price === 'En arrivage'
     ? `<button class="cc__add" disabled title="Pas encore disponible à la commande" onclick="event.stopPropagation()">${SVG.truck} Bientôt</button>`
+    : isOut
+    ? `<button class="cc__add" disabled title="Rupture de stock" onclick="event.stopPropagation()">${SVG.cart} Ajouter</button>`
     : isRouleau
     ? `<button class="cc__add" title="Commander ce rouleau"
         onclick="event.stopPropagation();confirmRouleauOAT('${p.id}','${catId}','${p.name.replace(/'/g,"\\'")}','${p.price}','${firstVariant}','${icon}')">${SVG.cart} Ajouter</button>`
     : hasMultipleVariants
     ? `<button class="cc__add" title="Choisir une variante"
         onclick="event.stopPropagation();openModal('${p.id}','${catId}')">${SVG.cart} Ajouter</button>`
-    : isOut
-    ? `<button class="cc__add" disabled title="Rupture de stock" onclick="event.stopPropagation()">${SVG.cart} Ajouter</button>`
     : `<button class="cc__add" title="Ajouter au panier"
         onclick="event.stopPropagation();if(!blockIfOutOfStock('${p.id}'))Cart.add({productId:'${p.id}',code:'${p.id}',catId:'${catId}',name:'${p.name.replace(/'/g,"\\'")}',variant:'${firstVariant}',price:'${p.price}',priceNum:${priceNum},oldPriceNum:${oldNum},qty:1,icon:'${icon}',img:'${(p.img||'').replace(/'/g,"\\'")}'})">${SVG.cart} Ajouter</button>`;
 
@@ -2651,9 +2656,11 @@ function _modalVariantParts(v) {
   return { color: parts[0] || '', dim: parts.length >= 3 ? parts[1] : '' };
 }
 
-/* Statut stock pour badge/puce — ne montre jamais un faux "en stock" (undefined/-1 -> pas d'indicateur) */
-function _modalStockInfo(stockId) {
-  const qty = (typeof Stock !== 'undefined') ? Stock.get(stockId) : undefined;
+/* Statut stock pour badge/puce — ne montre jamais un faux "en stock" (undefined/-1 -> pas d'indicateur)
+   fallbackId = id produit entier (l'admin ne marque la rupture qu'au niveau produit, jamais par variante) */
+function _modalStockInfo(stockId, fallbackId) {
+  let qty = (typeof Stock !== 'undefined') ? Stock.get(stockId) : undefined;
+  if ((qty === undefined || qty === null) && fallbackId && typeof Stock !== 'undefined') qty = Stock.get(fallbackId);
   if (qty === undefined || qty === -1) return null;
   if (qty === 0) return { cls: 'out', label: 'Rupture de stock', disabled: true };
   if (qty <= 5)  return { cls: 'low', label: 'Stock limité', disabled: false };
@@ -2730,7 +2737,7 @@ function renderModalBody() {
   const mainImg = galleryImgs[_pm.imgIdx] || p.img || '';
 
   const stockId   = hasMultipleVariants ? `${p.id}-v${_pm.selectedIdx}` : p.id;
-  const mainStock = _modalStockInfo(stockId);
+  const mainStock = _modalStockInfo(stockId, hasMultipleVariants ? p.id : null);
   const canOrder  = p.price !== 'En arrivage';
 
   document.getElementById('modalPath').innerHTML = `
@@ -2774,7 +2781,7 @@ function renderModalBody() {
       ${variants.map((v, i) => {
         const parts   = _modalVariantParts(v);
         const vPrice  = extractVariantPrice(v);
-        const vSt     = _modalStockInfo(`${p.id}-v${i}`);
+        const vSt     = _modalStockInfo(`${p.id}-v${i}`, p.id);
         const disabled = vSt && vSt.disabled;
         return `
         <button type="button" class="pv${i === _pm.selectedIdx ? ' is-on' : ''}" ${disabled ? 'disabled' : ''} onclick="${disabled ? '' : `selectModalVariant(${i})`}">
@@ -2979,7 +2986,7 @@ function addToCartFromModal() {
   const idx     = _pm.selectedIdx;
   const variant = variants[idx];
   const stockId = hasMultipleVariants ? `${p.id}-v${idx}` : p.id;
-  if (blockIfOutOfStock(stockId)) return;
+  if (blockIfOutOfStock(stockId, hasMultipleVariants ? p.id : null)) return;
 
   const vPrice = extractVariantPrice(variant);
   const basePriceNum = vPrice
