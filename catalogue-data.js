@@ -420,6 +420,7 @@ const catalogue = {
       { id:'OUT037', name:'Canage Rotin', desc:'Cannage en rotin tissé — couleur naturel beige, vendu au rouleau.', variants:['Sur devis / m'], price:'Sur devis / m', img:'images/outil%20de%20tapissserie/canage%201.jpg', gallery:['images/outil%20de%20tapissserie/canage%201.jpg','images/outil%20de%20tapissserie/canage%202.jpg'] },
       { id:'ACC022', name:'Passe-Câble Rectangulaire', desc:'Passe-câble rectangulaire pour meuble — 160x80mm.', variants:['160x80mm — 8,500 DT'], price:'8,500 DT', img:'images/outil%20de%20tapissserie/passe%20cable%20rectongulaire.jpg', gallery:['images/outil%20de%20tapissserie/passe%20cable%20rectongulaire.jpg','images/outil%20de%20tapissserie/passe%20cable%20rectongulaire%20exemp.jpg'] },
       { id:'ACC023', name:'Passe-Câble Carré', desc:'Passe-câble carré pour meuble — 80x80mm.', variants:['80x80mm — 7,000 DT'], price:'7,000 DT', img:'images/outil%20de%20tapissserie/passe%20cable.jpg', gallery:['images/outil%20de%20tapissserie/passe%20cable.jpg','images/outil%20de%20tapissserie/passe%20cable%20exemple.jpg'] },
+      { id:'ACC024', name:'Ressort en Sachet', desc:'Coussin ressort ensaché pour assise de meuble tapissé.', variants:['27,000 DT'], price:'27,000 DT', img:'images/outil%20de%20tapissserie/ressort%20en%20sachet%20.jpg', gallery:['images/outil%20de%20tapissserie/ressort%20en%20sachet%20.jpg','images/outil%20de%20tapissserie/ressort%20en%20sachet%20%28exemple%29.jpg'], video:'images/outil%20de%20tapissserie/video%20ressort%20en%20sachet.mp4' },
     ]
   },
 
